@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>CONAREM Gineco — Atlas de Mini-Resúmenes &amp; Radar 2021–2026</title>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --soft: #64748b;
+    --teal: #0f766e;
+    --teal-soft: #ccfbf1;
+    --teal-bg: #f0fdfa;
+    --indigo: #3730a3;
+    --indigo-soft: #e0e7ff;
+    --indigo-bg: #eef2ff;
+    --rose: #be123c;
+    --rose-bg: #fff1f2;
+    --rose-bd: #fecdd3;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --amber-bd: #fde68a;
+    --emerald: #047857;
+    --emerald-bg: #ecfdf5;
+    --emerald-bd: #a7f3d0;
+    --violet: #6d28d9;
+    --violet-bg: #f5f3ff;
+    --violet-bd: #ddd6fe;
+    --shadow: 0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+    --radius: 14px;
+    --nav-h: 62px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --border: #263246;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --soft: #94a3b8;
+    --teal: #2dd4bf;
+    --teal-soft: #134e4a;
+    --teal-bg: #0c2c2a;
+    --indigo: #818cf8;
+    --indigo-soft: #312e81;
+    --indigo-bg: #1a1d3d;
+    --rose: #fb7185;
+    --rose-bg: #2e111b;
+    --rose-bd: #881337;
+    --amber: #fbbf24;
+    --amber-bg: #291d07;
+    --amber-bd: #78350f;
+    --emerald: #34d399;
+    --emerald-bg: #06281e;
+    --emerald-bd: #065f46;
+    --violet: #c4b5fd;
+    --violet-bg: #21153a;
+    --violet-bd: #4c1d95;
+    --shadow: 0 2px 10px rgba(0,0,0,.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 14.5px;
+    overflow-x: hidden;
+  }
+  body { padding-bottom: 84px; }
+  @media (min-width: 900px) { body { padding-bottom: 40px; } }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .hdr-inner { max-width: 1260px; margin: 0 auto; padding: 10px 16px; }
+  .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo {
+    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, #0f766e, #3730a3);
+    color: #fff; font-weight: 800; font-size: .85rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand h1 { font-size: .98rem; font-weight: 800; line-height: 1.2; color: var(--text); }
+  .brand p { font-size: .72rem; color: var(--soft); }
+  .hdr-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .hdr-search {
+    position: relative; width: 100%; margin-top: 8px;
+  }
+  @media (min-width: 900px) { .hdr-search { width: 240px; margin-top: 0; } }
+  .hdr-search input {
+    width: 100%; padding: 7px 11px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text); font-size: .82rem; font-family: inherit;
+  }
+  .hdr-search input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+
+  /* Desktop tabs */
+  .top-tabs { display: none; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+  @media (min-width: 900px) { .top-tabs { display: flex; } }
+  .tab-btn {
+    padding: 8px 16px; border-radius: 999px; border: 1px solid transparent;
+    background: transparent; color: var(--muted); font-weight: 700; font-size: .84rem;
+    cursor: pointer; transition: .15s; font-family: inherit;
+  }
+  .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+  .tab-btn.active { background: var(--teal); color: #fff; }
+  [data-theme="dark"] .tab-btn.active { color: #042f2e; }
+
+  /* Mobile Bottom Nav */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    background: var(--surface); border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+    box-shadow: 0 -2px 10px rgba(15,23,42,.08);
+  }
+  @media (min-width: 900px) { .bottom-nav { display: none; } }
+  .bnav-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 48px; border: none; background: transparent; color: var(--soft);
+    font-size: .68rem; font-weight: 700; border-radius: 10px; cursor: pointer; gap: 2px;
+    font-family: inherit;
+  }
+  .bnav-btn.active { color: var(--teal); background: var(--teal-bg); }
+
+  /* Container & Views */
+  main { max-width: 1260px; margin: 0 auto; padding: 16px; }
+  .view { display: none; }
+  .view.active { display: block; animation: fade .18s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Buttons */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .card-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .card-h h2, .card-h h3 { font-size: .98rem; font-weight: 800; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: .78rem; font-weight: 650;
+    cursor: pointer; font-family: inherit; transition: .12s; white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+  [data-theme="dark"] .btn-teal { color: #042f2e; }
+  .btn-indigo { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+  .btn-emerald { background: var(--emerald-bg); border-color: var(--emerald-bd); color: var(--emerald); }
+  .btn-emerald.on { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  .btn-amber { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber); }
+  .btn-amber.on { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .btn-rose { background: var(--rose-bg); border-color: var(--rose-bd); color: var(--rose); }
+  .btn-sm { padding: 4px 8px; font-size: .72rem; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 8px; border-radius: 999px; font-size: .69rem; font-weight: 700;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .b-teal { background: var(--teal-bg); color: var(--teal); border-color: var(--teal-soft); }
+  .b-indigo { background: var(--indigo-bg); color: var(--indigo); border-color: var(--indigo-soft); }
+  .b-rose { background: var(--rose-bg); color: var(--rose); border-color: var(--rose-bd); }
+  .b-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-bd); }
+  .b-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald-bd); }
+  .b-violet { background: var(--violet-bg); color: var(--violet); border-color: var(--violet-bd); }
+  .b-neutral { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+
+  /* Grids */
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .kpi-grid { grid-template-columns: repeat(6, 1fr); } }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; box-shadow: var(--shadow); }
+  .kpi-lbl { font-size: .68rem; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: .02em; }
+  .kpi-val { font-size: 1.45rem; font-weight: 800; line-height: 1.2; margin: 2px 0; }
+  .kpi-sub { font-size: .7rem; color: var(--muted); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Radar highlight items */
+  .radar-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .r-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 9px; font-size: .76rem; font-weight: 650;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    cursor: pointer; transition: .12s; font-family: inherit; text-align: left;
+  }
+  .r-chip:hover { border-color: var(--teal); transform: translateY(-1px); }
+
+  /* Tables */
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: .8rem; min-width: 520px; background: var(--surface); }
+  th { background: var(--surface-2); color: var(--text); font-weight: 750; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+
+  /* Filter chips */
+  .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .f-chip {
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: .76rem; font-weight: 700;
+    cursor: pointer; white-space: nowrap; font-family: inherit; flex-shrink: 0;
+  }
+  .f-chip.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+
+  /* Section & Topic Accordions */
+  .sec-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 12px 14px; border-radius: 12px; background: var(--surface-2);
+    border: 1px solid var(--border); margin: 16px 0 10px;
+  }
+  .sec-header.s1 { border-left: 5px solid #0f766e; }
+  .sec-header.s2 { border-left: 5px solid #3730a3; }
+  .sec-header.s3 { border-left: 5px solid #0284c7; }
+  .sec-header.s4 { border-left: 5px solid #be123c; }
+  .sec-header.s5 { border-left: 5px solid #b45309; }
+  .sec-title { font-size: .95rem; font-weight: 800; }
+  .sec-sub { font-size: .74rem; color: var(--muted); }
+
+  details.topic-acc {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  details.topic-acc[data-status="dominado"] { border-left: 4px solid var(--emerald); }
+  details.topic-acc[data-status="repasar"] { border-left: 4px solid var(--amber); }
+  details.topic-acc summary {
+    padding: 12px 14px; cursor: pointer; list-style: none;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  }
+  details.topic-acc summary::-webkit-details-marker { display: none; }
+  .t-left { min-width: 0; flex: 1; }
+  .t-name { font-size: .93rem; font-weight: 800; line-height: 1.3; }
+  .t-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; align-items: center; }
+  .mini-bars {
+    display: inline-flex; align-items: flex-end; gap: 2px; height: 22px;
+    padding: 2px 5px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .mb { width: 5px; border-radius: 2px 2px 0 0; background: var(--teal); min-height: 2px; }
+  .mb.zero { background: var(--border); }
+  .mb.peak { background: var(--rose); }
+  .t-body { padding: 0 14px 14px; border-top: 1px solid var(--border); }
+  .t-block { margin-top: 12px; }
+  .t-block h4 { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--teal); margin-bottom: 5px; }
+  .t-block.mirror h4 { color: var(--indigo); }
+  .t-block.alert h4 { color: var(--violet); }
+  .t-box {
+    padding: 10px 12px; border-radius: 10px; font-size: .82rem;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .t-box.mirror { background: var(--indigo-bg); border-color: var(--indigo-soft); }
+  .t-box.alert { background: var(--violet-bg); border-color: var(--violet-bd); }
+  .t-box ul { padding-left: 18px; margin-top: 4px; }
+  .t-box li { margin-bottom: 3px; }
+  .t-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .note-box { width: 100%; margin-top: 8px; }
+  .note-box textarea {
+    width: 100%; min-height: 62px; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-family: inherit; font-size: .8rem; resize: vertical;
+  }
+
+  /* Mirror Cards */
+  .mirror-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 780px) { .mirror-grid { grid-template-columns: repeat(2, 1fr); } }
+  .m-card {
+    border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+    padding: 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+  }
+  .m-card.studied { border-color: var(--emerald); background: var(--emerald-bg); }
+  .m-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 520px) { .m-cols { grid-template-columns: 1fr; } }
+  .m-side { padding: 8px 10px; border-radius: 8px; font-size: .79rem; border: 1px solid var(--border); background: var(--surface-2); }
+  .m-side.next { background: var(--indigo-bg); border-color: var(--indigo-soft); }
+  .m-side strong.lbl { display: block; font-size: .68rem; text-transform: uppercase; margin-bottom: 3px; color: var(--soft); }
+  .m-side.next strong.lbl { color: var(--indigo); }
+
+  /* Modal & Toast */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,.58);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    max-width: 460px; width: 100%; padding: 18px; box-shadow: 0 12px 32px rgba(0,0,0,.3);
+  }
+  .modal h3 { font-size: 1rem; margin-bottom: 8px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .toast {
+    position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 8px 15px; border-radius: 999px;
+    font-size: .78rem; font-weight: 650; z-index: 70; opacity: 0; pointer-events: none; transition: .2s;
+  }
+  @media (min-width: 900px) { .toast { bottom: 24px; } }
+  .toast.show { opacity: 1; }
+  .hidden { display: none !important; }
+  .muted { color: var(--muted); font-size: .8rem; }
+  .soft { color: var(--soft); font-size: .74rem; }
+  .mt-2 { margin-top: 8px; }
+  .mb-2 { margin-bottom: 8px; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: .73rem; margin-top: 8px; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <div class="hdr-top">
+      <div class="brand">
+        <div class="logo">W4</div>
+        <div>
+          <h1>CONAREM Gineco — Atlas &amp; Radar 2021–2026</h1>
+          <p>Williams Ginecología 4.ª ed. · Secciones 1–5 · 241 preguntas oficiales (Acta N.° 12/2025)</p>
+        </div>
+      </div>
+
+      <div class="hdr-search">
+        <input id="globalSearch" type="search" placeholder="Buscar tema, fármaco, FIGO, ID..." aria-label="Búsqueda global">
+      </div>
+
+      <div class="hdr-actions">
+        <span class="badge b-emerald" id="hdrProg">0 / 26 dominados</span>
+        <button class="btn btn-sm" id="btnTheme" type="button">Oscuro</button>
+        <button class="btn btn-sm btn-teal" id="btnExport" type="button">Exportar</button>
+        <button class="btn btn-sm" id="btnImportOpen" type="button">Importar</button>
+        <button class="btn btn-sm btn-rose" id="btnResetOpen" type="button">Reiniciar</button>
+      </div>
+    </div>
+
+    <nav class="top-tabs" aria-label="Navegación principal">
+      <button class="tab-btn active" data-tab="radar" type="button">Radar &amp; Patrones</button>
+      <button class="tab-btn" data-tab="atlas" type="button">Atlas por Sección (26)</button>
+      <button class="tab-btn" data-tab="espejos" type="button">Espejos &amp; Repeticiones</button>
+      <button class="tab-btn" data-tab="alertas" type="button">Alertas &amp; Auditoría</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: RADAR & PATRONES ==================== -->
+  <section id="view-radar" class="view active">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-lbl">Banco vigente</div><div class="kpi-val" style="color:var(--teal)">241</div><div class="kpi-sub">Williams Sec. 1–5 (2021–2026)</div></div>
+      <div class="kpi"><div class="kpi-lbl">Temas Atlas</div><div class="kpi-val" style="color:var(--indigo)">26</div><div class="kpi-sub">Agrupados por sección</div></div>
+      <div class="kpi"><div class="kpi-lbl">Fijos 6/6 años</div><div class="kpi-val" style="color:var(--indigo)">6</div><div class="kpi-sub">89 preg. (36,9%)</div></div>
+      <div class="kpi"><div class="kpi-lbl">Pico / Aceleración</div><div class="kpi-val" style="color:var(--rose)">10</div><div class="kpi-sub">Alta tendencia 2025–2026</div></div>
+      <div class="kpi"><div class="kpi-lbl">Silencio 2026</div><div class="kpi-val" style="color:var(--amber)">7</div><div class="kpi-sub">Efecto rebote 2027</div></div>
+      <div class="kpi"><div class="kpi-lbl">Alertas PDF</div><div class="kpi-val" style="color:var(--violet)">12</div><div class="kpi-sub">6 discrep. + 6 sin marca 2025</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-h">
+          <h2>Evolución anual por Sección (SVG)</h2>
+          <span class="badge b-rose">Giro 2026: S4 36% · S5 16% · S2 16%</span>
+        </div>
+        <div id="radarChartWrap"></div>
+        <div class="legend">
+          <span><i style="background:#0f766e"></i>S1 Benignos</span>
+          <span><i style="background:#3730a3"></i>S2 Endocrino</span>
+          <span><i style="background:#0284c7"></i>S3 Piso Pélvico</span>
+          <span><i style="background:#be123c"></i>S4 Oncología</span>
+          <span><i style="background:#d97706"></i>S5 Cirugía</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <h2>Comparativa 2021–2023 vs 2024–2026 vs 2026</h2>
+          <span class="badge b-neutral">21–23: 98 · 24–26: 143</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Sección Williams</th><th>Total</th><th>2021–23</th><th>2024–26</th><th>Solo 2026</th><th>Tendencia</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>S1</strong> Benignos (8 temas)</td><td>64 (26,6%)</td><td>29 (29,6%)</td><td>35 (24,5%)</td><td>12 (24%)</td><td><span class="badge b-teal">Estable</span></td></tr>
+              <tr><td><strong>S2</strong> Endocrino (6 temas)</td><td>73 (30,3%)</td><td>26 (26,5%)</td><td>47 (32,9%)</td><td><strong>8 (16%)</strong></td><td><span class="badge b-amber">Cayó 20→8</span></td></tr>
+              <tr><td><strong>S3</strong> Piso pélvico (4 temas)</td><td>25 (10,4%)</td><td>10 (10,2%)</td><td>15 (10,5%)</td><td>4 (8%)</td><td><span class="badge b-neutral">Constante</span></td></tr>
+              <tr><td><strong>S4</strong> Oncología (7 temas)</td><td>64 (26,6%)</td><td>28 (28,6%)</td><td>36 (25,2%)</td><td><strong>18 (36%)</strong></td><td><span class="badge b-rose">Saltó 9→18</span></td></tr>
+              <tr><td><strong>S5</strong> Cirugía (1 tema / 4 bl.)</td><td>15 (6,2%)</td><td>5 (5,1%)</td><td>10 (7,0%)</td><td><strong>8 (16%)</strong></td><td><span class="badge b-rose">Saltó 0→8</span></td></tr>
+              <tr style="background:var(--surface-2);font-weight:700;"><td>Total Williams Sec. 1–5</td><td>241</td><td>98</td><td>143</td><td>50</td><td>100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="soft mt-2">
+          Nota metodológica: 2024 tiene 46 preg. disponibles (el PDF salta de P40 a P45). Las 55 restantes de las 296 del Excel son 7 transversales y 48 históricas de Obstetricia (fuera del temario vigente Acta 12/2025). Verificación (241): <strong>212 Confirmada (88,0%)</strong> · 17 Con matiz (7,1%) · 6 Discrepancia (2,5%) · 6 Verificar PDF 2025 (2,5%).
+        </p>
+      </div>
+    </div>
+
+    <!-- 4 Bloques de Revisión Especial Destacada -->
+    <div class="grid-2 mt-2" style="margin-top:14px;">
+      <div class="card">
+        <div class="card-h">
+          <h3>★ Núcleo Invariable (6/6 y 5/6 años)</h3>
+          <span class="badge b-indigo">11 temas = 154/241 (63,9%)</span>
+        </div>
+        <p class="soft"><strong>6/6 convocatorias (89 preg., 36,9%):</strong></p>
+        <div class="radar-chips" id="rcFixed6"></div>
+        <p class="soft mt-2"><strong>5/6 convocatorias (65 preg., 27,0%):</strong></p>
+        <div class="radar-chips" id="rcFixed5"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <h3>🔥 Picos y Temas Emergentes 2025–2026</h3>
+          <span class="badge b-rose">Alta aceleración</span>
+        </div>
+        <p class="soft">Toca cualquier tema para abrir su mini-resumen comparativo:</p>
+        <div class="radar-chips" id="rcPicos"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <h3>🔄 Efecto Rebote (Silencio en 2026)</h3>
+          <span class="badge b-amber">Riesgo alto 2027</span>
+        </div>
+        <p class="soft">Temas con peso histórico fuerte que cayeron a 0 en 2026 (o S2 en bloque 20→8):</p>
+        <div class="radar-chips" id="rcRebote"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <h3>⚠️ Patrón de "Preguntas Trampa / Cambio de Criterio"</h3>
+          <span class="badge b-violet">Auditoría crítica</span>
+        </div>
+        <p class="muted mb-2">
+          El examen mezcla clasificaciones duales (Tipo I vs II), actualizaciones entre ediciones (FIGO 2018 vs pre-2018, pubertad 13/15 vs 16 a, IOP, <em>M. genitalium</em>) y rangos numéricos literales de Williams.
+        </p>
+        <div class="radar-chips">
+          <button class="r-chip" type="button" data-go-tab="alertas">Ver 6 discrepancias clave →</button>
+          <button class="r-chip" type="button" data-go-tab="alertas">Ver 6 ítems 2025 sin marca OCR →</button>
+          <button class="r-chip" type="button" data-go-tab="alertas">Ver 17 "Con matiz / Cambio criterio" →</button>
+          <button class="r-chip" type="button" data-go-tab="espejos">Ir a 18 pares espejo →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: ATLAS POR SECCIÓN ==================== -->
+  <section id="view-atlas" class="view">
+    <div class="card">
+      <div class="chip-row" id="secFilterRow">
+        <button class="f-chip active" data-sec="all">Todas (26)</button>
+        <button class="f-chip" data-sec="1">S1 Benignos (8)</button>
+        <button class="f-chip" data-sec="2">S2 Endocrino (6)</button>
+        <button class="f-chip" data-sec="3">S3 Piso Pélvico (4)</button>
+        <button class="f-chip" data-sec="4">S4 Oncología (7)</button>
+        <button class="f-chip" data-sec="5">S5 Cirugía (1)</button>
+      </div>
+      <div class="chip-row mt-2" id="radarFilterRow">
+        <button class="f-chip active" data-rf="all">Todos</button>
+        <button class="f-chip" data-rf="fijo">★ Fijo 6/6</button>
+        <button class="f-chip" data-rf="pico">🔥 Pico 2026</button>
+        <button class="f-chip" data-rf="rebote">🔄 Rebote</button>
+        <button class="f-chip" data-rf="alerta">⚠️ Alerta/Cambio</button>
+        <button class="f-chip" data-rf="pendiente">Pendientes</button>
+        <button class="f-chip" data-rf="repasar">Repasar</button>
+        <button class="f-chip" data-rf="dominado">Dominado</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <span class="soft" id="atlasCount">Mostrando 26 de 26 temas</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm" id="btnExpandAll" type="button">Expandir todos</button>
+          <button class="btn btn-sm" id="btnCollapseAll" type="button">Contraer todos</button>
+        </div>
+      </div>
+    </div>
+    <div id="atlasContainer"></div>
+  </section>
+
+  <!-- ==================== TAB 3: ESPEJOS & REPETICIONES ==================== -->
+  <section id="view-espejos" class="view">
+    <div class="card">
+      <div class="card-h">
+        <h2>1. Matriz "Preguntaron X → Estudia Y" (18 pares espejo)</h2>
+        <span class="badge b-indigo" id="mirrorProg">0 / 18 estudiados</span>
+      </div>
+      <p class="muted">Cada tarjeta contrasta el concepto que ya cayó en CONAREM (izquierda) con su contracara exacta que más probabilidades tiene de caer en 2027 (derecha).</p>
+      <div class="mirror-grid mt-2" id="mirrorGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h2>2. Las 22 Repeticiones Clave del Temario Williams</h2>
+        <select id="repSecFilter" style="padding:5px 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.78rem;">
+          <option value="all">Todas las secciones (22)</option>
+          <option value="1">Sección 1</option>
+          <option value="2">Sección 2</option>
+          <option value="3">Sección 3</option>
+          <option value="4">Sección 4</option>
+          <option value="5">Sección 5</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>N°</th><th>Concepto</th><th>Tipo</th><th>Sec.</th><th>Apariciones</th><th>IDs / Referencia</th><th>Dato clave</th></tr>
+          </thead>
+          <tbody id="repBody"></tbody>
+        </table>
+      </div>
+      <p class="soft mt-2">Nota: Existen 2 repeticiones históricas adicionales de Obstetricia en 2021–2022 que quedan fuera del temario vigente (Acta N.° 12/2025).</p>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: ALERTAS & AUDITORÍA ==================== -->
+  <section id="view-alertas" class="view">
+    <div class="card">
+      <div class="card-h">
+        <h2>1. Las 6 Discrepancias Clave en Williams (prioridad PDF original)</h2>
+        <span class="badge b-rose">Revisar antes del examen</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Sec. / Tema</th><th>OCR / Excel</th><th>Williams 4.ª ed.</th><th>Estado / Acción</th></tr></thead>
+          <tbody id="discBody"></tbody>
+        </table>
+      </div>
+      <p class="soft mt-2">Nota breve: existen 2 discrepancias históricas de Obstetricia fuera del temario vigente (<code>2021-P13</code> y <code>2021-P24</code>).</p>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h2>2. Los 6 Ítems de 2025 sin marca clara en OCR</h2>
+        <span class="badge b-amber">Verificar en PDF</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Sec. / Tema</th><th>Alternativas evaluadas</th><th>Registro en Excel / PDF</th></tr></thead>
+          <tbody id="ocr2025Body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--emerald);">
+      <div class="card-h" style="margin-bottom:4px;">
+        <h3>3. Nota confirmada de <code>2026-P01</code> (ya corregida)</h3>
+        <span class="badge b-emerald">Confirmada C</span>
+      </div>
+      <p class="muted">El Excel previo marcaba <strong>A</strong> (seroso de alto grado, propio del Tipo II). Ya verificado: la respuesta correcta es <strong>C</strong> (exposición estrogénica prolongada sin oposición — Carcinoma endometrial Tipo I).</p>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h2>4. Los 17 ítems "Con matiz / Evolución de criterio" (Williams 4e)</h2>
+        <span class="badge b-violet">Trampas de edición</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Sec.</th><th>Clave examen (Williams 4e)</th><th>Matiz clínico / actualización</th></tr></thead>
+          <tbody id="matizBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Mobile Bottom Nav -->
+<nav class="bottom-nav" aria-label="Navegación móvil">
+  <button class="bnav-btn active" data-tab="radar" type="button">Radar</button>
+  <button class="bnav-btn" data-tab="atlas" type="button">Atlas (26)</button>
+  <button class="bnav-btn" data-tab="espejos" type="button">Espejos</button>
+  <button class="bnav-btn" data-tab="alertas" type="button">Alertas</button>
+</nav>
+
+<!-- Modal Importar -->
+<div class="modal-bg" id="importModal">
+  <div class="modal">
+    <h3>Importar progreso (JSON)</h3>
+    <p class="muted mb-2">Carga un respaldo de <code>conarem_resumenes_progress_v1</code>.</p>
+    <input type="file" id="importFile" accept=".json,application/json" style="width:100%;">
+    <div class="modal-actions">
+      <button class="btn" id="btnImpCancel" type="button">Cancelar</button>
+      <button class="btn btn-teal" id="btnImpMerge" type="button">Combinar</button>
+      <button class="btn btn-amber" id="btnImpReplace" type="button">Reemplazar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Reiniciar -->
+<div class="modal-bg" id="resetModal">
+  <div class="modal">
+    <h3>Reiniciar progreso del Atlas</h3>
+    <p class="muted mb-2">Se borrarán estados, notas personales y tarjetas estudiadas de <code>conarem_resumenes_progress_v1</code>. No afecta tu banco de preguntas.</p>
+    <p class="muted" style="font-weight:700;">Escribe <code>REINICIAR</code> para confirmar:</p>
+    <input id="resetTxt" type="text" placeholder="REINICIAR" style="width:100%;margin-top:6px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);">
+    <div class="modal-actions">
+      <button class="btn" id="btnRstCancel" type="button">Cancelar</button>
+      <button class="btn btn-rose" id="btnRstConfirm" type="button">Confirmar borrado</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'conarem_resumenes_progress_v1';
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+  function defaultStore() {
+    return { theme: 'light', statusByTopic: {}, notesByTopic: {}, studiedCards: {} };
+  }
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultStore();
+      const p = JSON.parse(raw);
+      return {
+        theme: p.theme === 'dark' ? 'dark' : 'light',
+        statusByTopic: p.statusByTopic && typeof p.statusByTopic === 'object' ? p.statusByTopic : {},
+        notesByTopic: p.notesByTopic && typeof p.notesByTopic === 'object' ? p.notesByTopic : {},
+        studiedCards: p.studiedCards && typeof p.studiedCards === 'object' ? p.studiedCards : {}
+      };
+    } catch { return defaultStore(); }
+  }
+  let store = loadStore();
+  function saveStore() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch {}
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._id); t._id = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', store.theme);
+    document.getElementById('btnTheme').textContent = store.theme === 'dark' ? 'Claro' : 'Oscuro';
+  }
+  applyTheme();
+  document.getElementById('btnTheme').onclick = () => {
+    store.theme = store.theme === 'dark' ? 'light' : 'dark';
+    saveStore(); applyTheme();
+  };
+
+  // ==================== DATA: SECTIONS ====================
+  const SECTIONS = [
+    { id: 1, cls: 's1', name: 'Sección 1: Trastornos benignos en ginecología', meta: '8 temas · 64 preg (26,6%) · [7, 10, 12, 8, 15, 12]', banner: '' },
+    { id: 2, cls: 's2', name: 'Sección 2: Endocrinología de la reproducción, esterilidad y menopausia', meta: '6 temas · 73 preg (30,3%) · [5, 9, 12, 19, 20, 8]', banner: '¡OJO! Mayor peso histórico (30,3% total y 32,9% en 2024–2026), con caída abrupta en 2026 (20→8): riesgo muy alto de rebote en 2027.' },
+    { id: 3, cls: 's3', name: 'Sección 3: Medicina y cirugía reconstructiva de la pelvis femenina', meta: '4 temas · 25 preg (10,4%) · [2, 1, 7, 6, 5, 4]', banner: '' },
+    { id: 4, cls: 's4', name: 'Sección 4: Oncología ginecológica', meta: '7 temas · 64 preg (26,6%) · [9, 5, 14, 9, 9, 18]', banner: '¡Mayor explosión en 2026! Saltó de 9 (18%) → 18 preguntas (36%), liderado por Ovario (8) y Endometrio (5).' },
+    { id: 5, cls: 's5', name: 'Sección 5: Aspectos de la cirugía ginecológica', meta: '1 tema (4 subbloques) · 15 preg (6,2%) · [2, 0, 3, 2, 0, 8]', banner: '¡Salto histórico en 2026: 0 → 8 preguntas (16% del examen)! Consolidado como bloque de alto rendimiento.' }
+  ];
+
+  // ==================== DATA: 26 TOPICS ====================
+  const TOPICS = [
+    // S1 (8)
+    {
+      id:'t1', rank:1, sec:1, name:'SUA, endometrio benigno, miomas e histeroscopia', total:18, years:[2,3,3,0,6,4], ny:'5/6', prio:'Alta', tags:['pico','alerta'], badgeTxt:'🔥 Pico reciente',
+      asked:'FIGO 8 cervical (2026-P39), parasitarios (2021-P40, 2022-P46), progesterona mitógeno decisivo (2021-P43, 2025-P22), menor conversión E2→E1 (2025-P18), tabaco protector / origen monoclonal (2023-P42), RFA <7 cm (2026-P24), EAU contraindicación pediculados (2025-P12 *verificar PDF*), ecografía método inicial miomas (2025-P28), histerectomía indicación más común premenopausia = miomatosis (2025-P45), histeroscopia visualiza cavidad y ostium (2026-P08), sangrado en niñas = cuerpo extraño (2026-P26), fase secretora ecogénica uniforme (2023-P50, 2025-P33), Pipelle negativo requiere estudio adicional si persiste sangrado (2022-P29), HMP/menorragia e hipomenorrea (2022-P41, 2023-P43).',
+      tables:[
+        {t:'Clasificación FIGO de miomas (0 a 8)', h:['Tipo','Localización'], r:[['0','Pediculado intracavitario'],['1','Submucoso <50% intramural'],['2','Submucoso ≥50% intramural'],['3','100% intramural en contacto con endometrio'],['4','Intramural'],['5','Subseroso ≥50% intramural'],['6','Subseroso <50% intramural'],['7','Subseroso pediculado'],['8','Otros: cervical, ligamento ancho, parasitario'],['Híbridos','Ej. 2–5 (submucoso a subseroso)']]},
+        {t:'PALM-COEIN completo', h:['Grupo','Categorías'], r:[['Estructurales (PALM)','Pólipo · Adenomiosis · Leiomioma · Malignidad/hiperplasia'],['No estructurales (COEIN)','Coagulopatía · Disfunción Ovulatoria · Endometrial · Iatrogénica · No clasificada']]},
+        {t:'Degeneraciones y Tratamientos de miomas', h:['Aspecto','Detalle clave Williams 4e'], r:[['Degeneraciones','Hialina (más común), calcificada (posmenopáusica), quística, mixoide, grasa, roja/carnosa (isquemia/necrosis típica en embarazo — manejo conservador).'],['Médico / Procedimientos','AINEs/TXA/hormonal (síntomas), agonistas GnRH (reducción preop.), EAU (CI: embarazo, infección, sospecha malignidad, pediculados subserosos o submucosos [2025-P12]), RFA laparoscópica/HALT (<7 cm), miomectomía (histeroscópica 0–2 vs laparoscópica/abierta), histerectomía (definitivo).']]},
+        {t:'Endometrio por ciclo (ETV) + Terminología SUA', h:['Fase / Término','Descripción'], r:[['Menstrual / Folicular / Secretora / Posmenop.','Menstrual: fina 1–4 mm · Folicular: trilaminar · Secretora: ecogénica uniforme gruesa · Posmenopausia: corte clásico ≤4 mm sin sangrado (biopsia si >4–5 mm o sangrado).'],['Terminología SUA','HMP (>80 mL o >7 días), hipomenorrea (escaso), sangrado intermenstrual, oligomenorrea (actual: infrecuente >38 d vs clásico >35 d).']]}
+      ],
+      mirror:['PALM-COEIN específico (diferenciar estructural vs no estructural).','Tipos FIGO 0–7 (en especial 1 vs 2 y 3 vs 4).','Degeneración roja (embarazo) vs hialina (más común).','Corte endometrial posmenopáusico y causas de sangrado prepuberal (cuerpo extraño vs pubertad precoz vs sarcoma botrioide).'],
+      alert:'2025-P12 sin marca OCR (EAU en pediculados: Excel anotó Real PDF D — submucosos pediculados). 2026-P24 (RFA <7 cm HALT) con matiz.'
+    },
+    {
+      id:'t4', rank:4, sec:1, name:'Vulvovaginitis, ITS y dermatosis vulvares', total:16, years:[1,2,3,5,2,3], ny:'6/6', prio:'Alta', tags:['fijo','alerta'], badgeTxt:'★ Fijo 6/6',
+      asked:'SCT 4 mayores + 3 menores (2026-P07) y síncope ortostático (2025-P02), VB causa más común secreción y clindamicina óvulos/base oleosa evitar látex 5 días (2022-P42, 2026-P18), flora normal Lactobacillus/pH/anaerobios 10:1 (2023-P49), M. genitalium azitromicina 1 g (2022-P44 *matiz CDC 2021*), HSV-1/2 latencia ganglio raíz dorsal/tasa exposición ~70% (2023-P48, 2024-P03, 2026-P46), LGV C. trachomatis L1–L3 (2024-P22), liquen escleroso (20–30% autoinmune, clobetasol 1.ª línea, empeora de noche — 2023-P47, 2024-P09, 2025-P37), vulvodinia multifactorial (2024-P08), siringoma exocrino benigno (2024-P10), Behçet vasculitis (2021-P48).',
+      tables:[
+        {t:'Comparativa de 3 Vaginitis', h:['Entidad','pH / Flujo','Microscopía / Tratamiento'], r:[['Vaginosis bacteriana','pH >4,5 · olor aminas/KOH+','Clue cells · Metronidazol/clindamicina (óvulos base oleosa dañan látex 5 d).'],['Candidiasis vulvovaginal','pH ≤4,5 · grumosa "requesón"','Hifas/pseudohifas KOH · Azoles/fluconazol.'],['Tricomoniasis','pH >4,5 · espumosa amarillo-verdosa, cérvix en fresa','Protozoo móvil · Metronidazol + tratar pareja.']]},
+        {t:'Comparativa de las 5 Úlceras Genitales (ITS)', h:['ITS','Clínica','Tratamiento'], r:[['Sífilis (T. pallidum)','Indolora, indurada, única','Penicilina G benzatínica'],['Herpes (HSV-1/2)','Vesículas/úlceras dolorosas múltiples agrupadas, ganglio raíz dorsal','Aciclovir/valaciclovir'],['Chancroide (H. ducreyi)','Dolorosa, blanda, adenopatía supurativa','Azitromicina/ceftriaxona'],['LGV (C. trachomatis L1–L3)','Úlcera fugaz indolora + bubón / "signo del surco"','Doxiciclina 21 d'],['Donovanosis (K. granulomatis)','Indolora "carne roja" sangrante, cuerpos de Donovan','Azitromicina']]},
+        {t:'Dermatosis y Lesiones Benignas Vulvares', h:['Entidad','Rasgo distintivo'], r:[['Liquen escleroso','Posmenopáusica, placas blancas atróficas "en 8", prurito nocturno, 20–30% autoinmune, riesgo CE vulvar ~4–5%, 1.ª línea clobetasol.'],['Liquen plano','Erosiones violáceas/estrías de Wickham, mucosa oral/vaginal, corticoides tópicos.'],['Liquen simple crónico','Hiperqueratosis por rascado crónico; romper ciclo picor-rascado.'],['Lesiones benignas','Siringoma (glándula ecrina), Bartholin (marsupialización/Word), Gartner (Wolff lateral), Skene, hidradenoma papilífero.']]},
+        {t:'Criterios SCT (estafilococo)', h:['Grupo','Criterios'], r:[['Clave Williams/2026-P07','4 criterios principales + 3 menores.'],['Clásicos CDC','Fiebre ≥38,9 °C, exantema macular difuso, descamación (1–2 sem), hipotensión (PAS ≤90 u ortostatismo/síncope), ≥3 sistemas orgánicos + serología/hemocultivos negativos.']]}
+      ],
+      mirror:['Criterios de Amsel (3/4).','Tricomoniasis (cérvix en fresa, tratar pareja).','Diferenciación sífilis vs chancroide vs donovanosis.','Liquen plano vs simple crónico; M. genitalium pauta secuencial actual (doxiciclina + azitro/moxi).'],
+      alert:'2022-P44 (M. genitalium): Williams 4e = azitromicina 1 g VO dosis única; CDC 2021 actualizó a terapia secuencial.'
+    },
+    {
+      id:'t9', rank:9, sec:1, name:'Endometriosis, adenomiosis y dolor pélvico', total:14, years:[1,3,1,0,7,2], ny:'5/6', prio:'Alta', tags:['pico','alerta'], badgeTxt:'🔥 Pico 2025',
+      asked:'Adenomiosis ecografía pared asimétrica (2026-P05) y síntomas SMA+dismenorrea (2025-P14), endometriosis laparoscopia dx primario (2021-P38, 2025-P26), endometrioma ETV especificidad (2023-P41), fisiopatología dolor/citoquinas (2025-P25), infertilidad asociada (2025-P35), lesiones histológicas (*discrepancia 2022-P30*), danazol 17α-etinil testosterona (2022-P31), dismenorrea primaria por PG (2025-P04) y diagnóstico por exclusión (2026-P45), dismenorrea secundaria causa #1 = endometriosis (2025-P39), adherencias factores de riesgo (2025-P05), cistitis intersticial (*discrepancia 2022-P32*).',
+      tables:[
+        {t:'Endometriosis vs Adenomiosis', h:['Rasgo','Endometriosis','Adenomiosis'], r:[['Ubicación','Ectópico fuera de cavidad uterina','Dentro del miometrio'],['Perfil','Joven, infertilidad, dismenorrea/dispareunia/disquecia','Multípara ~40 años, útero globuloso blando + SMA + dismenorrea'],['Imagen ETV/RM','Endometrioma "vidrio esmerilado"','Asimetría pared, estriaciones lineales, quistes miometriales, zona unión >12 mm en RM']]},
+        {t:'Lesiones laparoscópicas & Escalonamiento terapéutico', h:['Categoría','Detalle'], r:[['Lesiones laparoscópicas','Típicas oscuras ("quemadura de pólvora", azul-negras), atípicas rojas (activas/vasculares, vesículas, flama) y blancas/cicatriciales (antiguas/fibrosas — alerta 2022-P30).'],['Tratamiento escalonado','AINEs → ACO/progestinas (dienogest, noretindrona, DIU-LNG) → agonistas GnRH (leuprolide + add-back) / antagonistas (elagolix) → inhib. aromatasa / danazol (2.ª línea, androgénico) → cirugía conservadora o definitiva.'],['Teorías','Sampson (menstruación retrógrada >90%), metaplasia celómica, diseminación linfática/hematógena, inducción.']]},
+        {t:'Dismenorrea primaria vs secundaria + Cistitis intersticial', h:['Entidad','Clave'], r:[['Dismenorrea primaria','Sin patología, PG F2α/E2, AINEs/ACO.'],['Dismenorrea secundaria','Endometriosis (#1), adenomiosis, miomas, EIP.'],['Cistitis intersticial','Tríada dolor pélvico + urgencia + polaquiuria, urocultivo neg., cistoscopia con glomerulaciones/úlceras de Hunner (alerta 2022-P32).']]}
+      ],
+      mirror:['Endometrioma vs cuerpo lúteo hemorrágico en ETV.','Zona de unión >12 mm en RM para adenomiosis.','Efectos secundarios de danazol / agonistas GnRH (terapia add-back).','Clasificación rASRM.'],
+      alert:'2022-P30 (Confirmado A "lesiones blancas" en Revisar_en_PDF — memorizar trampa frente a lesiones oscuras) y 2022-P32 (corregido a D "cambios mucosos a la cistoscopía").'
+    },
+    {
+      id:'t17', rank:17, sec:1, name:'Anticoncepción', total:5, years:[1,2,1,1,0,0], ny:'4/6', prio:'Comp.', tags:['rebote'], badgeTxt:'🔄 Rebote 2025–26',
+      asked:'Eficacia OMS vasectomía (2024-P04), DIU T-Cu 380A contraindicación Wilson (2023-P46), AOC protector ovario/endometrio (2021-P21, 2022-P43), anillo vaginal = etonogestrel (2022-P45).',
+      tables:[
+        {t:'4 Niveles de eficacia OMS (uso típico, 1.er año — Williams Cuadro 5-1)', h:['Nivel','Tasa fallo','Métodos'], r:[['Nivel 1','<1%','LNG-IUS 52 mg (0,1%), implante etonogestrel (0,1%), vasectomía (0,15%), esterilización fem. (0,5%), T-Cu 380A (0,8%).'],['Nivel 2','4–7%','DMPA (4%), ACO combinado / parche / anillo / POP (7%).'],['Nivel 3','13–24%','Condón masc. (13%), fem. (21%), diafragma (24%).'],['Nivel 4','≥14–28%','Espermicidas (28%), esponja.']]},
+        {t:'Contraindicaciones Cat. 4 OMS (AOC) & Progestágenos', h:['Aspecto','Detalle'], r:[['Cat. 4 de AOC','Edad ≥35 + tabaco ≥15 cig/día, migraña con aura, HTA ≥160/100 o enf. vascular, TVP/TEP actual o previo, cardiopatía isquémica/ACV, Ca mama actual, lactancia <6 sem posparto, cirugía mayor con inmovilización, hepatopatía descompensada/tumores hepáticos.'],['Vías y progestágenos','Anillo (etonogestrel+EE), implante (etonogestrel), parche (norelgestromina+EE), DIU hormonal (levonorgestrel), T-Cu 380A (CI: enf. Wilson, alergia cobre, infección pélvica activa, distorsión cavidad, Ca cervical/endometrial).'],['Beneficios no anticonceptivos','Protección Ca ovario (~50%), endometrio y colorrectal; menos anemia, quistes funcionales y dismenorrea.']]}
+      ],
+      mirror:['Categoría 4 de AOC (migraña con aura, tabaco ≥35 años).','Anticoncepción de emergencia (LNG vs ulipristal vs DIU-Cu — el más eficaz).','Tasas de fallo exactas y duración de LNG-IUS / implante / T-Cu.'],
+      alert:''
+    },
+    {
+      id:'t18', rank:18, sec:1, name:'Embarazo ectópico y aborto (1.er trimestre)', total:4, years:[2,0,2,0,0,0], ny:'2/6', prio:'Comp.', tags:['rebote'], badgeTxt:'🔄 Rebote 2024–26',
+      asked:'Salpingostomía deseo fertilidad (2023-P44), trisomía autosómica más común en aborto aneuploide (2023-P45), anti-D 50 µg en aborto <12 sem (2021-P11), embarazo intersticial segmento proximal intramural (2021-P47).',
+      tables:[
+        {t:'Tratamiento de Ectópico', h:['Opción','Criterios clave'], r:[['Metotrexato (MTX)','Estabilidad hemodinámica, β-hCG ideal <5000, masa <3,5–4 cm sin LCF, sin CI renal/hepática/hematológica/lactancia/inmunosupresión. Dosis única 50 mg/m² → control día 4 y 7 (descenso ≥15%).'],['Salpingostomía','Conserva trompa si deseo fertilidad/trompa única; vigilar persistencia trofoblástica.'],['Salpinguectomía','Ruptura, paridad satisfecha, ectópico recurrente misma trompa, daño tubárico severo.']]},
+        {t:'Sitios, Factores de riesgo (OR) y Aborto', h:['Categoría','Detalle'], r:[['Sitios ectópico','Ampular (~70%, más frecuente), ístmico, fimbrial, intersticial (intramural, ruptura tardía cataclísmica), ovárico, cervical, cicatriz cesárea.'],['OR mayores','Ectópico previo (12,5), cirugía tubárica (4,0), tabaco >20/día (3,5), EPI/Chlamydia (3,4).'],['Aborto ETV / Rh','LCN ≥7 mm sin LCF, DMG ≥25 mm sin embrión, sin embrión ≥2 sem tras SG sin vitelino o ≥11 d con vitelino. Cromosomopatía #1: trisomía autosómica (#16), monosomía X, triploidía. Anti-D: 50 µg (<12 sem) vs 300 µg (≥12 sem).']]}
+      ],
+      mirror:['Esquema/seguimiento MTX (descenso ≥15% días 4–7).','Criterios ecográficos de pérdida gestacional temprana.','Localización más frecuente (ampular) y dosis anti-D ≥12 sem (300 µg).'],
+      alert:''
+    },
+    {
+      id:'t21', rank:21, sec:1, name:'Enfermedad inflamatoria pélvica e ITS', total:3, years:[0,0,0,0,0,3], ny:'1/6', prio:'Comp.', tags:['pico','alerta'], badgeTxt:'🔥 100% Emergente 2026',
+      asked:'Riesgo infertilidad 3.er episodio EPI ~40% (2026-P17), EPI subclínica trompas normales (2026-P40), Chlamydia reevaluar 3–12 m (2026-P42).',
+      tables:[
+        {t:'Criterios CDC de EPI & Infertilidad (Weström)', h:['Rubro','Detalle'], r:[['Infertilidad tubárica','1.er episodio ~8–12% · 2.º episodio ~23% · 3.º o más ~40–54% (examen 2026-P17: 40%).'],['Criterios mínimos','Dolor a movilización cervical, sensibilidad uterina o anexial.'],['Adicionales / Definitivos','Adicionales: T >38,3 °C, secreción anormal, leucocitos en fresco, VSG/PCR ↑, GC/CT+. Definitivos: biopsia endometritis, imagen absceso/líquido/trompa engrosada, laparoscopia.']]},
+        {t:'Tratamiento, Hospitalización y Seguimiento', h:['Aspecto','Detalle'], r:[['Regímenes ATB','Ambulatorio: ceftriaxona IM + doxiciclina 14 d ± metronidazol (CDC 2021 incluye metronidazol de rutina). Parenteral: cefoxitina/cefotetán + doxiciclina o clindamicina + gentamicina.'],['Hospitalización','Absceso tuboovárico, embarazo, fiebre alta/vómitos, falla ambulatoria 72 h, emergencia quirúrgica. Fitz-Hugh-Curtis: perihepatitis en "cuerdas de violín".'],['Seguimiento ITS','Chlamydia y gonococo: repetir prueba a los 3 meses (o siguiente visita hasta 12 m) para reinfección. Prueba de curación en embarazo a las 4 sem.']]}
+      ],
+      mirror:['Criterios de hospitalización en EPI.','Esquema triple antibiótico actual (ceftriaxona + doxiciclina + metronidazol).','Absceso tuboovárico (drenaje si no responde 48–72 h) y Fitz-Hugh-Curtis.'],
+      alert:'2026-P17 (~40% 3.er ep.) y 2026-P42 (Chlamydia repetir 3–12 m) tienen matiz en auditoría.'
+    },
+    {
+      id:'t24', rank:24, sec:1, name:'Ginecología benigna general', total:2, years:[0,0,1,1,0,0], ny:'2/6', prio:'Comp.', tags:[], badgeTxt:'Estable',
+      asked:'Ospemifeno en dispareunia por atrofia vulvovaginal (2024-P50), vulvitis en dispareunia de inserción (2023-P39).',
+      tables:[
+        {t:'Dispareunia superficial vs profunda & Manejo SGM', h:['Tipo','Causas / Tratamiento'], r:[['Superficial (inserción)','Vulvitis, vaginismo, vestibulodinia, atrofia/SGM, cicatriz episiotomía.'],['Profunda','Endometriosis, EIP, adherencias, miomas/quistes, retroversión uterina, cistitis intersticial.'],['Manejo SGM/atrofia','Lubricantes/hidratantes → estrógenos vaginales dosis bajas (1.ª línea hormonal) → ospemifeno (SERM oral) / DHEA intravaginal (prasterona).']]}
+      ],
+      mirror:['Diferenciar dispareunia profunda vs inserción.','Prasterona (DHEA intravaginal) vs ospemifeno vs estrógeno local.'],
+      alert:''
+    },
+    {
+      id:'t25', rank:25, sec:1, name:'Patología mamaria benigna', total:2, years:[0,0,1,1,0,0], ny:'2/6', prio:'Comp.', tags:[], badgeTxt:'Estable',
+      asked:'Fibroadenoma = anomalía focal desarrollo lobulillo (2024-P12), BI-RADS 4A = baja sospecha / biopsia (2023-P38).',
+      tables:[
+        {t:'BI-RADS completo (0 a 6)', h:['Cat.','Descripción / Riesgo','Conducta'], r:[['0','Incompleta','Estudios adicionales'],['1–2','Negativa / Benigna (0%)','Cribado habitual'],['3','Probablemente benigna (≤2%)','Control 6 meses'],['4A / 4B / 4C','4A baja (2–10%) · 4B mod (10–50%) · 4C alta (50–95%)','Biopsia'],['5 / 6','5 sugestiva ≥95% · 6 malignidad conocida','Biopsia / Tratamiento']]},
+        {t:'Lesiones benignas de mama', h:['Lesión','Clave'], r:[['Fibroadenoma','Joven, móvil, bien delimitado, hormonosensible.'],['Tumor filodes','Crecimiento rápido, estroma en "hojas", escisión con margen libre.'],['Papiloma intraductal','Causa #1 de telorrea hemática unilateral uniductal.'],['Otras','Quistes (aspirar si sintomático/complejo), ectasia ductal, mastitis (lactacional S. aureus/MRSA), necrosis grasa.']]}
+      ],
+      mirror:['Telorrea hemática unilateral (papiloma intraductal).','BI-RADS 3 vs 4A/B/C vs 5.','Tumor filodes vs fibroadenoma.'],
+      alert:''
+    },
+
+    // S2 (6)
+    {
+      id:'t3', rank:3, sec:2, name:'Menopausia, envejecimiento reproductivo y osteoporosis', total:16, years:[1,2,2,3,6,2], ny:'6/6', prio:'Alta', tags:['fijo','rebote','alerta'], badgeTxt:'★ Fijo 6/6',
+      asked:'T-score ≤ −2,5 (2026-P32), osteoporosis grave = ≤ −2,5 + fractura (2025-P23, 2026-P33), vía RANKL/OPG (2025-P06), SERM (2025-P07), bochornos vasodilatación/factores riesgo (2023-P23, 2025-P19), hipertiroidismo causa secundaria (2025-P20), STRAW transición temprana (2025-P41) y −4 cumbre (2024-P47), masa ósea adolescencia tardía (2024-P48), FRAX riesgo 10 años (2021-P45), estrógenos cautela hipocalcemia (2024-P06), estrona menopausia (2022-P33) vs estriol embarazo (*discrepancia 2023-P33*), índice maduración 0:40:60 (2022-P37).',
+      tables:[
+        {t:'STRAW+10 y los 4 Estrógenos fisiológicos', h:['Clasificación','Etapas / Detalle'], r:[['STRAW+10','−5 (reprod. temprano) · −4 (cumbre reproductiva) · −3b/−3a (reprod. tardío, AMH/AFC ↓) · −2 (transición temprana, variación ≥7 d) · −1 (transición tardía, amenorrea ≥60 d) · 0 (FMP, media 51,5 a) · +1a (1.er año) · +1b (años 2–5) · +2 (posmenop. tardía).'],['4 Estrógenos','E1 Estrona (menopausia, tejido adiposo) · E2 Estradiol (edad reproductiva, más potente) · E3 Estriol (embarazo, unidad fetoplacentaria) · E4 Estetrol (fetal).']]},
+        {t:'Densitometría OMS + Osteoporosis + Tratamiento', h:['Categoría','Valor / Fármacos'], r:[['OMS T-score','Normal ≥ −1,0 · Osteopenia −1,0 a −2,5 · Osteoporosis ≤ −2,5 · Grave ≤ −2,5 + ≥1 fractura por fragilidad.'],['FRAX (OMS)','Riesgo fractura a 10 años (umbral cadera ≥3% / osteoporótica mayor ≥20%).'],['Tratamiento','Antirresortivos: bisfosfonatos 1.ª línea, denosumab (anti-RANKL), raloxifeno, estrógenos. Anabólicos: teriparatida, abaloparatida, romosozumab.']]},
+        {t:'SERM comparados & THM', h:['Fármaco','Perfil'], r:[['Tamoxifeno','Antagonista mama / agonista endometrio y hueso (↑ riesgo Ca endometrio).'],['Raloxifeno','Antagonista mama y endometrio / agonista hueso (osteoporosis).'],['Ospemifeno / Bazedoxifeno','Ospemifeno: agonista vagina (dispareunia). Bazedoxifeno (+ estrógenos conjugados = sin progestina).'],['THM','CI absolutas: Ca mama/endometrio, sangrado inexplicado, TEV/TEP/ECV/ACV activo o reciente, hepatopatía activa, embarazo. Precaución: hipocalcemia pronunciada (2024-P06). Útero intacto → estrógeno + progestina.']]}
+      ],
+      mirror:['Etapas STRAW −1 y +1a/+1b/+2.','Denosumab (anti-RANKL) vs bisfosfonatos vs teriparatida.','Bazedoxifeno/raloxifeno vs tamoxifeno y ventana de oportunidad THM (<60 a o <10 a posmenop.).'],
+      alert:'2023-P33 (discrepancia resuelta: estriol = A embarazo, estrona = menopausia). 2024-P06 (hipocalcemia = precaución).'
+    },
+    {
+      id:'t8', rank:8, sec:2, name:'Endocrinología reproductiva general', total:14, years:[1,1,3,2,5,2], ny:'6/6', prio:'Alta', tags:['fijo','alerta'], badgeTxt:'★ Fijo 6/6',
+      asked:'SHO grado 2 (2024-P17) y paracentesis transvaginal (2026-P21), mastalgia+hiperprolactinemia bromocriptina (2026-P34), prolactina >100 ng/mL RM (2025-P17 *verificar PDF*), DHEA-S suprarrenal 90% vs ~100% (2025-P13 *verificar PDF*), meiosis II se completa en fecundación (2025-P31), MPA mayor afinidad glucocorticoide (2025-P43), teoría bicelular granulosa=aromatasa (2025-P49), SHBG hígado (2024-P31), fase secretora pico día +6 (2023-P29), fase lútea corta por ↓ LH (2023-P30), dopamina neurotransmisor (2023-P32), leuprolide/leucoprolide derivado GnRH (2021-P39, 2022-P47).',
+      tables:[
+        {t:'Teoría bicelular & Progestágenos', h:['Componente','Función / Perfil'], r:[['Teca interna (LH)','CYP17 → colesterol a androstenediona/testosterona.'],['Granulosa (FSH)','Aromatasa CYP19A1 → andrógenos a estrona/estradiol.'],['Progestágenos','17-OHP/MPA (mayor actividad glucocorticoide) · 19-nortestosterona/LNG (androgénica) · Drospirenona (antiandrogénica y antimineralocorticoide) · Dienogest (antiandrogénico/endometrio) · Norgestimato (baja androgenicidad).']]},
+        {t:'SHO (Grados), Hiperprolactinemia y Andrógenos', h:['Tema','Detalle clave'], r:[['SHO','Leve (ovarios <8 cm) · Moderado/G2 (distensión + dolor + náuseas/vómitos/diarrea, ascitis eco) · Grave (ascitis clínica/hidrotórax/disnea, Hto >45%, oligoanuria, ↓Na, ↑K) · Crítico (anuria, TE, SDRA). Manejo: hidratación, tromboprofilaxis, paracentesis transvaginal (evitar diuréticos rutina).'],['Hiperprolactinemia','PRL >20–25 ng/mL (repetir ayunas, descartar embarazo/hipotiroidismo/fármacos); >100 ng/mL sugiere prolactinoma → RM selar. 1.ª línea cabergolina (embarazo: bromocriptina). Agonista GnRH (flare→down-regulation) vs Antagonista (inmediato).'],['Origen andrógenos','DHEA-S (~90–99% suprarrenal — alerta 2025-P13), DHEA (50% sup/20% ov/30% perif), androstenediona (50/50), testosterona (25% ov/25% sup/50% perif).']]}
+      ],
+      mirror:['Teca (CYP17) vs granulosa (aromatasa).','Cabergolina vs bromocriptina y agonista vs antagonista GnRH.','SHO grave/crítico (Hto >45%) y drospirenona/ciproterona antiandrogénicos.'],
+      alert:'2025-P13 (DHEA-S 90% vs 100%, Excel anotó D) y 2025-P17 (PRL >100 ng/mL RM, Excel anotó B).'
+    },
+    {
+      id:'t10', rank:10, sec:2, name:'SOP, hiperandrogenismo y HSC no clásica', total:14, years:[0,1,2,5,5,1], ny:'5/6', prio:'Alta', tags:['pico','alerta'], badgeTxt:'🔥 79% en 24–26',
+      asked:'Virilización → tumor productor de andrógenos (2026-P15), pulsos GnRH ↑ frecuencia/↓ amplitud (2025-P09), resistencia insulina (2025-P29), HTA embarazo (2025-P34), metformina embarazo SOP (2025-P36), oligoanovulación criterio (2025-P42), amenorrea SOP por exceso andrógenos (2023-P27), HOMA-IR (2024-P34), acrocordones (2022-P35), CYP21A2 (2024-P14), prueba ACTH (*discrepancia 2024-P32* 17-OHP vs 17-OH-pregnenolona), teca estimulada por insulina + LH (2024-P15), eflornitina (2024-P35), dexametasona supresión hipercortisolismo (2023-P31).',
+      tables:[
+        {t:'Criterios diagnósticos de SOP', h:['Consenso','Regla'], r:[['Rotterdam 2003 (2/3)','Hiperandrogenismo (HA), oligoanovulación, PCOM en ETV (≥12–20 folículos 2–9 mm y/o vol. ≥10 mL).'],['NIH 1990 (2/2)','HA + oligoanovulación (sin eco).'],['AE-PCOS 2006 / NIH 2012','AE-PCOS: HA + (oligo o PCOM). NIH 2012: usa Rotterdam para 4 fenotipos (A–D). Siempre diagnóstico de exclusión.']]},
+        {t:'Diagnóstico diferencial de Hiperandrogenismo & Manejo SOP', h:['Entidad / Objetivo','Claves / Cortes bioquímicos'], r:[['SOP','Gradual desde adolescencia, testosterona normal o leve ↑.'],['HSC no clásica','CYP21A2 (21-hidroxilasa) → 17-OH progesterona basal >200 ng/dL o pos-ACTH 250 µg >1000 ng/dL. (3β-HSD = 17-OH pregnenolona).'],['Tumor ovárico/suprarrenal','Inicio rápido + virilización (clitoromegalia, voz grave): T >150–200 ng/dL o DHEA-S >700 µg/dL.'],['Cushing','Dexametasona 1 mg nocturna, cortisol libre urinario 24 h.'],['Manejo SOP','Sin deseo embarazo: pérdida peso 5–10% + ACO + espironolactona/eflornitina tópica + metformina si RI. Con deseo: letrozol 1.ª línea > clomifeno.']]}
+      ],
+      mirror:['Puntos de corte: T >150–200 ng/dL, DHEA-S >700 µg/dL, 17-OHP >200 / >1000 ng/dL.','Rotterdam vs NIH vs AE-PCOS y 4 fenotipos.','Escala Ferriman-Gallwey (≥8) y espironolactona teratógena (asociar ACO).'],
+      alert:'2024-P32: OCR/Excel = B (17-OH pregnenolona); Williams = C (17-OH progesterona); Excel Clave_Real_PDF anotó D (posible errata de fila — verificar PDF pág. 4).'
+    },
+    {
+      id:'t11', rank:11, sec:2, name:'Amenorrea, pubertad, hipogonadismo e insuficiencia ovárica', total:12, years:[1,2,3,1,3,2], ny:'6/6', prio:'Alta', tags:['fijo','alerta'], badgeTxt:'★ Fijo 6/6',
+      asked:'Pubertad retrasada 13 a sin caracteres (2026-P11) vs 16 a sin menarca (2023-P35 *cambio criterio!*), IOP criterio FSH >30–40 en 2 tomas ≥1 mes (2026-P44) vs antigua 30–40 sin tope (2021-P49 *matiz*), FSH marcador (2025-P08), sofocos síntoma más común (2025-P38 *verificar PDF*), AIS testículos intraabdominales (2025-P48), Kallmann alteración olfato/hipotalámica (2024-P30), hipogonadismo hipogonadotrópico en hipotálamo (2023-P28), pubertad precoz dependiente de gonadotropinas = tumores SNC (2023-P34), bolsa de Rathke adenohipófisis (2022-P34), amenorrea 2.ª FSH normal/baja #1 = SOP (2022-P40).',
+      tables:[
+        {t:'Amenorrea Primaria (Williams Cuadro 17-1) & Secundaria (17-2)', h:['Categoría','Causas / %'], r:[['1.ª Hipergonadotrópico (43%)','Turner 45,X (27%), disgenesia 46,XX (14%), 46,XY (2%).'],['1.ª Eugonadismo (30%)','MRKH (15%), SOP (7%), tabique (3%), himen imperforado (1%), AIS (1%).'],['1.ª Hipogonadotrópico (27%)','Retraso constitucional (14%), Kallmann/déficit GnRH (5%), SNC (5%), estrés/TCA (2%).'],['2.ª (1.º descartar embarazo)','FSH normal/baja (67,5%: SOP 28%, hipotalámico 18%, estrés/ejerc/alimento 15,5%), PRL ↑ (13%), FSH alta/IOP (10,5%), Asherman (7%), HA (2%).']]},
+        {t:'MRKH (Rokitansky) vs AIS (Morris) + Pubertad + IOP', h:['Cuadro','Rasgos clave'], r:[['MRKH vs AIS','Ambos: amenorrea 1.ª, mamas normales, sin útero. MRKH: 46,XX, vello normal, T femenina, anomalías renales. AIS: 46,XY, vello escaso/ausente, T masculina, testículos intraabdominales (gonadectomía post-puberal).'],['Pubertad retrasada','Actual (2026 / Williams 4e): sin caracteres a los 13 a, o sin menarca a los 15 a (o >3 a pos-telarca). Antiguo (2023-P35): 16 a sin menarca.'],['IOP (<40 años)','Amenorrea/oligo ≥4 m + 2 FSH >30–40 mUI/mL separadas ≥1 mes + E2 bajo. Asociar a FMR1/X frágil, tiroides/suprarrenal, Turner.']]}
+      ],
+      mirror:['Diferencial MRKH (46,XX) vs AIS (46,XY).','Causas de síndrome de Asherman (legrado).','Pubertad precoz periférica vs central y algoritmo TSH/PRL/FSH/progestina/E+P.'],
+      alert:'2023-P35 (16 a antiguo vs 13/15 a actual), 2021-P49 (<40 mU/mL antiguo vs >30–40 sin tope) y 2025-P38 (sin marca OCR, Excel anotó B sofocos).'
+    },
+    {
+      id:'t14', rank:14, sec:2, name:'Anatomía, embriología y malformaciones del tracto genital', total:9, years:[2,3,1,3,0,0], ny:'4/6', prio:'Media', tags:['rebote'], badgeTxt:'🔄 Rebote 2025–26',
+      asked:'Testosterona parácrina viriliza Wolff (2024-P36), quistes laterales vagina = Wolff/Gartner (2024-P37), trompas = Müller (2024-P38), tabique vaginal longitudinal por fusión lateral/resorción caudal Müller (2023-P26), útero unión Müller sem. 10 (2022-P03), clítoris bífido = extrofia vesical (2022-P36), ligamento infundíbulo-pélvico (2021-P01, 2022-P01), neovagina más usada = McIndoe (2021-P46).',
+      tables:[
+        {t:'Derivados embrionarios & Ligamentos uteropélvicos', h:['Estructura','Derivados / Contenido'], r:[['Müller (paramesonéfrico)','Trompas, útero, cérvix, 1/3 superior vagina (regresión en varón por AMH).'],['Wolff (mesonéfrico)','Epidídimo, deferente, vesícula seminal; en mujer: quiste de Gartner (lateral vagina).'],['Seno urogenital','2/3 inferiores vagina, vestíbulo, vejiga, uretra.'],['Malformaciones (AFS/ASRM)','I Agenesia/MRKH (McIndoe/Vecchietti/Frank) · II Unicorne · III Didelfo · IV Bicorne · V Septado (más abortos; metroplastia histeroscópica) · VI Arqueado · VII DES (útero en T).'],['Ligamentos','Infundíbulo-pélvico (vasos ováricos) · Cardinal/Mackenrodt (vasos uterinos + soporte I) · Uterosacro (nivel I/S2–S4) · Redondo (canal inguinal).']]}
+      ],
+      mirror:['Útero septado vs bicorne (contorno externo fúndico plano vs hendido).','Anomalía renal concomitante más frecuente (agenesia renal unilateral).','Contenido exacto de cada ligamento (IP = ováricos vs cardinal = uterinos).'],
+      alert:''
+    },
+    {
+      id:'t16', rank:16, sec:2, name:'Infertilidad, inducción de ovulación y reproducción asistida', total:8, years:[0,0,1,5,1,1], ny:'4/6', prio:'Media', tags:['pico'], badgeTxt:'🔥 88% en 24–26',
+      asked:'Declinación marcada fecundidad = 32 años (2026-P28), reserva ovárica = AMH (2025-P50), inhibidor aromatasa = letrozol (2024-P16), LH luteiniza granulosa postovulación (2024-P29), astenospermia (2024-P39), microdeleción cromosoma Y (2024-P40), hidrosálpinx >3 cm → salpinguectomía (2024-P45), prueba Sims-Huhner elasticidad moco (2023-P25).',
+      tables:[
+        {t:'Reserva ovárica, Inductores y Espermograma OMS', h:['Rubro','Detalle'], r:[['Reserva ovárica','AMH (más estable, indep. ciclo), CFA/ETV días 2–5, FSH+E2 días 2–4, inhibina B.'],['Inductores','Letrozol (1.ª línea SOP, menor riesgo múltiple), Citrato de clomifeno (SERM), Gonadotropinas (riesgo SHO/múltiples), Metformina (coadyuvante RI).'],['Espermograma OMS','Astenospermia (↓ movilidad), Oligospermia (↓ concentración), Teratozoospermia (↓ morfología), Necrospermia (muertos), Azoospermia (microdeleción Y AZFa/b/c).'],['Inicio de estudio','<35 a: tras 12 m · ≥35 a: tras 6 m · >40 a/oligomenorrea/EPI severa: inmediato. Declinación marcada ~32 a, acelerada >37 a.']]}
+      ],
+      mirror:['Oligospermia vs teratozoospermia vs azoospermia.','Cuándo estudiar tras 6 vs 12 meses.','Ventajas de letrozol sobre clomifeno en SOP y HSG tubárica.'],
+      alert:''
+    },
+
+    // S3 (4)
+    {
+      id:'t12', rank:12, sec:3, name:'Incontinencia urinaria / vejiga hiperactiva / cirugía antiincontinencia', total:10, years:[1,0,6,1,1,1], ny:'5/6', prio:'Media', tags:['fijo'], badgeTxt:'Estable 5/6',
+      asked:'Factor de riesgo = obesidad (2026-P02), inyección uretral = DEI (2025-P44), cabestrillo retropúbico acceso (2024-P07 *errata PDF*), anticolinérgicos efectos (2023-P17: ↑ FC), Burch fija a lig. ileopectíneo/Cooper (2023-P18), microcabestrillos (2023-P19), antagonistas α relajan esfínter interno (2023-P20), malla propiedad más importante = tamaño de poro (2021-P41, 2023-P21), vejiga hiperactiva (2023-P22).',
+      tables:[
+        {t:'Tipos de IU, Cirugías anti-IUE y Fármacos', h:['Categoría','Detalle Williams 4e'], r:[['Tipos de IU','Esfuerzo/IUE (hipermovilidad o DEI), Urgencia/VH (urgencia ± IU + polaquiuria + nicturia), Mixta, Rebosamiento (RPM alto), Funcional/Extrauretral (fístula).'],['Cirugías anti-IUE','TVT retropúbico (más eficaz en DEI, más perforación vesical — requiere cistoscopia) · TOT transobturador (menos perforación, más dolor inguinal) · Microcabestrillo · Burch (lig. iliopectíneo/Cooper) · Inyección uretral (DEI). Mallas tipo I macroporo >75 µm.'],['Fármacos','VH: anticolinérgicos (boca seca, estreñimiento, ↑FC, visión borrosa; CI glaucoma ángulo cerrado), mirabegrón (β3, vigilar HTA). Causan IU: α-bloqueantes (prazosina/tamsulosina), diuréticos, sedantes.']]}
+      ],
+      mirror:['Complicaciones TVT vs TOT.','Mirabegrón (β3) vs antimuscarínicos (glaucoma ángulo cerrado).','Residuo posmiccional anormal (>100–150 mL).'],
+      alert:''
+    },
+    {
+      id:'t13', rank:13, sec:3, name:'Anatomía funcional y soporte del piso pélvico', total:9, years:[1,1,1,3,3,0], ny:'5/6', prio:'Media', tags:['rebote','alerta'], badgeTxt:'🔄 Rebote 2026',
+      asked:'Eco transperineal (2025-P03 *verificar PDF*), punto Aa normal −3 cm (2025-P21), estadio IV POP-Q (≥ LVT − 2 cm) (2025-P32), cuerpo perineal (2024-P05), inervación recto/anal plexo hipogástrico inferior (2024-P20), esfínter urogenital (2024-P24 *errata uterovaginal*), diafragma pélvico = pubococcígeo (2023-P01), factor riesgo POP = parto vaginal (*discrepancia 2022-P39*), urodinamia cirugía simultánea prolapso + IUE (2021-P42).',
+      tables:[
+        {t:'POP-Q (9 puntos y Estadios 0–IV) + Niveles de DeLancey', h:['Elemento','Definición'], r:[['Puntos POP-Q','Aa/Ba (anterior, −3 a +3) · C (cérvix/cúpula) · D (fondo saco post.) · Ap/Bp (posterior, −3 a +3) · hg (hiato genital) · cp (cuerpo perineal) · lvt (longitud vaginal total).'],['Estadios POP-Q','0 (Aa/Ap −3) · I (< −1 cm) · II (−1 a +1 cm) · III (> +1 a < +(LVT−2)) · IV (≥ +(LVT−2) cm).'],['DeLancey','I: apical (cardinales/uterosacros) · II: lateral (arco tendinoso → cistocele/rectocele) · III: distal (cuerpo/membrana perineal).'],['Músculos','Diafragma pélvico = elevador del ano (puborrectal, pubococcígeo, iliococcígeo) + coccígeo. Esfínter urogenital = uretral + uretrovaginal + compresor uretra.']]}
+      ],
+      mirror:['Niveles de DeLancey I, II y III.','Puntos Ba/Bp/C/D/hg/lvt y Estadios I, II y III POP-Q.','Elevador del ano vs músculos perineales superficiales.'],
+      alert:'2022-P39 (corregido a D "parto vaginal") y 2025-P03 (sin marca OCR, confirmado A "eco transperineal").'
+    },
+    {
+      id:'t22', rank:22, sec:3, name:'Fístulas urogenitales', total:3, years:[0,0,0,1,1,1], ny:'3/6', prio:'Comp.', tags:['pico','alerta'], badgeTxt:'🔥 100% Emergente 24–26',
+      asked:'Simple <3 cm (2025-P01), complicada >3 cm (2024-P21), mayor frecuencia post-histerectomía laparoscópica (2026-P48 *matiz*).',
+      tables:[
+        {t:'FVV Simple vs Complicada + Diagnóstico y Manejo', h:['Aspecto','Detalle'], r:[['Simple vs Complicada','Simple: <2–3 cm, única, distante de cúpula/trígono, sin RT. Complicada: >3 cm, múltiple, trígono/uréter/cuello, pos-RT, recurrencia, malignidad, vagina corta.'],['Diagnóstico','Pérdida urinaria continua indolora 7–14 d postop. Azul de metileno / 3 torundas (distal clara = ureterovaginal; media/profunda azul = FVV), cistoscopia, uro-TC.'],['Manejo','Conservador (Foley 2–6 sem si mínima/precoz) o cirugía: Latzko vaginal, colgajo Martius, O\'Conor abdominal con epiplón.']]}
+      ],
+      mirror:['Prueba de doble colorante / 3 torundas (FVV vs ureterovaginal).','Técnica de Latzko y momento óptimo de reparación.'],
+      alert:'2026-P48 (mayor tasa tras histerectomía laparoscópica) con matiz.'
+    },
+    {
+      id:'t23', rank:23, sec:3, name:'Prolapso genital y pesarios', total:3, years:[0,0,0,1,0,2], ny:'2/6', prio:'Comp.', tags:['pico'], badgeTxt:'🔥 100% Emergente 24–26',
+      asked:'Pesario Gellhorn en prolapso moderado-grave (2024-P49), mal olor por retención secreciones (2026-P12), sangrado obliga a sospechar ulceración/abrasión vaginal (2026-P19).',
+      tables:[
+        {t:'Pesarios de Soporte vs Ocupación de Espacio', h:['Tipo','Ejemplos / Uso / Complicaciones'], r:[['Soporte','Anillo, Hodge, Shaatz — prolapso leve-moderado, compatibles con coito.'],['Ocupación de espacio','Gellhorn, Dona, Cubo — prolapso moderado-grave (estadio III–IV), no coito.'],['Complicaciones','Mal olor (retención secreciones → limpieza + estrógeno local) · Sangrado (ulceración/abrasión → retirar 2–4 sem + estrógeno local; descartar malignidad).']]}
+      ],
+      mirror:['Dona/cubo vs anillo.','Cuándo aplicar estrógeno tópico y manejo de úlcera por pesario.'],
+      alert:''
+    },
+
+    // S4 (7)
+    {
+      id:'t2', rank:2, sec:4, name:'Cáncer de cuello uterino / HPV / AIS', total:16, years:[3,1,4,3,1,4], ny:'6/6', prio:'Alta', tags:['fijo','alerta'], badgeTxt:'★ Fijo 6/6',
+      asked:'HPV-16 más oncogénico (2026-P25), E6–p53 (2021-P33), HPV dx por ácidos nucleicos (2024-P26), infección latente (2022-P49), transmisión contacto directo (2023-P13), Pap insatisfactorio repetir 2–4 m (2024-P27), células endometriales benignas en posmenopausia = riesgo Ca endometrio (2024-P28), AIS fertilidad + márgenes positivos → repetir escisión (2026-P14), LEEP facilidad (2023-P12), adenoescamoso poca queratinización (2023-P11), crecimiento tumoral (2025-P47 *verificar PDF*), disección ganglionar más precisa (2023-P10), FIGO IA1 antiguo (2021-P32 *matiz*), FIGO IIIC2 paraaórticos (2026-P31), embarazo IA1 (parto vaginal + reevaluar 6 sem — 2021-P35) vs IA2 sem 28 (cesárea clásica + HR — 2026-P35 *matiz*).',
+      tables:[
+        {t:'Estadificación completa FIGO 2018 (Cuello uterino)', h:['Estadio','Definición'], r:[['I (confinado)','IA1 (≤3 mm), IA2 (>3 a ≤5 mm) [eliminó 7 mm lateral], IB1 (≥5 mm a <2 cm), IB2 (2 a <4 cm), IB3 (≥4 cm).'],['II','IIA1 (<4 cm), IIA2 (≥4 cm), IIB (parametrio).'],['III','IIIA (1/3 inf. vagina), IIIB (pared pélvica/hidronefrosis), IIIC1 (ganglios pélvicos), IIIC2 (ganglios paraaórticos) [r=imagen, p=patología].'],['IV','IVA (mucosa vejiga/recto), IVB (metástasis a distancia).']]},
+        {t:'Biología HPV, AIS y Manejo por estadio', h:['Aspecto','Detalle clave'], r:[['HPV','Alto riesgo: HPV-16 (escamoso ~55–60%), HPV-18 (adenocarcinoma). Bajo riesgo: 6 y 11. Oncoproteínas: E6 degrada p53 · E7 inactiva pRb.'],['AIS','Lesiones saltadas → cono frío preferido. Sin deseo fertilidad: histerectomía simple. Con deseo fertilidad y márgenes (+): repetir escisión.'],['Tratamiento','IA1 sin ILV: cono o H. simple · IA2–IB2: HR + linfadenectomía (o traquelectomía si fertilidad) · ≥IB3 / IIB–IVA: quimiorradiación concurrente (cisplatino + braquiterapia).']]}
+      ],
+      mirror:['E7 → pRb y HPV-18 → adenocarcinoma.','IIIC1 (pélvicos) vs IIIC2 (paraaórticos) y IB1–IB3 (cortes 2 y 4 cm).','Quimiorradiación concurrente en IIB–IVA y AIS sin deseo fertilidad.'],
+      alert:'2025-P47 (sin marca OCR, Excel anotó C), 2021-P32 (IA1 pre-2018 lateral 7 mm eliminado) y 2026-P35 (IA2 embarazo con matiz).'
+    },
+    {
+      id:'t6', rank:6, sec:4, name:'Cáncer de endometrio / sarcomas uterinos', total:15, years:[2,2,1,2,3,5], ny:'6/6', prio:'Alta', tags:['fijo','pico','alerta'], badgeTxt:'★ Fijo 6/6 + 🔥 Pico',
+      asked:'Tipo I exposición estrogénica sin oposición (2026-P01 *corregido a C!* y 2022-P50), Tipo II no endometrioide/alto grado/raza negra (2025-P16, 2026-P09), tamoxifeno riesgo (2025-P10), hiperplasia compleja atípica 29% (2026-P22), hiperplasia simple sin atipia (2025-P27), NIE anomalía citológica (2023-P06), CA-125 único marcador útil (2024-P13 *matiz*), sitio de recaída pronóstico (2024-P19), leiomiosarcoma mesenquimatoso/monoclonal/FIGO IIA (2021-P29, 2022-P38, 2026-P30), adenosarcoma mixto epitelial-mesenquimatoso (2026-P38), tumores estroma endometrial (*matiz/revisar 2021-P25*).',
+      tables:[
+        {t:'Cáncer de Endometrio: Tipo I vs Tipo II + Subtipos Moleculares (TCGA)', h:['Aspecto','Tipo I (80–90%)','Tipo II (10–20%)'], r:[['Histología','Endometrioide G1–G2','Seroso, células claras, carcinosarcoma (FIGO 2009: carcinoma metaplásico)'],['Estrógenos / Precursor','Dependiente (obesidad, SOP, tamoxifeno) · Hiperplasia atípica/NIE','Independiente (endometrio atrófico) · SEIC'],['Genética','PTEN, KRAS, PIK3CA, MSI/Lynch','TP53 (p53), aneuploidía'],['Pronóstico / Perfil','Mejor pronóstico · Perimenopausia · Protegen ACO/tabaco','Agresivo, mayor edad, raza negra'],['TCGA / ProMisE','POLE ultramutado (excelente) · dMMR/MSI-H (intermedio, Lynch) · NSMP (intermedio)','p53 anormal (peor pronóstico)']]},
+        {t:'Hiperplasias (Kurman vs OMS 2014) & Riesgo de progresión', h:['Categoría Kurman','Progresión','OMS 2014'], r:[['Simple sin atipia','~1%','Hiperplasia sin atipia (progestinas)'],['Compleja sin atipia','~3%','Hiperplasia sin atipia'],['Simple con atipia','~8%','Hiperplasia atípica / NIE'],['Compleja con atipia','~29%','Hiperplasia atípica / NIE (histerectomía o progestina alta dosis)']]},
+        {t:'Todos los Sarcomas / Mixtos Uterinos & FIGO 2009 Endometrio', h:['Tumor / Estadio','Clave'], r:[['Leiomiosarcoma (~40%)','Mesenquimatoso puro, monoclonal de novo; FIGO I útero, IIA anexos, IIB otros tejidos pélvicos.'],['SEE (~10–15%)','Bajo grado (borde invasivo, RE/RP+) vs alto grado (YWHAE, agresivo). Alerta 2021-P25.'],['Indiferenciado / Adenosarcoma / Carcinosarcoma','Indiferenciado (~5–10% ominoso) · Adenosarcoma (mixto epitelio benigno + estroma maligno) · Carcinosarcoma (MMMT → Tipo II metaplásico).'],['FIGO 2009 Endometrio','IA (<50%), IB (≥50%), II (estroma cervical → HR), IIIA (serosa/anexos), IIIB (vagina/parametrio), IIIC1/2 (pélvicos/paraaórticos), IVA (vejiga/recto), IVB (distancia).']]}
+      ],
+      mirror:['Carcinosarcoma (reclasificación FIGO 2009 como carcinoma Tipo II).','Progresión 1%/3%/8%/29% y factores protectores (ACO/tabaco).','FIGO IA vs IB vs II vs IIIC y síndrome de Lynch.'],
+      alert:'2026-P01 (corregida a C), 2024-P13 (CA-125 no tamizaje) y 2021-P25 (tamaño celular vs borde/invasión/atipia/mitosis; Excel anotó B).'
+    },
+    {
+      id:'t7', rank:7, sec:4, name:'Cáncer de ovario / tumores ováricos', total:14, years:[0,1,3,2,0,8], ny:'4/6', prio:'Alta', tags:['pico','alerta'], badgeTxt:'🔥 2026: 0→8!',
+      asked:'Endometrioide Tipo I (*discrepancia 2026-P04!*), seroso alto grado Tipo II (2026-P29), adenocarcinoma seroso epitelial (2026-P23), Brenner maligno epitelial (2026-P41), teratoma inmaduro neuroectodermo + adherencias menos torsión (2026-P06, 2026-P49), teratoma monodérmico (2022-P48), microcítico hipercalcémico letal (2023-P16), sarcoma endometrioide estroma mesenquimatoso (2023-P40), factor riesgo Ca mama (2023-P05), ascitis ausente favorable (2026-P20), ETV mejor para potencial neoplásico (2024-P02), TC planifica citorreducción (2026-P13), testosterona (*matiz 2024-P33*).',
+      tables:[
+        {t:'Modelo Dualista Epitelial (Kurman/OMS)', h:['Tipo','Subtipos / Genética / Pronóstico'], r:[['Tipo I','Seroso bajo grado, mucinoso, endometrioide (2026-P04 → D), células claras, Brenner maligno. KRAS/BRAF/PTEN/ARID1A/CTNNB1. Bajo grado, mejor pronóstico.'],['Tipo II','Seroso de alto grado (~70%), carcinosarcoma, indiferenciado. TP53, BRCA/HRD. Agresivo, estadio avanzado.']]},
+        {t:'Tumores de Células Germinales & Cordones Sexuales', h:['Tumor','Marcador / Rasgo clave'], r:[['Teratoma maduro / inmaduro / monodérmico','Maduro: benigno 95% · Inmaduro: neuroectodermo, menos torsión · Monodérmico: 1 tejido (estruma ovárico).'],['Disgerminoma','Germinal maligno #1, LDH ↑, bilateral 10–15%, muy radiosensible y quimiosensible.'],['Saco vitelino / Corio / Embrionario','Saco vitelino: AFP ↑, cuerpos Schiller-Duval · Coriocarcinoma: β-hCG ↑ · Embrionario: AFP/β-hCG.'],['Granulosa / Fibroma / Sertoli-Leydig','Granulosa: estrógenos, inhibina B ↑, Call-Exner · Fibroma: Meigs (ascitis+derrame pleural der.) · Sertoli-Leydig: andrógenos/virilización, Reinke.']]}
+      ],
+      mirror:['Disgerminoma (LDH), Saco vitelino (AFP / Schiller-Duval) y Granulosa (Call-Exner / inhibina).','Síndrome de Meigs y tumor de Krukenberg (anillo de sello).','QT BEP (germinales) vs carboplatino+paclitaxel (epitelial).'],
+      alert:'2026-P04 (corregido a D Tipo I) y 2024-P33 (testosterona excluye tumor productor de andrógenos).'
+    },
+    {
+      id:'t15', rank:15, sec:4, name:'Neoplasias vulvares y vaginales', total:9, years:[2,0,3,2,2,0], ny:'4/6', prio:'Media', tags:['rebote'], badgeTxt:'🔄 Rebote 2026',
+      asked:'Ca vulva afectación ganglionar principal pronóstico (2025-P40), profundidad invasión (2021-P31), margen libre 1–2 cm (2024-P25), VIN usual/diferenciado/no clasificado (2024-P23), Paget vulvar 10–20% adenocarcinoma (2023-P08), sarcoma vulvar diseminación hematógena (2023-P09), Ca vagina primario #1 epidermoide (2023-P07), estadio FIGO III pared pélvica (2025-P46), adenocarcinoma células claras = DES (2021-P30).',
+      tables:[
+        {t:'VIN (ISSVD), Ca Vulvar, Paget y Ca Vaginal', h:['Entidad','Claves'], r:[['VIN','Usual (HPV, jóvenes, multifocal) · Diferenciado/dVIN (liquen escleroso, mayores, más riesgo CE) · No clasificado.'],['Ca Vulvar','Drenaje: inguinal sup. → profundo/Cloquet → pélvico (<2 cm línea media bilateral). Pronóstico #1: ganglios. Margen 1–2 cm. Paget: 10–20% adenoca. Sarcoma: hematógena.'],['Ca Vagina / FIGO','Epidermoide (70–80%, HPV-16), células claras (DES). FIGO: I pared vaginal · II subvaginal · III pared pélvica · IVA vejiga/recto · IVB distancia.']]}
+      ],
+      mirror:['Drenaje linfático vulva (Cloquet / regla 2 cm) y vagina (2/3 sup vs 1/3 inf).','dVIN (liquen escleroso) vs uVIN (HPV) y ganglio centinela vulvar.'],
+      alert:''
+    },
+    {
+      id:'t19', rank:19, sec:4, name:'Enfermedad trofoblástica gestacional (ETG)', total:4, years:[2,1,0,0,1,0], ny:'3/6', prio:'Comp.', tags:['rebote'], badgeTxt:'🔄 Rebote 2026',
+      asked:'NTG FIGO estadio I útero (2022-P17), ácido folínico 0,1 mg/kg con MTX (2025-P30), genotipificación mola (2021-P12), β-hCG fantasma por anticuerpos heterófilos (2021-P27).',
+      tables:[
+        {t:'Mola Completa vs Parcial & FIGO / OMS NTG', h:['Rubro','Detalle'], r:[['Mola Completa vs Parcial','Completa: 46,XX/XY diándrica, sin feto, p57−, riesgo NTG 15–20%. Parcial: 69,XXX/XXY triploide diándrica-monogínica, feto/amnios presente, p57+, riesgo 1–5%.'],['NTG','Mola invasiva, Coriocarcinoma (muy metastásico/pulmón, muy quimiosensible), PSTT (hPL+, quimiorresistente → cirugía), ETT (cirugía).'],['FIGO & OMS','I útero · II anexos/pelvis/vagina · III pulmón · IV otros. Score ≤6: MTX/dactinomicina · Score ≥7: EMA-CO.']]}
+      ],
+      mirror:['Mola completa vs parcial (cariotipo/p57/riesgo).','Criterios β-hCG de NTG posmola, EMA-CO (≥7) vs MTX (≤6) y PSTT quimiorresistente.'],
+      alert:''
+    },
+    {
+      id:'t20', rank:20, sec:4, name:'Oncología ginecológica general', total:4, years:[0,0,2,0,2,0], ny:'2/6', prio:'Comp.', tags:['rebote'], badgeTxt:'🔄 Rebote 2026',
+      asked:'Radioterapia daño = rotura ADN bicatenario (2025-P11), vida media cobalto-60 = 5 años (2023-P14), QT adyuvante definición (2023-P15, 2025-P24).',
+      tables:[
+        {t:'Quimioterapia, Isótopos RT y Ciclo Celular', h:['Categoría','Detalle'], r:[['Tipos de QT','Adyuvante (post-cirugía, micrometástasis), Neoadyuvante/inducción (pre-cirugía), Concomitante (cisplatino+RT), Paliativa/salvamento.'],['Isótopos RT','Cobalto-60 (~5 años), Cesio-137 (~30 años), Iridio-192 (74 días HDR), Yodo-125 (~60 días), Radio-226 (1600 a). Fase G2/M radiosensible; fase S radiorresistente.'],['Agentes QT','Cisplatino (nefro/oto/neuro), carboplatino (mielosupresión/plaquetas), MTX/5-FU (fase S), paclitaxel (fase M, neuropatía), antraciclinas (cardiotoxicidad).']]}
+      ],
+      mirror:['Iridio-192 (74 d) vs Cesio-137 (30 a).','Toxicidades cisplatino vs carboplatino vs paclitaxel y fase G2/M.'],
+      alert:''
+    },
+    {
+      id:'t26', rank:26, sec:4, name:'Patología mamaria oncológica / riesgo hereditario', total:2, years:[0,0,1,0,0,1], ny:'2/6', prio:'Comp.', tags:['alerta'], badgeTxt:'Matiz BRCA',
+      asked:'BRCA1/2 riesgo relativo (*matiz 2026-P47*: RR 26–36 en clave vs riesgo acumulado de por vida 45–85% en Williams), CLIS escisión si bx con aguja (2023-P37).',
+      tables:[
+        {t:'BRCA1 vs BRCA2 & CLIS vs CDIS', h:['Entidad','Clave'], r:[['BRCA1 vs BRCA2','Riesgo vida mama: 45–85%. Ovario: BRCA1 ~39–44% vs BRCA2 ~11–27%. BRCA1 suele ser triple negativo. Salpingooforectomía reductora: 35–40 a (BRCA1) / 40–45 a (BRCA2).'],['CLIS vs CDIS','CLIS: marcador riesgo bilateral, RE+, escisión si bx aguja. CDIS: precursor real unilateral, escisión con márgenes libres ± RT.']]}
+      ],
+      mirror:['BRCA1 vs BRCA2 (ovario y triple negativo) y edad de salpingooforectomía reductora.','CDIS vs CLIS.'],
+      alert:'2026-P47 (B "26-36 - OBS" en examen vs 45–85% riesgo acumulado de por vida en Williams).'
+    },
+
+    // S5 (1 consolidated theme with 4 subblocks)
+    {
+      id:'t5', rank:5, sec:5, name:'Cirugía ginecológica, perioperatorio y complicaciones (4 subbloques)', total:15, years:[2,0,3,2,0,8], ny:'4/6', prio:'Alta', tags:['pico','alerta'], badgeTxt:'🔥 2026: 0→8!',
+      asked:'Subbloque A (Anatomía/Histerectomías): simple istmo (2026-P03), Tipo II medial al uréter (2026-P37), Tipo III origen ilíacos internos (2021-P36), HR en Ca endometrio extensión cervical (2026-P27), ganglios+ abandonar HR + QTRT (2026-P10). Subbloque B (Preop/Profilaxis): ASA III grave no incapacitante (2023-P03 *matiz*), medias TED ~50% (2026-P16 *matiz*), suspender ACO 4–6 sem (2026-P43 *matiz*), ATB redosificar >1500 mL o >3 h (2026-P50). Subbloque C (Transop/Energía): LigaSure RF bipolar continua (2023-P04), perforación axial/fondo sonda conservador (2026-P36), signo de Carnett (2021-P37). Subbloque D (Posop/Fluidos): íleo CRH estrés (2023-P02), morfina agonista opioide (2024-P11 *corregido!*), Ringer lactato = Hartmann (2024-P18).',
+      tables:[
+        {t:'Comparativa de Histerectomías (Simple I vs Radical Modificada II vs Radical III)', h:['Tipo','Ligadura uterinos','Parametrio / Vagina / Indicación'], r:[['Simple (I / extrafascial)','Istmo uterino','Sin resecar parametrio ni manguito. Benigna, Ca endometrio IA–IB.'],['Tipo II (Wertheim mod. / B)','Mediales al uréter','Mitad medial parametrio y uterosacros, 1–2 cm vagina. IA2/IB1 pequeño, Ca endometrio con ext. cervical.'],['Tipo III (Meigs / C)','Origen arteria ilíaca interna','Hasta pared pélvica, 1/3 sup vagina, moviliza uréter. IB1–IB2/IIA1. Ganglios+ → abandonar HR y pasar a QTRT.']]},
+        {t:'ASA (I–VI) + Profilaxis TVP y ATB', h:['Rubro','Detalle'], r:[['ASA','I sano · II sistémica leve · III grave NO incapacitante (tabla clásica Williams — alerta 2023-P03) · IV amenaza vida · V moribundo · VI muerte cerebral.'],['TVP & ATB','Medias TED solas ~50% (2026-P16), CNI, HBPM; suspender ACO 4–6 sem preop (2026-P43). Cefazolina 2 g (3 g si ≥120 kg) 60 min previos; redosificar si >1500 mL o >3 h.']]},
+        {t:'Energía quirúrgica, Complicaciones y Posoperatorio', h:['Área','Detalle'], r:[['Energía','Monopolar (placa neutra, daño térmico distante) · Bipolar/LigaSure (RF bipolar continua, sella vasos ≤7 mm) · Ultrasónica/Harmonic (sin corriente).'],['Perforación / Neumoperit.','Fondo/axial con sonda/histeroscopio = observar · Lateral/eléctrica/succión = laparoscopia/laparotomía inmediata. CI neumoperitoneo: glaucoma agudo, desprend. retina, HTIC.'],['Posoperatorio','Íleo: CRH/estrés, opioides, ↓K. Ringer lactato = Hartmann. Morfina: agonista µ (antídoto naloxona). Signo de Carnett (+): dolor pared abdominal.']]}
+      ],
+      mirror:['Contraindicaciones de laparoscopia/neumoperitoneo.','Perforación uterina lateral o con energía (cirugía inmediata).','Dosis cefazolina (2 g / 3 g ≥120 kg) y 3 sitios de lesión ureteral (IP, arteria uterina, ángulo vaginal).'],
+      alert:'2023-P03 (ASA III), 2026-P16 (TED ~50%), 2026-P43 (ACO 4–6 sem) con matiz. 2024-P11 corregido en PDF (morfina agonista).'
+    }
+  ];
+
+  // ==================== DATA: 18 MIRROR PAIRS ====================
+  const MIRRORS = [
+    {id:'m1', q:'Endometrio Tipo I (estrógenos, 2026-P01, 2022-P50)', n:'Tipo II (seroso/células claras/TP53), Carcinosarcoma (FIGO 2009), subtipos TCGA y FIGO IA vs IB vs II.'},
+    {id:'m2', q:'Ovario Tipo I endometrioide (2026-P04) & Tipo II seroso AG (2026-P29)', n:'Germinales (Disgerminoma/LDH, Saco vitelino/AFP/Schiller-Duval) y Cordones sexuales (Granulosa/Call-Exner, Sertoli-Leydig, Meigs).'},
+    {id:'m3', q:'Cuello: E6 → p53 (2021-P33) & HPV-16 (2026-P25)', n:'E7 → pRb y HPV-18 (asociado a adenocarcinoma cervical).'},
+    {id:'m4', q:'Cuello: FIGO IIIC2 paraaórticos (2026-P31)', n:'IIIC1 (ganglios pélvicos) y cortes IB1 (<2 cm) vs IB2 (2–4 cm) vs IB3 (≥4 cm).'},
+    {id:'m5', q:'Histerectomía Simple (2026-P03), Tipo II (2026-P37) & Tipo III (2021-P36)', n:'Lesiones ureterales clásicas (IP, arteria uterina, ángulo vaginal) y perforación lateral/energía.'},
+    {id:'m6', q:'FVV Simple <3 cm (2025-P01) & Complicada >3 cm (2024-P21)', n:'Prueba de las 3 torundas / doble colorante (FVV vs ureterovaginal) y técnica de Latzko.'},
+    {id:'m7', q:'Mioma FIGO 8 cervical (2026-P39) & parasitario (2021/2022)', n:'Tipos FIGO 0–7 (en especial 1 vs 2 y 3 vs 4) y clasificación PALM-COEIN completa.'},
+    {id:'m8', q:'Adenomiosis pared asimétrica (2026-P05) & Endometriosis laparoscopia (2025-P26)', n:'Zona de unión >12 mm en RM, endometrioma vs cuerpo lúteo hemorrágico y terapia add-back GnRH.'},
+    {id:'m9', q:'SCT criterios (2026-P07, 2025-P02) & HSV/LGV', n:'Las 5 úlceras genitales completas: sífilis (indolora), chancroide (blanda dolorosa), donovanosis (carne roja).'},
+    {id:'m10', q:'Vaginosis bacteriana & clindamicina látex (2022-P42, 2026-P18)', n:'Las 3 vaginitis (pH, KOH, clínica), criterios de Amsel (3/4) y tricomoniasis (cérvix en fresa, pareja).'},
+    {id:'m11', q:'POP-Q Aa normal (2025-P21) & Etapa IV (2025-P32)', n:'Niveles de DeLancey (I, II, III), puntos Ba/Bp/C/D y estadios I–III.'},
+    {id:'m12', q:'Burch (2023-P18) & Cabestrillo retropúbico TVT (2024-P07)', n:'TVT (perforación vesical, cistoscopia) vs TOT (dolor inguinal) y mirabegrón (β3) vs antimuscarínicos.'},
+    {id:'m13', q:'Estrona menopausia (2022-P33) & STRAW −4/temprana', n:'Estriol (embarazo, 2023-P33), STRAW −1 (amenorrea ≥60 d) y +1a/+1b/+2.'},
+    {id:'m14', q:'SERM general (2025-P07) & Ospemifeno (2024-P50)', n:'Tamoxifeno (agonista endometrio) vs Raloxifeno (antagonista endometrio) vs Bazedoxifeno.'},
+    {id:'m15', q:'SOP criterios/HOMA-IR & HSC-NC CYP21A2 (2024-P14)', n:'Prueba ACTH: 17-OHP (21-hidroxilasa) vs 17-OH-pregnenolona (3β-HSD) y cortes T >150–200 / DHEA-S >700.'},
+    {id:'m16', q:'Pubertad retrasada 13 a (2026-P11) vs 16 a (2023-P35)', n:'MRKH (46,XX, vello normal) vs AIS (46,XY, vello escaso, testículos intraabdominales).'},
+    {id:'m17', q:'AMH reserva (2025-P50) & Astenospermia (2024-P39)', n:'Letrozol (1.ª línea SOP) vs Clomifeno, oligospermia vs teratozoospermia vs azoospermia.'},
+    {id:'m18', q:'Ectópico salpingostomía (2023-P44) & ETG FIGO I/MTX', n:'Criterios MTX (descenso ≥15% días 4–7), Mola completa vs parcial (p57) y EMA-CO (score ≥7).'}
+  ];
+
+  // ==================== DATA: 22 KEY REPETITIONS ====================
+  const REPS = [
+    [1,'SOP, hiperandrogenismo, HSC-NC e IR','Mismo tema con giro',2,15,'2022-P35 · 2023-P27,31 · 2024-P14,15,32,34,35 · 2025-P09,29,34,36,42 · 2026-P15','Eje GnRH, HOMA-IR, virilización, CYP21A2'],
+    [2,'Ca cuello uterino: HPV, FIGO, embarazo, conización','Mismo tema con giro',4,13,'2021-P32,33,35 · 2022-P49 · 2023-P10–13 · 2024-P26–28 · 2025-P47 · 2026-P14,25,31,35','HPV-16, E6-p53, IIIC2, AIS, embarazo'],
+    [3,'Leiomiomas: patogenia (progesterona), clínica e imagen','Casi literal / giro',1,11,'2021-P40,43 · 2022-P46 · 2023-P42 · 2025-P12,18,22,28,45 · 2026-P24,39','Progesterona mitógeno, parasitario, FIGO 8'],
+    [4,'Ca endometrial tipo I vs II / hiperplasia','Mismo tema con giro',4,10,'2022-P50 · 2023-P06 · 2024-P13,19 · 2025-P10,16,27 · 2026-P01,09,22','Tipo I estrógenos, Tipo II negro/alto grado, HCA 29%'],
+    [5,'Osteoporosis grave / T-score y STRAW','Casi literal / giro',2,9,'2021-P45 · 2024-P47,48 · 2025-P06,20,23,41 · 2026-P32,33','T ≤ −2,5 ± fractura, RANKL/OPG, FRAX'],
+    [6,'Endometriosis: dx primario, fisiopatología, manejo','Casi literal / giro',1,8,'2021-P38 · 2022-P30,31 · 2023-P41 · 2025-P25,26,35,39','Laparoscopía, eco TV endometrioma, danazol'],
+    [7,'POP-Q, factores y pesarios','Mismo tema con giro',3,7,'2021-P42 · 2022-P39 · 2024-P05,49 · 2025-P21,32 · 2026-P12,19','Aa −3 cm, Etapa IV, Gellhorn, parto vaginal'],
+    [8,'Histerectomía radical tipo II/III y vasos uterinos','Mismo tema con giro',5,5,'2021-P36 · 2026-P03,10,27,37','Istmo vs uréter vs ilíacos internos'],
+    [9,'IOP / POF','Casi literal / giro',2,4,'2021-P49 · 2025-P08,38 · 2026-P44','2 FSH >30–40 sep. ≥1 mes, sofocos'],
+    [10,'Liquen escleroso vulvar','Mismo tema con giro',1,3,'2023-P47 · 2024-P09 · 2025-P37','Autoinmune 20–30%, nocturno, clobetasol'],
+    [11,'Fístulas vesicovaginales simple vs complicada','Casi literal',3,3,'2024-P21 · 2025-P01 · 2026-P48','Corte 3 cm, mayor tasa laparoscópica'],
+    [12,'Ca vulva factores pronósticos','Mismo tema con giro',4,3,'2021-P31 · 2024-P25 · 2025-P40','Ganglios #1, profundidad invasión, margen 1–2 cm'],
+    [13,'Síndrome de choque tóxico','Mismo tema con giro',1,2,'2025-P02 · 2026-P07','4 principales + 3 menores; síncope ortostático'],
+    [14,'Endometrio fase secretora ecografía','Casi literal',1,2,'2023-P50 · 2025-P33','Ecogenicidad uniforme / ecógeno'],
+    [15,'QT adyuvante definición','Literal',4,2,'2023-P15 · 2025-P24','Destruir células microscópicas post-qx'],
+    [16,'Pubertad retrasada / cambio criterio','Mismo tema con giro',2,2,'2023-P35 · 2026-P11','16 a antiguo vs 13 a sin caracteres'],
+    [17,'Mallas sintéticas poro','Literal',3,2,'2021-P41 · 2023-P21','Tamaño de los poros'],
+    [18,'Leuprolide / leucoprolide','Literal',2,2,'2021-P39 · 2022-P47','Derivado sintético GnRH'],
+    [19,'AOC y riesgo oncológico','Literal',1,2,'2021-P21 · 2022-P43','Protector ovario y endometrio'],
+    [20,'Ligamento infundíbulo-pélvico','Literal',2,2,'2021-P01 · 2022-P01','Peritoneo bajo fimbria → pared pélvica'],
+    [21,'Dismenorrea primaria','Mismo tema con giro',1,2,'2025-P04 · 2026-P45','↑ PG flujo menstrual; exclusión'],
+    [22,'SHO','Mismo tema con giro',2,2,'2024-P17 · 2026-P21','Grado 2 vs paracentesis TV ambulatoria']
+  ];
+
+  // ==================== DATA: ALERTS ====================
+  const DISCREPANCIES = [
+    ['2026-P04','S4 Ovario (endometrioide)','C (Tipo II)','D (Tipo I)','Corregido en Excel (revisar PDF 2026 pág. 1)'],
+    ['2024-P32','S2 HSC-NC (prueba ACTH)','B (17-OH pregnenolona)','C (17-OH progesterona)','En Excel Clave_Real_PDF quedó D (posible errata fila — ver PDF 2024 pág. 4)'],
+    ['2023-P33','S2 Menopausia (estriol)','D (menopausia)','A (embarazo)','Corregido'],
+    ['2022-P30','S1 Endometriosis (lesiones)','A (lesiones blancas)','B/C/D (oscuras/pigmentadas)','Confirmado A en Revisar_en_PDF — ¡memorizar trampa!'],
+    ['2022-P32','S1 Cistitis intersticial','B (microhematuria)','D (cambios mucosos cistoscopía)','Corregido'],
+    ['2022-P39','S3 POP (factor #1)','B (menopausia)','D (parto vaginal)','Corregido']
+  ];
+
+  const OCR2025 = [
+    ['2025-P03','S3 Piso pélvico','Eco transperineal (A) vs RM (B)','Confirmado A'],
+    ['2025-P12','S1 Miomas EAU','Subserosos pedic. (C) vs submucosos pedic. (D)','Excel anotó Real PDF: D'],
+    ['2025-P13','S2 DHEA-S suprarrenal','90% (C) vs 100% (D)','Excel anotó Real PDF: D'],
+    ['2025-P17','S2 Prolactina RM','>100 ng/mL (B)','Excel anotó Real PDF: B'],
+    ['2025-P38','S2 IOP síntoma común','Sofocos (B) vs infertilidad (C)','Excel anotó Real PDF: B'],
+    ['2025-P47','S4 Cuello crecimiento','Infiltrante/ulcerado (C) vs bloqueo ureteral (D)','Excel anotó Real PDF: C']
+  ];
+
+  const MATIZ = [
+    ['2026-P16','S5','Medias TED solas ~50%','Textual Williams; suele combinarse con CNI/heparina'],
+    ['2026-P17','S1','EPI 3.er episodio ~40%','Serie Weström (~8–12% / 23% / 40–43%)'],
+    ['2026-P24','S1','RFA miomas <7 cm','Criterio ensayo HALT'],
+    ['2026-P35','S4','Embarazo IA2 sem 28 → cesárea clásica + HR','Guías europeas individualizan QTN/conservación'],
+    ['2026-P42','S1','Chlamydia repetir hasta 12 m','CDC: repetir a los 3 m o próxima visita hasta 12 m'],
+    ['2026-P43','S5','Suspender ACO 6 sem antes','Rango habitual bibliografía: 4 a 6 semanas'],
+    ['2026-P47','S4','BRCA RR 26–36 ("OBS")','Williams cita riesgo acumulado de vida 45–85%'],
+    ['2026-P48','S3','FVV mayor en laparoscópica','Respaldado por cohortes amplias (OR ≈1,5)'],
+    ['2024-P06','S2','Estrógenos cautela: hipocalcemia','Precaución ficha técnica; A/C/D son CI absolutas'],
+    ['2024-P13','S4','CA-125 único marcador Ca endometrio','Útil en enfermedad extrauterina/seguimiento, no tamizaje'],
+    ['2024-P33','S4','Testosterona excluye tumor ovario','Excluye tumor productor de andrógenos, no cualquiera'],
+    ['2023-P03','S5','ASA III grave no incapacitante','Tabla clásica Williams Study Guide (IV = incapacitante)'],
+    ['2023-P35','S2','Pubertad tardía = 16 a sin menarca','Criterio antiguo; actual = 13 a sin caracteres / 15 a sin menarca'],
+    ['2022-P44','S1','M. genitalium: azitro 1 g VO única','Williams 4e (2020); CDC 2021 pasó a terapia secuencial'],
+    ['2021-P25','S4','Estroma endometrial: tamaño celular','Histología usa borde/invasión, atipia y mitosis (Excel: B)'],
+    ['2021-P32','S4','FIGO IA1 con lateral ≤7 mm','Redacción pre-FIGO 2018 (eliminó límite lateral 7 mm)'],
+    ['2021-P49','S2','POF: FSH >30 y <40 mU/mL','Redacción antigua; actual >30–40 sin tope superior']
+  ];
+
+  // ==================== TABS & HEADER ====================
+  function switchTab(tab) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + tab).classList.add('active');
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+  document.querySelectorAll('[data-go-tab]').forEach(b => b.onclick = () => switchTab(b.dataset.goTab));
+
+  function updateProgress() {
+    const dom = TOPICS.filter(t => store.statusByTopic[t.id] === 'dominado').length;
+    document.getElementById('hdrProg').textContent = `${dom} / 26 dominados`;
+    const ms = MIRRORS.filter(m => !!store.studiedCards[m.id]).length;
+    document.getElementById('mirrorProg').textContent = `${ms} / 18 estudiados`;
+  }
+
+  // ==================== TAB 1: RADAR & SVG CHART ====================
+  function renderChart() {
+    const years = [2021, 2022, 2023, 2024, 2025, 2026];
+    const data = [
+      [7, 5, 2, 9, 2],   // 2021 = 25
+      [10, 9, 1, 5, 0],  // 2022 = 25
+      [12, 12, 7, 14, 3],// 2023 = 48
+      [8, 19, 6, 9, 2],  // 2024 = 44
+      [15, 20, 5, 9, 0], // 2025 = 49
+      [12, 8, 4, 18, 8]  // 2026 = 50
+    ];
+    const colors = ['#0f766e', '#3730a3', '#0284c7', '#be123c', '#d97706'];
+    const W = 520, H = 225, padL = 32, padB = 28, padT = 18, barW = 46, gap = 30;
+    const maxV = 54, innerH = H - padB - padT;
+
+    let bars = '';
+    for (let y = 0; y < 6; y++) {
+      const x = padL + 16 + y * (barW + gap);
+      let acc = 0;
+      const tot = data[y].reduce((a, b) => a + b, 0);
+      data[y].forEach((v, s) => {
+        if (v === 0) return;
+        const h = (v / maxV) * innerH;
+        const by = H - padB - ((acc + v) / maxV) * innerH;
+        bars += `<rect x="${x}" y="${by.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" fill="${colors[s]}" rx="2"><title>${years[y]} · S${s+1}: ${v} preg.</title></rect>`;
+        if (h >= 14) {
+          bars += `<text x="${x + barW/2}" y="${(by + h/2 + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">${v}</text>`;
+        }
+        acc += v;
+      });
+      bars += `<text x="${x + barW/2}" y="${(H - padB - (tot/maxV)*innerH - 5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">${tot}</text>`;
+      bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">${years[y]===2024?'2024*':years[y]}</text>`;
+    }
+
+    let grid = '';
+    [0, 10, 20, 30, 40, 50].forEach(g => {
+      const gy = H - padB - (g / maxV) * innerH;
+      grid += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W-10}" y2="${gy.toFixed(1)}" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3"/>`;
+      grid += `<text x="${padL-6}" y="${(gy+3.5).toFixed(1)}" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.6">${g}</text>`;
+    });
+
+    document.getElementById('radarChartWrap').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de barras apiladas 2021 a 2026">${grid}${bars}</svg>`;
+  }
+
+  function renderRadarChips() {
+    const mk = (id, label, cls) => `<button class="r-chip" type="button" data-open-topic="${id}"><span class="badge ${cls}" style="padding:1px 6px;">${label}</span>${esc(TOPICS.find(t=>t.id===id).name.split('(')[0].trim())}</button>`;
+    document.getElementById('rcFixed6').innerHTML = [
+      mk('t2','16','b-indigo'), mk('t3','16','b-indigo'), mk('t4','16','b-indigo'),
+      mk('t6','15','b-indigo'), mk('t8','14','b-indigo'), mk('t11','12','b-indigo')
+    ].join('');
+    document.getElementById('rcFixed5').innerHTML = [
+      mk('t1','18','b-teal'), mk('t9','14','b-teal'), mk('t10','14','b-teal'),
+      mk('t12','10','b-teal'), mk('t13','9','b-teal')
+    ].join('');
+    document.getElementById('rcPicos').innerHTML = [
+      mk('t5','0→8','b-rose'), mk('t7','0→8','b-rose'), mk('t6','3→5','b-rose'),
+      mk('t21','3/3 en 26','b-rose'), mk('t22','24–26','b-rose'), mk('t23','24–26','b-rose'),
+      mk('t9','7+2','b-rose'), mk('t1','6+4','b-rose')
+    ].join('');
+    document.getElementById('rcRebote').innerHTML = [
+      mk('t3','S2 20→8','b-amber'), mk('t14','0 en 25–26','b-amber'), mk('t15','0 en 26','b-amber'),
+      mk('t13','0 en 26','b-amber'), mk('t17','0 en 25–26','b-amber'), mk('t18','0 en 24–26','b-amber'),
+      mk('t19','0 en 26','b-amber'), mk('t20','0 en 26','b-amber')
+    ].join('');
+    document.querySelectorAll('[data-open-topic]').forEach(b => {
+      b.onclick = () => openTopicInAtlas(b.dataset.openTopic);
+    });
+  }
+
+  // ==================== TAB 2: ATLAS ====================
+  let atlasSec = 'all';
+  let atlasRf = 'all';
+  let searchQ = '';
+
+  function openTopicInAtlas(id) {
+    atlasSec = 'all'; atlasRf = 'all'; searchQ = '';
+    document.getElementById('globalSearch').value = '';
+    document.querySelectorAll('#secFilterRow .f-chip').forEach(c => c.classList.toggle('active', c.dataset.sec === 'all'));
+    document.querySelectorAll('#radarFilterRow .f-chip').forEach(c => c.classList.toggle('active', c.dataset.rf === 'all'));
+    renderAtlas();
+    switchTab('atlas');
+    setTimeout(() => {
+      const el = document.getElementById('acc-' + id);
+      if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }, 60);
+  }
+
+  function miniBarsHtml(arr) {
+    const mx = Math.max(...arr, 1);
+    const yrs = [21,22,23,24,25,26];
+    return `<span class="mini-bars" title="2021–2026: [${arr.join(', ')}]">` + arr.map((v, i) => {
+      const h = v === 0 ? 2 : Math.max(4, Math.round((v / mx) * 18));
+      const cls = v === 0 ? 'zero' : (i === 5 && v >= 4 ? 'peak' : '');
+      return `<span class="mb ${cls}" style="height:${h}px" title="20${yrs[i]}: ${v}"></span>`;
+    }).join('') + `</span>`;
+  }
+
+  function renderAtlas() {
+    const q = searchQ.trim().toLowerCase();
+    let count = 0;
+    let html = '';
+
+    SECTIONS.forEach(sec => {
+      if (atlasSec !== 'all' && String(sec.id) !== atlasSec) return;
+      const list = TOPICS.filter(t => {
+        if (t.sec !== sec.id) return false;
+        const st = store.statusByTopic[t.id] || 'pendiente';
+        if (atlasRf === 'fijo' && !t.tags.includes('fijo')) return false;
+        if (atlasRf === 'pico' && !t.tags.includes('pico')) return false;
+        if (atlasRf === 'rebote' && !t.tags.includes('rebote')) return false;
+        if (atlasRf === 'alerta' && !t.tags.includes('alerta')) return false;
+        if (atlasRf === 'pendiente' && st !== 'pendiente') return false;
+        if (atlasRf === 'repasar' && st !== 'repasar') return false;
+        if (atlasRf === 'dominado' && st !== 'dominado') return false;
+        if (q) {
+          const blob = [t.name, t.asked, t.alert, t.mirror.join(' '), t.tables.map(tb => tb.t + ' ' + tb.r.map(r => r.join(' ')).join(' ')).join(' ')].join(' ').toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+      if (!list.length) return;
+      count += list.length;
+
+      html += `<div class="sec-header ${sec.cls}">
+        <div><div class="sec-title">${esc(sec.name)}</div><div class="sec-sub">${esc(sec.meta)}</div></div>
+        <span class="badge b-neutral">${list.length} tema(s)</span>
+      </div>`;
+      if (sec.banner) {
+        html += `<div class="t-box alert mb-2" style="margin-bottom:10px;"><strong>Radar:</strong> ${esc(sec.banner)}</div>`;
+      }
+
+      list.forEach(t => {
+        const st = store.statusByTopic[t.id] || 'pendiente';
+        const note = store.notesByTopic[t.id] || '';
+        const r24 = t.years[3] + t.years[4] + t.years[5];
+        const tagCls = t.tags.includes('pico') ? 'b-rose' : t.tags.includes('fijo') ? 'b-indigo' : t.tags.includes('rebote') ? 'b-amber' : 'b-neutral';
+        const tablesHtml = t.tables.map(tb => `
+          <div class="t-block">
+            <h4>${esc(tb.t)}</h4>
+            <div class="table-wrap"><table>
+              <thead><tr>${tb.h.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+              <tbody>${tb.r.map(row => `<tr>${row.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table></div>
+          </div>`).join('');
+
+        html += `<details class="topic-acc" id="acc-${t.id}" data-status="${st}">
+          <summary>
+            <div class="t-left">
+              <div class="t-name">#${t.rank} ${esc(t.name)}</div>
+              <div class="t-badges">
+                ${miniBarsHtml(t.years)}
+                <span class="badge b-neutral">${t.total} preg. · ${t.ny} años</span>
+                <span class="badge b-teal">24–26: ${r24}</span>
+                <span class="badge ${tagCls}">${esc(t.badgeTxt)}</span>
+                ${st==='dominado' ? '<span class="badge b-emerald">Dominado ✓</span>' : st==='repasar' ? '<span class="badge b-amber">Repasar</span>' : ''}
+              </div>
+            </div>
+            <span class="soft" style="font-size:1.1rem;padding-top:2px;">▾</span>
+          </summary>
+          <div class="t-body">
+            <div class="t-block">
+              <h4>Lo que SÍ preguntaron</h4>
+              <div class="t-box">${esc(t.asked)}</div>
+            </div>
+            ${tablesHtml}
+            <div class="t-block mirror">
+              <h4>🪞 Qué falta preguntar / Giro espejo probable</h4>
+              <div class="t-box mirror"><ul>${t.mirror.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>
+            </div>
+            ${t.alert ? `<div class="t-block alert"><h4>⚠️ Matiz / Discrepancia / Perla</h4><div class="t-box alert">${esc(t.alert)}</div></div>` : ''}
+            <div class="t-actions">
+              <button class="btn btn-sm btn-emerald ${st==='dominado'?'on':''}" type="button" data-set-st="${t.id}" data-val="dominado">✓ Dominado</button>
+              <button class="btn btn-sm btn-amber ${st==='repasar'?'on':''}" type="button" data-set-st="${t.id}" data-val="repasar">↻ Repasar</button>
+              <button class="btn btn-sm" type="button" data-set-st="${t.id}" data-val="revisado">Revisado</button>
+              <button class="btn btn-sm" type="button" data-set-st="${t.id}" data-val="pendiente">Pendiente</button>
+            </div>
+            <div class="note-box">
+              <textarea data-note-id="${t.id}" placeholder="Nota personal autoguardada para este tema...">${esc(note)}</textarea>
+            </div>
+          </div>
+        </details>`;
+      });
+    });
+
+    document.getElementById('atlasCount').textContent = `Mostrando ${count} de 26 temas`;
+    const c = document.getElementById('atlasContainer');
+    c.innerHTML = html || `<div class="card"><p class="muted" style="text-align:center;">No se encontraron temas con ese filtro o búsqueda.</p></div>`;
+
+    c.querySelectorAll('[data-set-st]').forEach(b => {
+      b.onclick = () => {
+        const id = b.dataset.setSt;
+        store.statusByTopic[id] = b.dataset.val;
+        saveStore(); updateProgress();
+        const openIds = new Set([...c.querySelectorAll('details[open]')].map(d => d.id));
+        renderAtlas();
+        openIds.forEach(oid => { const el = document.getElementById(oid); if (el) el.open = true; });
+        showToast('Estado actualizado: ' + b.dataset.val);
+      };
+    });
+    c.querySelectorAll('[data-note-id]').forEach(ta => {
+      ta.oninput = () => {
+        store.notesByTopic[ta.dataset.noteId] = ta.value;
+        saveStore();
+      };
+    });
+  }
+
+  document.querySelectorAll('#secFilterRow .f-chip').forEach(b => {
+    b.onclick = () => {
+      atlasSec = b.dataset.sec;
+      document.querySelectorAll('#secFilterRow .f-chip').forEach(x => x.classList.toggle('active', x === b));
+      renderAtlas();
+    };
+  });
+  document.querySelectorAll('#radarFilterRow .f-chip').forEach(b => {
+    b.onclick = () => {
+      atlasRf = b.dataset.rf;
+      document.querySelectorAll('#radarFilterRow .f-chip').forEach(x => x.classList.toggle('active', x === b));
+      renderAtlas();
+    };
+  });
+  document.getElementById('btnExpandAll').onclick = () => document.querySelectorAll('#atlasContainer details').forEach(d => d.open = true);
+  document.getElementById('btnCollapseAll').onclick = () => document.querySelectorAll('#atlasContainer details').forEach(d => d.open = false);
+  document.getElementById('globalSearch').oninput = e => {
+    searchQ = e.target.value;
+    renderAtlas();
+    renderReps();
+  };
+
+  // ==================== TAB 3: ESPEJOS & REPETICIONES ====================
+  function renderMirrors() {
+    const g = document.getElementById('mirrorGrid');
+    g.innerHTML = MIRRORS.map((m, i) => {
+      const done = !!store.studiedCards[m.id];
+      return `<div class="m-card ${done?'studied':''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span class="badge b-indigo">Par #${i+1}</span>
+          <button class="btn btn-sm btn-emerald ${done?'on':''}" type="button" data-mcard="${m.id}">${done?'Estudiado ✓':'Marcar estudiado'}</button>
+        </div>
+        <div class="m-cols">
+          <div class="m-side"><strong class="lbl">Preguntaron (X)</strong>${esc(m.q)}</div>
+          <div class="m-side next"><strong class="lbl">Estudia también (Y)</strong>${esc(m.n)}</div>
+        </div>
+      </div>`;
+    }).join('');
+    g.querySelectorAll('[data-mcard]').forEach(b => {
+      b.onclick = () => {
+        const id = b.dataset.mcard;
+        store.studiedCards[id] = !store.studiedCards[id];
+        saveStore(); updateProgress(); renderMirrors();
+      };
+    });
+  }
+
+  function renderReps() {
+    const f = document.getElementById('repSecFilter').value;
+    const q = searchQ.trim().toLowerCase();
+    const rows = REPS.filter(r => {
+      if (f !== 'all' && String(r[3]) !== f) return false;
+      if (q && !(r[1]+' '+r[5]+' '+r[6]).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    document.getElementById('repBody').innerHTML = rows.map(r => `<tr>
+      <td><strong>${r[0]}</strong></td>
+      <td><strong>${esc(r[1])}</strong></td>
+      <td><span class="badge b-neutral">${esc(r[2])}</span></td>
+      <td>S${r[3]}</td>
+      <td><strong>${r[4]}</strong></td>
+      <td class="soft">${esc(r[5])}</td>
+      <td>${esc(r[6])}</td>
+    </tr>`).join('') || '<tr><td colspan="7" class="muted" style="text-align:center;">Sin coincidencias</td></tr>';
+  }
+  document.getElementById('repSecFilter').onchange = renderReps;
+
+  // ==================== TAB 4: ALERTAS & AUDITORÍA ====================
+  function renderAlerts() {
+    document.getElementById('discBody').innerHTML = DISCREPANCIES.map(r => `<tr>
+      <td><strong>${esc(r[0])}</strong></td>
+      <td>${esc(r[1])}</td>
+      <td>${esc(r[2])}</td>
+      <td><strong style="color:var(--teal)">${esc(r[3])}</strong></td>
+      <td>${esc(r[4])}</td>
+    </tr>`).join('');
+    document.getElementById('ocr2025Body').innerHTML = OCR2025.map(r => `<tr>
+      <td><strong>${esc(r[0])}</strong></td>
+      <td>${esc(r[1])}</td>
+      <td>${esc(r[2])}</td>
+      <td><span class="badge b-amber">${esc(r[3])}</span></td>
+    </tr>`).join('');
+    document.getElementById('matizBody').innerHTML = MATIZ.map(r => `<tr>
+      <td><strong>${esc(r[0])}</strong></td>
+      <td>${esc(r[1])}</td>
+      <td>${esc(r[2])}</td>
+      <td>${esc(r[3])}</td>
+    </tr>`).join('');
+  }
+
+  // ==================== EXPORT / IMPORT / RESET ====================
+  document.getElementById('btnExport').onclick = () => {
+    const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `conarem_resumenes_progress_v1_${new Date().toISOString().slice(0,10)}.json`;
+    a.click(); URL.revokeObjectURL(a.href);
+    showToast('Respaldo exportado');
+  };
+
+  const impModal = document.getElementById('importModal');
+  document.getElementById('btnImportOpen').onclick = () => { document.getElementById('importFile').value=''; impModal.classList.add('open'); };
+  document.getElementById('btnImpCancel').onclick = () => impModal.classList.remove('open');
+
+  function doImport(merge) {
+    const f = document.getElementById('importFile').files[0];
+    if (!f) { showToast('Selecciona un archivo JSON'); return; }
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const d = JSON.parse(String(r.result));
+        if (!d || typeof d !== 'object') throw new Error();
+        if (merge) {
+          store.statusByTopic = Object.assign({}, store.statusByTopic, d.statusByTopic || {});
+          store.notesByTopic = Object.assign({}, store.notesByTopic, d.notesByTopic || {});
+          store.studiedCards = Object.assign({}, store.studiedCards, d.studiedCards || {});
+          if (d.theme === 'dark' || d.theme === 'light') store.theme = d.theme;
+        } else {
+          store = Object.assign(defaultStore(), d);
+        }
+        saveStore(); applyTheme(); updateProgress(); renderAtlas(); renderMirrors();
+        impModal.classList.remove('open');
+        showToast(merge ? 'Progreso combinado' : 'Progreso reemplazado');
+      } catch { showToast('Archivo JSON inválido'); }
+    };
+    r.readAsText(f);
+  }
+  document.getElementById('btnImpMerge').onclick = () => doImport(true);
+  document.getElementById('btnImpReplace').onclick = () => doImport(false);
+
+  const rstModal = document.getElementById('resetModal');
+  document.getElementById('btnResetOpen').onclick = () => { document.getElementById('resetTxt').value=''; rstModal.classList.add('open'); };
+  document.getElementById('btnRstCancel').onclick = () => rstModal.classList.remove('open');
+  document.getElementById('btnRstConfirm').onclick = () => {
+    if (document.getElementById('resetTxt').value.trim() !== 'REINICIAR') {
+      showToast('Escribe exactamente REINICIAR'); return;
+    }
+    store = defaultStore(); saveStore(); applyTheme(); updateProgress(); renderAtlas(); renderMirrors();
+    rstModal.classList.remove('open');
+    showToast('Progreso reiniciado');
+  };
+
+  // ==================== INIT ====================
+  renderChart();
+  renderRadarChips();
+  renderAtlas();
+  renderMirrors();
+  renderReps();
+  renderAlerts();
+  updateProgress();
+})();
+</script>
+</body>
+</html>
