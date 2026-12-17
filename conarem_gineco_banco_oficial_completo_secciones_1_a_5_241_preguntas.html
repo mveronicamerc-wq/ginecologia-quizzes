@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONAREM Gineco — Banco Oficial Completo (Secciones 1 a 5 · 241 preguntas)</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --surface-alt: #f0f4f8;
+    --border: #dfe6ec;
+    --text: #1c2833;
+    --text-muted: #566573;
+    --primary: #0f4c5c;
+    --primary-hover: #0a3642;
+    --primary-soft: #e6f0f3;
+    --ok: #1b7a6b;
+    --ok-soft: #e6f4f1;
+    --err: #c0392b;
+    --err-soft: #fdedec;
+    --warn: #b7791f;
+    --warn-soft: #fef9e7;
+    --info: #3c4f9b;
+    --info-soft: #ebeffa;
+    --shadow: 0 2px 10px rgba(15, 76, 92, 0.06);
+    --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #273549;
+    --border: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #38bdf8;
+    --primary-hover: #0ea5e9;
+    --primary-soft: #0c4a6e;
+    --ok: #34d399;
+    --ok-soft: #064e3b;
+    --err: #f87171;
+    --err-soft: #7f1d1d;
+    --warn: #fbbf24;
+    --warn-soft: #78350f;
+    --info: #818cf8;
+    --info-soft: #312e81;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: var(--shadow);
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+  .brand h1 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge-prog {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 0;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 16px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: 0.15s;
+  }
+  .tab-btn:hover { color: var(--primary); background: var(--surface-alt); border-radius: 8px 8px 0 0; }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
+
+  main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 18px 16px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn:hover { background: var(--surface-alt); }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  [data-theme="dark"] .btn-primary { color: #0f172a; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .btn-err { background: var(--err); color: #fff; border-color: var(--err); }
+  .btn-warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+  .btn-sm { padding: 4px 9px; font-size: 0.76rem; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .grid-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-val { font-size: 1.55rem; font-weight: 800; color: var(--primary); }
+  .kpi-lbl { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+  .kpi.ok .kpi-val { color: var(--ok); }
+  .kpi.warn .kpi-val { color: var(--warn); }
+  .kpi.info .kpi-val { color: var(--info); }
+
+  .grid-secs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .sec-card {
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sec-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .sec-num { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--primary); letter-spacing: 0.04em; }
+  .sec-title { font-size: 0.92rem; font-weight: 700; }
+  .sec-meta { font-size: 0.78rem; color: var(--text-muted); }
+
+  .prog-bar {
+    height: 8px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .prog-fill { height: 100%; background: var(--primary); transition: width 0.25s; }
+  .prog-fill.ok { background: var(--ok); }
+  .prog-fill.warn { background: var(--warn); }
+  .prog-fill.err { background: var(--err); }
+
+  .dashboard-cols {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 860px) { .dashboard-cols { grid-template-columns: 1fr; } }
+
+  .year-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    height: 170px;
+    padding-top: 24px;
+  }
+  .y-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    cursor: pointer;
+  }
+  .y-count { font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+  .y-bar {
+    width: 100%;
+    max-width: 44px;
+    background: var(--primary);
+    border-radius: 6px 6px 0 0;
+    transition: opacity 0.15s;
+  }
+  .y-col:hover .y-bar { opacity: 0.8; }
+  .y-lbl { font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; font-weight: 600; }
+
+  .topic-list { max-height: 290px; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 8px; }
+  .topic-row {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.12s;
+  }
+  .topic-row:hover { border-color: var(--primary); background: var(--surface-alt); }
+  .topic-head { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; font-weight: 600; }
+
+  /* Filters & Practice */
+  .filters-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .filters-bar select, .filters-bar input[type="text"], .filters-bar input[type="number"] {
+    font-family: inherit;
+    font-size: 0.82rem;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .filters-bar input[type="text"] { flex: 1; min-width: 180px; }
+
+  .practice-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .practice-layout.with-map { grid-template-columns: 1fr 270px; }
+  @media (max-width: 900px) { .practice-layout.with-map { grid-template-columns: 1fr; } }
+
+  .q-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .badge.id { background: var(--primary); color: #fff; border-color: var(--primary); }
+  [data-theme="dark"] .badge.id { color: #0f172a; }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+  .badge.err { background: var(--err-soft); color: var(--err); border-color: var(--err); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
+  .badge.info { background: var(--info-soft); color: var(--info); border-color: var(--info); }
+
+  .q-stem { font-size: 1.06rem; font-weight: 600; margin-bottom: 16px; line-height: 1.55; }
+  .options { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.93rem;
+    cursor: pointer;
+    transition: 0.12s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-alt); }
+  .opt-letter {
+    font-weight: 800;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+  }
+  .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--ok); background: var(--ok-soft); }
+  .opt-btn.correct .opt-letter { background: var(--ok); color: #fff; }
+  .opt-btn.wrong { border-color: var(--err); background: var(--err-soft); }
+  .opt-btn.wrong .opt-letter { background: var(--err); color: #fff; }
+
+  .feedback-box {
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+  .feedback-box.ok { background: var(--ok-soft); border-color: var(--ok); }
+  .feedback-box.err { background: var(--err-soft); border-color: var(--err); }
+
+  .key-compare { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 0.8rem; }
+  .note-area {
+    width: 100%;
+    min-height: 68px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.86rem;
+    resize: vertical;
+  }
+
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+    gap: 5px;
+    max-height: 440px;
+    overflow-y: auto;
+    margin-top: 10px;
+  }
+  .map-cell {
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .map-cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .map-cell.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .map-cell.err { background: var(--err); color: #fff; border-color: var(--err); }
+  .map-cell.warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+  .map-cell.info { background: var(--info); color: #fff; border-color: var(--info); }
+
+  .q-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; }
+
+  /* Simulacro */
+  .sim-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pause-curtain {
+    background: var(--surface);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 56px 20px;
+    text-align: center;
+  }
+
+  /* Flashcards 3D */
+  .fc-scene { perspective: 1000px; max-width: 680px; margin: 18px auto; height: 270px; cursor: pointer; }
+  .fc-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .fc-back { transform: rotateY(180deg); background: var(--primary-soft); border-color: var(--primary); }
+  .fc-front-txt { font-size: 1.15rem; font-weight: 700; }
+  .fc-back-txt { font-size: 0.98rem; line-height: 1.55; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; background: var(--surface); }
+  th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--surface-alt); font-weight: 700; color: var(--primary); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+
+  .subtabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .subtab { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+  .subtab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  [data-theme="dark"] .subtab.active { color: #0f172a; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 480px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  }
+  .modal h3 { margin-bottom: 10px; color: var(--primary); }
+  .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+  details summary { cursor: pointer; font-weight: 700; font-size: 0.9rem; color: var(--primary); padding: 4px 0; }
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: #1c2833;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    z-index: 120;
+    box-shadow: var(--shadow);
+  }
+  .muted { color: var(--text-muted); font-size: 0.82rem; }
+  .mt-2 { margin-top: 8px; }
+  .mt-3 { margin-top: 12px; }
+  .mb-2 { margin-bottom: 8px; }
+  .mb-3 { margin-bottom: 12px; }
+  .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <h1>CONAREM Gineco — Banco Oficial Completo (Secciones 1 a 5 · 241 preguntas)</h1>
+        <p>Temario vigente Williams Ginecología 4.ª ed. · Secciones 1–5 · 2021–2026</p>
+      </div>
+      <div class="header-actions">
+        <span class="badge-prog" id="hdrProgress">0/241 · 0%</span>
+        <button class="btn btn-sm" id="btnTheme" title="Cambiar tema">Modo oscuro</button>
+        <button class="btn btn-sm" id="btnExport">Exportar JSON</button>
+        <button class="btn btn-sm" id="btnImportOpen">Importar JSON</button>
+        <button class="btn btn-sm btn-err" id="btnResetOpen">Reiniciar</button>
+      </div>
+    </div>
+    <nav class="tabs" id="mainTabs">
+      <button class="tab-btn active" data-tab="inicio">Inicio</button>
+      <button class="tab-btn" data-tab="practica">Práctica</button>
+      <button class="tab-btn" data-tab="simulacro">Simulacro</button>
+      <button class="tab-btn" data-tab="repaso">Repaso</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== INICIO / DASHBOARD ==================== -->
+  <section id="tab-inicio">
+    <div class="grid-kpis" id="kpiGrid"></div>
+    <div class="grid-secs" id="secGrid"></div>
+
+    <div class="dashboard-cols">
+      <div class="card">
+        <h3 style="font-size:0.95rem;margin-bottom:4px;">Preguntas por Año (2021–2026)</h3>
+        <p class="muted">Haz clic en un año para abrirlo en Práctica. (*2024: PDF oficial salta P41–P44).</p>
+        <div class="year-bars" id="yearBars"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <h3 style="font-size:0.95rem;">26 Temas Williams por frecuencia</h3>
+          <select id="dashTopicSec" style="font-size:0.78rem;padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);">
+            <option value="all">Todas las secciones</option>
+            <option value="1">Sección 1</option>
+            <option value="2">Sección 2</option>
+            <option value="3">Sección 3</option>
+            <option value="4">Sección 4</option>
+            <option value="5">Sección 5</option>
+          </select>
+        </div>
+        <div class="topic-list" id="dashTopics"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <details id="auditDetails">
+        <summary>Auditoría visual PDF (17 ítems en Revisar_en_PDF · discrepancias Williams vs. PDF)</summary>
+        <p class="muted mt-2 mb-2">
+          Las 5 preguntas donde <strong>Clave_Auditada_Williams4</strong> y <strong>Clave_Real_PDF</strong> difieren están resaltadas. Haz clic en cualquier fila para abrirla en Práctica.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Sec.</th><th>OCR</th><th>Williams 4.ª</th><th>Real PDF</th><th>Estado Rev.</th><th>Acción</th></tr>
+            </thead>
+            <tbody id="auditTableBody"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ==================== PRÁCTICA ==================== -->
+  <section id="tab-practica" class="hidden">
+    <div class="card mb-3">
+      <div class="filters-bar">
+        <select id="pSec"><option value="all">Todas las secciones (241)</option><option value="1">Sección 1 (64)</option><option value="2">Sección 2 (73)</option><option value="3">Sección 3 (25)</option><option value="4">Sección 4 (64)</option><option value="5">Sección 5 (15)</option></select>
+        <select id="pYear"><option value="all">Todos los años</option><option value="2026">2026 (50)</option><option value="2025">2025 (49)</option><option value="2024">2024* (44)</option><option value="2023">2023 (48)</option><option value="2022">2022 (25)</option><option value="2021">2021 (25)</option></select>
+        <select id="pTopic"><option value="all">Todos los temas (26)</option></select>
+        <select id="pVerif">
+          <option value="all">Verificación: Todas</option>
+          <option value="C">Confirmada</option>
+          <option value="M">Con matiz</option>
+          <option value="D">Discrepancia clave</option>
+          <option value="V">Verificar en PDF</option>
+          <option value="PDF">Con Clave_Real_PDF</option>
+        </select>
+        <select id="pStudy">
+          <option value="all">Estudio: Todos</option>
+          <option value="Pendiente">Pendiente</option>
+          <option value="Dominada">Dominada</option>
+          <option value="Repasar">Repasar</option>
+          <option value="Duda / Error">Duda / Error</option>
+        </select>
+      </div>
+      <div class="filters-bar" style="margin-bottom:0;">
+        <input type="text" id="pSearch" placeholder="Buscar por enunciado, opción, ID o nota...">
+        <label class="badge" style="cursor:pointer;display:flex;align-items:center;gap:5px;padding:6px 10px;">
+          <input type="checkbox" id="pOnlyWrong"> Solo incorrectas
+        </label>
+        <button class="btn btn-sm" id="pShuffle">Barajar</button>
+        <select id="pKeyMode" title="Clave de corrección global">
+          <option value="audit">Clave: Williams 4.ª ed.</option>
+          <option value="pdf">Clave: Real PDF</option>
+        </select>
+        <button class="btn btn-sm btn-primary" id="btnToggleMap">Mapa</button>
+      </div>
+    </div>
+
+    <div class="practice-layout with-map" id="practiceLayout">
+      <div class="card" id="qCard"></div>
+      <aside class="card" id="mapSidebar">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:0.88rem;">Mapa (<span id="mapCount">0</span>)</strong>
+          <span class="muted" style="font-size:0.72rem;">A–D / ← → / F</span>
+        </div>
+        <div class="map-grid" id="mapGrid"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== SIMULACRO ==================== -->
+  <section id="tab-simulacro" class="hidden">
+    <div id="simSetup">
+      <div class="card mb-3">
+        <h3 style="margin-bottom:10px;">Configurar Simulacro</h3>
+        <div class="sim-presets">
+          <button class="btn btn-sm" data-preset="10">10 preg.</button>
+          <button class="btn btn-sm" data-preset="20">20 preg.</button>
+          <button class="btn btn-sm" data-preset="30">30 preg.</button>
+          <button class="btn btn-sm btn-primary" data-preset="50">50 preg. — Examen CONAREM</button>
+          <button class="btn btn-sm" data-preset="143">143 preg. — 2024–2026</button>
+          <button class="btn btn-sm" data-preset="241">241 preg. — Banco completo</button>
+        </div>
+
+        <div class="flex-wrap mb-3">
+          <strong style="font-size:0.84rem;">Secciones:</strong>
+          <label class="badge" style="cursor:pointer;"><input type="checkbox" class="simSec" value="1" checked> S1 (64)</label>
+          <label class="badge" style="cursor:pointer;"><input type="checkbox" class="simSec" value="2" checked> S2 (73)</label>
+          <label class="badge" style="cursor:pointer;"><input type="checkbox" class="simSec" value="3" checked> S3 (25)</label>
+          <label class="badge" style="cursor:pointer;"><input type="checkbox" class="simSec" value="4" checked> S4 (64)</label>
+          <label class="badge" style="cursor:pointer;"><input type="checkbox" class="simSec" value="5" checked> S5 (15)</label>
+        </div>
+
+        <div class="filters-bar">
+          <label class="muted">Desde:
+            <select id="simFromYear"><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select>
+          </label>
+          <label class="muted">Hasta:
+            <select id="simToYear"><option value="2026" selected>2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option></select>
+          </label>
+          <label class="muted">Cantidad:
+            <input type="number" id="simQty" value="50" min="1" max="241" style="width:74px;">
+          </label>
+          <label class="muted">Minutos:
+            <input type="number" id="simMinutes" value="90" min="1" max="400" style="width:74px;">
+          </label>
+          <select id="simKeyMode">
+            <option value="audit">Clave: Williams 4.ª ed.</option>
+            <option value="pdf">Clave: Real PDF</option>
+          </select>
+        </div>
+
+        <div class="flex-wrap mb-3">
+          <label class="badge" style="cursor:pointer;"><input type="checkbox" id="simShuffleQ" checked> Barajar preguntas</label>
+          <label class="badge" style="cursor:pointer;"><input type="checkbox" id="simShuffleOpt"> Barajar opciones</label>
+          <label class="badge" style="cursor:pointer;"><input type="checkbox" id="simUseTimer" checked> Usar cronómetro</label>
+          <label class="badge" style="cursor:pointer;"><input type="checkbox" id="simSaveGlobal" checked> Guardar en progreso global</label>
+        </div>
+
+        <button class="btn btn-primary" id="btnStartSim" style="padding:10px 22px;font-size:0.95rem;">Iniciar Simulacro</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:8px;font-size:0.95rem;">Historial de Simulacros</h3>
+        <div id="simHistory"></div>
+      </div>
+    </div>
+
+    <div id="simActive" class="hidden">
+      <div class="card mb-3" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div class="flex-wrap">
+          <span class="badge id" id="simTimer">90:00</span>
+          <span class="badge" id="simCounter">0 / 0 respondidas</span>
+        </div>
+        <div class="flex-wrap">
+          <button class="btn btn-sm btn-warn" id="btnSimPause">Pausar</button>
+          <button class="btn btn-sm btn-err" id="btnSimFinish">Entregar</button>
+        </div>
+      </div>
+      <div id="simPauseCurtain" class="pause-curtain hidden">
+        <h2>Simulacro en pausa</h2>
+        <p class="muted mt-2 mb-3">Las preguntas están ocultas para una pausa justa.</p>
+        <button class="btn btn-primary" id="btnSimResume">Reanudar simulacro</button>
+      </div>
+      <div id="simWorkArea" class="practice-layout with-map">
+        <div class="card" id="simQCard"></div>
+        <aside class="card">
+          <strong style="font-size:0.86rem;">Navegación rápida</strong>
+          <div class="map-grid" id="simMapGrid"></div>
+        </aside>
+      </div>
+    </div>
+
+    <div id="simResults" class="hidden"></div>
+  </section>
+
+  <!-- ==================== REPASO ==================== -->
+  <section id="tab-repaso" class="hidden">
+    <div class="subtabs">
+      <button class="subtab active" data-sub="flashcards">Flashcards (100)</button>
+      <button class="subtab" data-sub="tablas">Tablas de Oro (15)</button>
+      <button class="subtab" data-sub="explorador">Explorador (241)</button>
+    </div>
+
+    <!-- Flashcards -->
+    <div id="sub-flashcards">
+      <div class="card mb-3">
+        <div class="filters-bar" style="margin-bottom:0;">
+          <select id="fcSec"><option value="all">Todas (100)</option><option value="1">S1 (26)</option><option value="2">S2 (28)</option><option value="3">S3 (12)</option><option value="4">S4 (24)</option><option value="5">S5 (10)</option></select>
+          <select id="fcState"><option value="all">Estado: Todas</option><option value="new">Por aprender</option><option value="know">Ya la sé</option><option value="review">Repasar</option></select>
+          <button class="btn btn-sm" id="btnFcShuffle">Barajar</button>
+          <span class="badge-prog" id="fcProgTxt">0/100 aprendidas</span>
+        </div>
+        <div class="prog-bar mt-2"><div class="prog-fill ok" id="fcProgBar" style="width:0%"></div></div>
+      </div>
+
+      <div id="fcArea">
+        <div class="fc-scene" id="fcScene" title="Clic o Espacio para girar">
+          <div class="fc-card" id="fcCard">
+            <div class="fc-face">
+              <div class="badge mb-2" id="fcBadge"></div>
+              <div class="fc-front-txt" id="fcFront"></div>
+              <span class="muted mt-3" style="font-size:0.75rem;">Clic o Espacio para ver respuesta</span>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="badge ok mb-2">Respuesta</div>
+              <div class="fc-back-txt" id="fcBack"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex-wrap" style="justify-content:center;">
+          <button class="btn" id="fcPrev">← Anterior</button>
+          <button class="btn btn-warn" id="fcMarkReview">Repasar</button>
+          <button class="btn btn-ok" id="fcMarkKnow">Ya la sé</button>
+          <button class="btn" id="fcNext">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tablas de Oro -->
+    <div id="sub-tablas" class="hidden">
+      <div class="card mb-3">
+        <div class="flex-wrap">
+          <strong style="font-size:0.86rem;">Filtrar por sección:</strong>
+          <select id="tblSec" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);">
+            <option value="all">Todas (15 tablas)</option>
+            <option value="1">Sección 1 (3)</option>
+            <option value="2">Sección 2 (4)</option>
+            <option value="3">Sección 3 (2)</option>
+            <option value="4">Sección 4 (4)</option>
+            <option value="5">Sección 5 (2)</option>
+          </select>
+        </div>
+      </div>
+      <div id="tablesContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </div>
+
+    <!-- Explorador -->
+    <div id="sub-explorador" class="hidden">
+      <div class="card mb-3">
+        <div class="filters-bar" style="margin-bottom:0;">
+          <input type="text" id="expSearch" placeholder="Buscar en las 241 preguntas...">
+          <select id="expSec"><option value="all">Todas las sec.</option><option value="1">S1</option><option value="2">S2</option><option value="3">S3</option><option value="4">S4</option><option value="5">S5</option></select>
+          <select id="expYear"><option value="all">Todos años</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option></select>
+          <select id="expTopic"><option value="all">Todos temas</option></select>
+          <select id="expVerif"><option value="all">Verif: Todas</option><option value="C">Confirmada</option><option value="M">Con matiz</option><option value="D">Discrepancia</option><option value="V">Verificar PDF</option></select>
+          <select id="expStudy"><option value="all">Estudio: Todos</option><option value="Pendiente">Pendiente</option><option value="Dominada">Dominada</option><option value="Repasar">Repasar</option><option value="Duda / Error">Duda / Error</option></select>
+          <label class="badge" style="cursor:pointer;"><input type="checkbox" id="expHideKeys"> Ocultar claves</label>
+        </div>
+        <div class="muted mt-2" id="expCount">Mostrando 241 de 241</div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="table-wrap" style="margin-top:0;border:none;">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Año</th><th>Sec.</th><th>Tema</th><th>Enunciado</th><th>Verif.</th><th>Clave</th><th>Acción</th></tr>
+            </thead>
+            <tbody id="expBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Importar -->
+<div class="modal-backdrop" id="importModal">
+  <div class="modal">
+    <h3>Importar progreso (JSON)</h3>
+    <p class="muted mb-3">Selecciona tu archivo respaldado. Al <strong>Combinar</strong> se preservan las preguntas no incluidas en el archivo (como entradas históricas).</p>
+    <input type="file" id="importFile" accept=".json,application/json" style="width:100%;">
+    <div class="modal-actions">
+      <button class="btn" id="btnImportCancel">Cancelar</button>
+      <button class="btn btn-ok" id="btnImportMerge">Combinar</button>
+      <button class="btn btn-warn" id="btnImportReplace">Reemplazar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Reiniciar -->
+<div class="modal-backdrop" id="resetModal">
+  <div class="modal">
+    <h3>Reiniciar progreso</h3>
+    <p class="muted mb-2">Esta acción borrará tus respuestas, notas, estados y simulacros guardados en <code>conarem_gineco_progress_v1</code>.</p>
+    <p style="font-size:0.85rem;font-weight:600;" class="mb-2">Escribe <code>REINICIAR</code> para confirmar:</p>
+    <input type="text" id="resetConfirmTxt" class="note-area" style="min-height:38px;" placeholder="REINICIAR">
+    <div class="modal-actions">
+      <button class="btn" id="btnResetCancel">Cancelar</button>
+      <button class="btn btn-err" id="btnResetConfirm">Confirmar borrado</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Entrega Simulacro -->
+<div class="modal-backdrop" id="simConfirmModal">
+  <div class="modal">
+    <h3>Entregar simulacro</h3>
+    <p id="simConfirmMsg" style="font-size:0.9rem;"></p>
+    <div class="modal-actions">
+      <button class="btn" id="btnSimConfirmCancel">Seguir respondiendo</button>
+      <button class="btn btn-err" id="btnSimConfirmOk">Entregar ahora</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'conarem_gineco_progress_v1';
+
+  const SECS = {
+    1: "Sección 1: Trastornos benignos en ginecología",
+    2: "Sección 2: Endocrinología de la reproducción, esterilidad y menopausia",
+    3: "Sección 3: Medicina y cirugía reconstructiva de la pelvis femenina",
+    4: "Sección 4: Oncología ginecológica",
+    5: "Sección 5: Aspectos de la cirugía ginecológica"
+  };
+
+  const PDFS = {
+    2026: "SUB2026_MATRIZ_GINECO.pdf",
+    2025: "SUB2025_GINECOLOGIA-Y-OBSTETRICIA.pdf",
+    2024: "SUB2024_MATRIZ_GO_opt.pdf",
+    2023: "MATRIZ-GO2023.pdf",
+    2022: "MATRIZ-GINECO-2022.pdf",
+    2021: "MATRIZ-SUB2021_Gineco_opt.pdf"
+  };
+
+  const STATUS_MAP = {
+    C: "Confirmada",
+    M: "Con matiz",
+    D: "Discrepancia clave",
+    V: "Verificar en PDF"
+  };
+
+  const TOPICS = [
+    "Sangrado uterino anormal, endometrio benigno, miomas e histeroscopia", // 0 (S1, 18)
+    "Cáncer de cuello uterino / HPV / AIS", // 1 (S4, 16)
+    "Menopausia, envejecimiento reproductivo y osteoporosis", // 2 (S2, 16)
+    "Vulvovaginitis, ITS y dermatosis vulvares", // 3 (S1, 16)
+    "Cirugía ginecológica, perioperatorio y complicaciones", // 4 (S5, 15)
+    "Cáncer de endometrio / sarcomas uterinos", // 5 (S4, 15)
+    "Cáncer de ovario / tumores ováricos", // 6 (S4, 14)
+    "Endocrinología reproductiva general", // 7 (S2, 14)
+    "Endometriosis, adenomiosis y dolor pélvico", // 8 (S1, 14)
+    "SOP, hiperandrogenismo y HSC no clásica", // 9 (S2, 14)
+    "Amenorrea, pubertad, hipogonadismo e insuficiencia ovárica", // 10 (S2, 12)
+    "Incontinencia urinaria / vejiga hiperactiva / cirugía antiincontinencia", // 11 (S3, 10)
+    "Anatomía funcional y soporte del piso pélvico", // 12 (S3, 9)
+    "Anatomía, embriología y malformaciones del tracto genital", // 13 (S2, 9)
+    "Neoplasias vulvares y vaginales", // 14 (S4, 9)
+    "Infertilidad, inducción de ovulación y reproducción asistida", // 15 (S2, 8)
+    "Anticoncepción", // 16 (S1, 5)
+    "Embarazo ectópico y aborto (primer trimestre)", // 17 (S1, 4)
+    "Enfermedad trofoblástica gestacional", // 18 (S4, 4)
+    "Oncología ginecológica general", // 19 (S4, 4)
+    "Enfermedad inflamatoria pélvica e ITS", // 20 (S1, 3)
+    "Fístulas urogenitales", // 21 (S3, 3)
+    "Prolapso genital y pesarios", // 22 (S3, 3)
+    "Ginecología benigna general", // 23 (S1, 2)
+    "Patología mamaria benigna", // 24 (S1, 2)
+    "Patología mamaria oncológica / riesgo hereditario" // 25 (S4, 2)
+  ];
+
+  // Exact 241 rows: [id, year, num, sec, topicIdx, q, [A,B,C,D], ocr, audit, verifCode, note, realPdf?, revStatus?]
+  const RAW = [
+    ["2026-P01",2026,1,4,5,"El carcinoma endometrial tipo I se asocia clásicamente con:",["Subtipo seroso de alto grado","No dependencia hormonal","Exposición estrogénica prolongada sin oposición","Ausencia de hiperplasia previa"],"A","C","C","Excel previo marca A (seroso de alto grado, propio del tipo II). Según Williams 4.ª ed. corresponde a C. Verificar círculo en PDF pág. 1. OBS: VERIFICADO QUE RESPUESTA CORRECTA ES C","C","Corregido"],
+    ["2026-P02",2026,2,3,11,"Es un factor de riego para la incontinencia de orina en la mujer:",["La histerectomía","Sedentarismo","Obesidad","Nuliparidad"],"C","C","C","Se preserva 'riego' textual del PDF. En OCR las líneas B y C aparecían desordenadas; clave tomada del Excel previo."],
+    ["2026-P03",2026,3,5,4,"En la histerectomía simple, los vasos uterinos se ligan en:",["El istmo uterino","El origen de los vasos ilíacos internos","El nivel del uréter","El ligamento ancho lateral"],"A","A","C","Clave tomada del Excel previo."],
+    ["2026-P04",2026,4,4,6,"El carcinoma endometrioide del ovario se incluye dentro de los tumores:",["Del estroma sexual","Germinales","Tipo II","Tipo I"],"C","D","D","Excel previo marca C (Tipo II). En el modelo dualista estándar (Kurman/OMS) se incluye en Tipo I (D), salvo raros endometrioides de alto grado. Verificar círculo en PDF pág. 1.","D","Corregido"],
+    ["2026-P05",2026,5,1,8,"En los casos de adenomiosis, con la ecografía transvaginal los hallazgos de adenomiosis difusa pueden ser:",["La textura miometrial engrosada homogénea","Quistes hiperecogénicos miometriales grandes","Pared del miometrio anterior o posterior que parece más gruesa que su contraparte","Borde del eco endometrial bien definido"],"C","C","C","Clave tomada del Excel previo."],
+    ["2026-P06",2026,6,4,6,"En el teratoma inmaduro del ovario, el componente inmaduro más frecuente es:",["Epitelio escamoso maduro","Cartílago","Tejido neuro ectodérmico","Tejido adiposo"],"C","C","C","Marca (C. visible en OCR. En el Excel previo este enunciado estaba cruzado con P50."],
+    ["2026-P07",2026,7,1,3,"Para el diagnóstico de síndrome de choque tóxico, los criterios a cumplir para confirmar el diagnóstico son:",["4 criterios principales y 2 criterios menores","4 criterios principales y 1 criterio menor","4 criterios principales y 3 criterios menores","3 criterios principales y 2 criterios menores"],"C","C","C","Clave tomada del Excel previo."],
+    ["2026-P08",2026,8,1,0,"La histeroscopia diagnóstica permite visualizar directamente:",["Parametrio","Miometrio profundo","Trompas completas","Cavidad endometrial y orificios tubáricos"],"D","D","C","Marca (D. visible en OCR."],
+    ["2026-P09",2026,9,4,5,"¿Cuál de las siguientes características describe mejor al carcinoma endometrial tipo II?",["Se asocia de forma típica con hiperplasia simple","Suele ser de tipo endometrioide y dependiente de estrógenos","Tiene mejor pronóstico que el tipo I","Suele ser no endometrioide, de alto grado y más agresivo"],"D","D","C","Clave tomada del Excel previo."],
+    ["2026-P10",2026,10,5,4,"¿Cuál es la conducta quirúrgica inmediata recomendada durante una histerectomía radical al identificar ganglios pélvicos francamente positivos en una paciente con cáncer cervicouterino?",["Realizar solo la linfadenectomía pélvica y diferir la histerectomía","Abandonar la histerectomía radical y aplicar radiación intraoperatoria","Completar la histerectomía radical y realizar linfadenectomía pélvica extendida","Abandonar la histerectomía radical y posteriormente radioterapia pélvica, braquiterapia con quimioterapia concomitante"],"D","D","C","Clave tomada del Excel previo."],
+    ["2026-P11",2026,11,2,10,"Se considera pubertad retrasada cuando no hay desarrollo de caracteres sexuales secundarios a los:",["12 años","13 años","15 años","14 años"],"B","B","C","Reubicada desde Cirugía (Excel previo) a Amenorrea/pubertad. Coincide con criterio actual."],
+    ["2026-P12",2026,12,3,22,"El mal olor asociado al uso prolongado de pesario se relaciona principalmente con:",["Infección sistémica","Retención de secreciones vaginales","Necrosis cervical","Prolapso irreductible"],"B","B","C","Clave tomada del Excel previo."],
+    ["2026-P13",2026,13,4,6,"¿Cuál es el papel central de la tomografía computarizada en la planificación del tratamiento para mujeres con cáncer de ovario avanzado?",["Diferenciar con precisión entre tumores borderline y carcinomas invasivos","Detectar implantes en hígado, retroperitoneo, epiplón u otros sitios intraabdominales para guiar la citorreducción quirúrgica o demostrar enfermedad no resecable","Determinar el estadio exacto según la clasificación FIGO sin necesidad de correlación quirúrgica","Evaluar la presencia de proyecciones papilares y neovascularización mediante Doppler color"],"B","B","C","Clave tomada del Excel previo."],
+    ["2026-P14",2026,14,4,1,"En una paciente de 30 años con adenocarcinoma in situ cervical que desea conservar la fertilidad y presenta márgenes positivos tras una escisión diagnóstica inicial, ¿cuál es la conducta recomendada si no se planifica una histerectomía inmediata?",["Iniciar vigilancia colposcópica cada 3 meses de por vida","Repetir la escisión para controlar los márgenes positivos","Realizar una histerectomía radical con preservación de ovarios","Administrar radioterapia intracavitaria como tratamiento definitivo"],"B","B","C","Clave tomada del Excel previo."],
+    ["2026-P15",2026,15,2,9,"Una paciente presenta hirsutismo progresivo, acné y alopecia androgenética, pero además se observa clitoromegalia y voz grave. Ante esta situación, ¿cuál es la implicación clínica de este cuadro?",["Los signos de virilización indican la necesidad de investigar un tumor productor de andrógenos","Corresponde a hiperandrogenismo funcional leve que responde a anticonceptivos orales","Es una variante típica del síndrome de ovarios poliquísticos que requiere tratamiento hormonal","Es una variante típica del síndrome de ovarios poliquísticos que requiere tratamiento con metformina"],"A","A","C","Clave tomada del Excel previo."],
+    ["2026-P16",2026,16,5,4,"Dentro de las opciones de profilaxis en las cirugías ginecológicas, ¿Cuál es la efectividad reportada de las medidas de compresión graduadas (medias TED) cuando se usan solas y se ajustan adecuadamente para la prevención de trombosis venosa profunda?",["Reducen las tasas de trombosis venosa profunda en 50%","Reducen las tasas de trombosis venosa profunda en 75%","Reducen las tasas de trombosis venosa profunda en 25%","Reducen las tasas de trombosis venosa profunda en 90%"],"A","A","M","Clave tomada del Excel previo. Estudios clásicos muestran reducción notable de TVP asintomática; verificar cifra exacta en Williams 4.ª ed. (cap. perioperatorio) y círculo en PDF.","A","Confirmado"],
+    ["2026-P17",2026,17,1,20,"En la enfermedad inflamatoria pélvica el daño u oclusión de las trompas que suelen llevar a la infecundidad luego de un tercer episodio o más suele ser de:",["20%","60%","80%","40%"],"D","D","M","OCR leyó alfa griega por A. Coincide con serie clásica de Weström (~8% 1.º, ~23% 2.º, ~40–43% 3.º episodio)."],
+    ["2026-P18",2026,18,1,3,"Un médico diagnostica vaginosis bacteriana en una paciente y le prescribe óvulos de clindamicina para usar a la hora de acostarse durante 3 días. Además de instruirla sobre la administración, ¿qué consejo debe priorizar el médico para evitar complicaciones derivadas de la formulación del fármaco?",["La paciente debe permanecer acostada durante al menos 10 horas después de la aplicación para prevenir el escape del fármaco y maximizar la eficacia","Los gránulos del fármaco deben mezclarse con alimentos blandos como yogur o puré de manzana y no deben masticarse para asegurar su correcta absorción","Debe evitarse el uso de condones de látex durante 5 días después de completar el tratamiento debido al riesgo de debilitamiento del caucho por la base oleosa del óvulo","Es necesario administrar 5 g del óvulo por vía intravaginal dos veces al día durante los 3 días para alcanzar la concentración terapéutica adecuada"],"C","C","C","Clave tomada del Excel previo."],
+    ["2026-P19",2026,19,3,22,"En el seguimiento de una paciente usuaria de pesario, el hallazgo de sangrado vaginal obliga a sospechar principalmente:",["Degeneración maligna","Fístula rectovaginal","Ulceración o abrasión vaginal","Perforación uterina"],"C","C","C","OCR omitió etiquetas C. y D. Clave tomada del Excel previo."],
+    ["2026-P20",2026,20,4,6,"La ausencia de ascitis en cáncer ovárico constituye:",["Factor pronóstico favorable","Factor de mal pronóstico","Indicador de recaída","Criterio diagnóstico"],"A","A","C","Clave tomada del Excel previo."],
+    ["2026-P21",2026,21,2,7,"¿Cuál es el tratamiento de primera línea recomendado para el síndrome de hiperestimulación ovárica que presenta ascitis con molestias abdominales e insuficiencia respiratoria?",["Colocación de catéter peritoneal percutáneo permanente","Administración de soluciones hipertónicas y diuréticos","Laparoscopia exploradora con drenaje quirúrgico","Paracentesis transvaginal ambulatoria"],"D","D","C","Marca (D. visible en OCR."],
+    ["2026-P22",2026,22,4,5,"La hiperplasia compleja atípica presenta una progresión a cáncer aproximada de:",["29%","8%","3%","1%"],"A","A","C","OCR leyó alfa griega por A. Dato clásico de Kurman (~29%)."],
+    ["2026-P23",2026,23,4,6,"¿Cuál de los siguientes corresponde a un carcinoma epitelial del ovario?",["Disgerminoma","Tumor del saco vitelino","Adenocarcinoma seroso","Leiomiosarcoma"],"C","C","C","Clave tomada del Excel previo."],
+    ["2026-P24",2026,24,1,0,"En los casos de miomas uterino, el tratamiento por ablación por radiofrecuencia (RFA) puede ser idónea para:",["Miomas < 10 cm","Miomas < 3 cm","Miomas < 5 cm","Miomas < 7 cm"],"D","D","M","Se preserva 'miomas uterino' textual. Coincide con criterio del ensayo HALT (<7 cm)."],
+    ["2026-P25",2026,25,4,1,"Desde el punto de vista clínico los tipos de HPV se clasifican de alto riesgo y bajo riesgo. El HPV más oncogénico y que representa el mayor porcentaje de cánceres cervicales es:",["HPV 18","HPV 31","HPV 16","HPV 33"],"C","C","C","Clave tomada del Excel previo."],
+    ["2026-P26",2026,26,1,0,"Entre las causas de sangrado vaginal en niñas se encuentra:",["Adenocarcinoma de endometrio","Endometriosis","Miomatosis uterina","Cuerpo extraño vaginal"],"D","D","C","Corrección vs. Excel previo: decía letra C, pero 'Cuerpo extraño vaginal' corresponde a D en el PDF."],
+    ["2026-P27",2026,27,5,4,"¿En qué circunstancia clínica específica se prefiere realizar una histerectomía radical (tipo II o III) en lugar de una histerectomía extrafascial simple en pacientes con cáncer endometrial?",["Cuando la paciente presenta obesidad mórbida y alto riesgo quirúrgico","Cuando existe extensión cervical evidente del cáncer endometrial","Cuando se desea conservar la fertilidad en pacientes jóvenes","Cuando el tumor está en estadio IA"],"B","B","C","OCR omitió etiqueta C. Clave tomada del Excel previo."],
+    ["2026-P28",2026,28,2,15,"La fecundidad es un fenómeno vinculado íntimamente con la edad. ¿A qué edad se observa una declinación marcada de la fecundidad?:",["A los 28 años","A los 32 años","A los 35 años","A los 30 años"],"B","B","C","Recuperado enunciado correcto (en Excel previo estaba cruzado con P35 y listado en Obstetricia)."],
+    ["2026-P29",2026,29,4,6,"El carcinoma seroso de alto grado de ovario corresponde al grupo:",["Tipo I","Tipo II","Estromal","Mucinoso borderline"],"B","B","C","Clave tomada del Excel previo."],
+    ["2026-P30",2026,30,4,5,"El leiomiosarcoma uterino se clasifica como:",["Tumor mesenquimatoso","Tumor mixto mülleriano","Tumor epitelial","Tumor germinal"],"A","A","C","Clave tomada del Excel previo."],
+    ["2026-P31",2026,31,4,1,"Según la clasificación FIGO 2018, ¿qué característica define a la etapa IIIC2 en el cáncer cervicouterino?",["Extensión del tumor a la mucosa de la vejiga con ganglios pélvicos positivos","Metástasis confirmada en ganglios linfáticos paraaórticos independientemente del tamaño y extensión local del tumor","Presencia de hidronefrosis por obstrucción tumoral sin metástasis ganglionares","Invasión del tercio inferior de la vagina sin extensión a la pared pélvica"],"B","B","C","Reubicada desde Oncología general a Cáncer de cuello uterino / HPV / AIS."],
+    ["2026-P32",2026,32,2,2,"Se diagnostica osteoporosis cuando la puntuación T es en la densitometría ósea:",["Entre-1.0 y -2.5","Entre 0 y -1.0","-2.5 o menor","Mayor de -1.0"],"C","C","C","Se preserva 'Entre-1.0' textual."],
+    ["2026-P33",2026,33,2,2,"La osteoporosis avanzada se define como puntuación T de -2.5 o menor asociada a:",["Densidad heterogénea","Dolor óseo crónico","Edad mayor de 65 años","Una o más fracturas"],"D","D","C","Marca (D. visible en OCR."],
+    ["2026-P34",2026,34,2,7,"En mastalgia no cíclica con hiperprolactinemia, el tratamiento indicado es:",["Biopsia inmediata","Analgésicos simples","Bromocriptina","Tamoxifeno"],"C","C","C","Clave tomada del Excel previo."],
+    ["2026-P35",2026,35,4,1,"En una paciente embarazada con carcinoma epidermoide cervicouterino diagnosticado en la semana 28 de gestación, con una lesión clasificada como etapa IA2, que desea continuar con el embarazo y planea el tratamiento definitivo postergado, ¿cuál es la vía de parto y el procedimiento quirúrgico recomendados al llegar a término?",["Parto vaginal programado seguido de histerectomía radical diferida a las 6 semanas postparto","Cesárea con incisión uterina clásica seguida de histerectomía radical y disección de ganglios linfáticos","Parto vaginal instrumentado con vacío extractor y quimioterapia neoadyuvante intraparto","Cesárea con incisión segmentaria transversa baja y linfadenectomía pélvica diferida"],"B","B","M","OCR omitió C. Manejo clásico para estadios ≥IA2 cerca de la viabilidad; algunas guías europeas individualizan casos."],
+    ["2026-P36",2026,36,5,4,"¿Cuál es la conducta recomendada ante una perforación uterina axial o del fondo uterino creada por una sonda, dilatador o histeroscopio?",["Manejo conservador basado en la contracción miometrial alrededor del defecto","Laparoscopia diagnóstica inmediata para evaluar el daño","Cistoscopia urgente para descartar lesión vesical asociada","Reparación quirúrgica por laparotomía exploradora"],"A","A","C","Clave tomada del Excel previo."],
+    ["2026-P37",2026,37,5,4,"En la histerectomía radical modificada tipo II, ¿cómo se extrae el parametrio en relación con el uréter?",["Se extrae en disposición medial al uréter","Se reseca lateral al uréter","No se interviene el parametrio","Se preserva por completo"],"A","A","C","Clave tomada del Excel previo."],
+    ["2026-P38",2026,38,4,5,"El adenosarcoma uterino se clasifica como:",["Carcinoma endometrial","Tumor germinal","Tumor mixto epitelial y mesenquimatoso","Tumor mesenquimatoso puro"],"C","C","C","Clave tomada del Excel previo."],
+    ["2026-P39",2026,39,1,0,"Un mioma cervical 100% en la clasificación de FIGO correspondería a:",["2 de FIGO","6 de FIGO","8 de FIGO","4 de FIGO"],"C","C","C","Reubicada desde Cáncer de cuello uterino (Excel previo) a SUA / miomas."],
+    ["2026-P40",2026,40,1,20,"En la laparoscopia o laparotomía de las mujeres con enfermedad inflamatoria pélvica subclínica a simple vista en las trompas se suele observar más frecuentemente:",["Trompas con hiperemia y supuración","Trompas normales","Trompas con adherencias","Trompas con hidrosalping"],"B","B","C","OCR omitió etiqueta A. Clave tomada del Excel previo."],
+    ["2026-P41",2026,41,4,6,"El tumor de Brenner maligno se clasifica como:",["Tumor epitelial ovárico","Tumor del estroma endometrial","Tumor germinal","Sarcoma"],"A","A","C","Clave tomada del Excel previo."],
+    ["2026-P42",2026,42,1,20,"Después de la terapia de infección por Clamydia en mujeres, las pruebas se repiten hasta",["Los 6 meses después del tratamiento","Los 9 meses después del tratamiento","Los 3 meses después del tratamiento","Los 12 meses después del tratamiento"],"D","D","M","Se preserva 'Clamydia' textual. OCR omitió C. CDC recomienda reevaluar a los 3 meses o en la siguiente visita hasta 12 meses si no se hizo a los 3."],
+    ["2026-P43",2026,43,5,4,"Por los cambios de hipercoagulabilidad del consumo de las pastillas anticonceptivas ¿cuál es el período de suspensión recomendado para las píldoras anticonceptivas orales combinadas antes de una cirugía electiva ginecológica mayor para revertir los cambios de hipercoagulabilidad?",["Al menos 4 semanas antes de la cirugía","Al menos 2 semanas antes de la cirugía","Al menos 8 semanas antes de la cirugía","Al menos 6 semanas antes de la cirugía"],"D","D","M","Clave tomada del Excel previo. La bibliografía suele indicar un rango de 4 a 6 semanas."],
+    ["2026-P44",2026,44,2,10,"¿Cuál es el criterio diagnóstico establecido para confirmar insuficiencia ovárica prematura en una paciente menor de 40 años?",["Una medición de FSH >40 mUI/mL y estradiol <30 pg/mL en la fase folicular temprana","Una sola medición de FSH sérica >30 mUI/mL con amenorrea de 6 meses","Dos mediciones de FSH sérica >20 mUI/ml obtenidos con intervalo de 2 semanas","Dos mediciones de FSH sérica >30-40 mUI/ml obtenidos con intervalo de al menos un mes"],"D","D","C","Marca (D. visible en OCR."],
+    ["2026-P45",2026,45,1,8,"La dismenorrea primaria se diagnostica después de:",["Descartar causas secundarias","Confirmar endometriosis","Identificar miomas","Confirmar infección pélvica"],"A","A","C","Reubicada desde Endocrinología reproductiva general (Excel previo) a Dolor pélvico / dismenorrea."],
+    ["2026-P46",2026,46,1,3,"Una mujer hispana de 28 años presenta úlceras orales y genitales dolorosas. Refiere haber tenido fiebre y cefalea en los últimos días. Al interrogatorio, menciona que su última pareja sexual tenía una lesión labial activa. Considerando la epidemiología actual y la fisiopatología de la infección, ¿cuál de los siguientes enunciados es correcto sobre el agente etiológico más probable y su comportamiento en este caso?",["La primoinfección por HSV-1 suele ser asintomática y, al no haber anticuerpos preexistentes, la probabilidad de recurrencia en el primer año es inferior al 30%","El HSV-1 se adquiere exclusivamente en la niñez y su presencia en genitales se debe a una reactivación del virus latente en los ganglios sacros, lo que explica la lesión actual","El HSV-2 es el agente más frecuente en su grupo étnico y la latencia viral se establece en el ganglio de la raíz dorsal, desde donde puede reactivarse por transporte anterógrado","El HSV-1 es ahora la causa más común de úlceras genitales en mujeres de su grupo demográfico y el virus permanece latente en el ganglio de la raíz dorsal tras el transporte retrógrado por los axones"],"D","D","C","OCR fusionó 'D. El' como 'DEI'. Clave tomada del Excel previo."],
+    ["2026-P47",2026,47,4,25,"Las mutaciones BRCA1 y BRCA2 confieren un riesgo relativo para cáncer de mamas aproximado de:",["1.5-2","26-36 - OBS","4-15","0.7-1.2"],"B","B","M","Se preserva 'cáncer de mamas' textual. Verificar tabla exacta en Williams 4.ª ed. y marca visual en PDF pág. 6 (riesgo acumulado habitual ~45–72%). OBS: EN WILLIAMS DICE: El riesgo estimado de cáncer de mama durante toda la vida (lifetime risk) para una mujer con una mutación en los genes BRCA1 o BRCA2 es de 45% a 85%","B","Confirmado"],
+    ["2026-P48",2026,48,3,21,"¿En las fistulas vesicovaginales por histerectomías, la que tiene mayor frecuencia de fistula es?",["Histerectomía vaginal","Histerectomía del tipo laparoscópico","Histerectomía supracervical","Histerectomías abdominales"],"B","B","M","Marca (B. visible en OCR. Respaldada por cohortes amplias con mayor tasa de reparación de FVV tras abordaje laparoscópico."],
+    ["2026-P49",2026,49,4,6,"¿Cuál es la característica macroscópica distintiva que explica la menor frecuencia de torsión ovárica en los teratomas inmaduros en comparación con los teratomas quísticos maduros benignos?",["La localización bilateral con compromiso ovárico simétrico","La formación de adherencias alrededor del tumor por intrusión local","El tamaño significativamente menor de los teratomas inmaduros al momento del diagnóstico","La consistencia predominantemente quística con escaso componente sólido"],"B","B","C","OCR omitió etiqueta C. Clave tomada del Excel previo."],
+    ["2026-P50",2026,50,5,4,"Según las recomendaciones sobre profilaxis antibiótica en cirugías ginecológicas, ¿en qué circunstancias específicas se debe considerar la administración de dosis adicionales del antibiótico profiláctico?",["En pacientes con diabetes mellitus tipo 2 o inmunosupresión","En procedimientos con pérdida sanguínea > 1500 mL o duración superior a 3 horas","En pacientes con alergia a betalactámicos o con obesidad mórbida","En cirugías con implantes de malla o material protésico"],"B","B","C","OCR omitió etiqueta C. Clave tomada del Excel previo."],
+    ["2025-P01",2025,1,3,21,"Las fistulas vesico vaginales se refieren como simples cuando",["Es distante de la cúpula","La vagina es corta","Existe lesión en el trígono","El tamaño es menor de 3 cm"],"D","D","C","OCR omitió ')' en D (artefacto de marca)."],
+    ["2025-P02",2025,2,1,3,"Uno de los criterios principales para el diagnóstico de síndrome de choque toxico constituye el hallazgo de",["Leucocitosis","Plaquetopenia","hipertermia igual o mayor de 37,5 grados centígrados","Sincope ortostático"],"D","D","C","OCR omitió ')' en D. Se preservan 'toxico' y 'Sincope' sin tilde. Parte de criterio de hipotensión CDC."],
+    ["2025-P03",2025,3,3,12,"¿Cuál es el método de imagen generalmente más utilizado para valorar la anatomía y función del piso pélvico?",["Ecografía transperineal","Resonancia magnética","Cistografía miccional","Histeroscopía"],"A","A","V","OCR omitió 'A)'. Confirmar visualmente en PDF pág. 1 frente a RM (B).","A","Confirmado"],
+    ["2025-P04",2025,4,1,8,"En relación con la fisiopatología de la dismenorrea primaria, ¿cuál de los siguientes mecanismos está directamente involucrado en la exacerbación del dolor menstrual?",["Inhibición de la síntesis de prostaglandinas endometriales","Disminución de la contractilidad uterina mediada por vasopresina","Aumento de la concentración de prostaglandinas en el flujo menstrual","Activación de receptores β-adrenérgicos en el miometrio"],"","C","C","Sin marca en OCR; confirmada según Williams 4.ª ed. Se normalizó β desde símbolo OCR."],
+    ["2025-P05",2025,5,1,8,"En las adherencias pélvicas como causas específicas del dolor pélvico crónico, es correcto afirmar que:",["El dolor se alivia por el movimiento súbito el coito u otras actividades","Las adherencias son la falta de conexiones fibrosas entre superficies orgánicas","En laparoscopia realizadas se encuentran en mas del 3/4 de los casos","Los riesgos para adherencias incluyen operaciones previas antecedente de infección intraabdominal y endometriosis"],"D","D","C","OCR omitió ')' en D. Se preservan 'mas del 3/4' y ausencia de comas textuales."],
+    ["2025-P06",2025,6,2,2,"¿Cuál es el mecanismo molecular clave en la regulación del remodelado óseo y la resorción ósea en la postmenopausia?",["Regulación de la vía de RANKL/OPG que modula la activación y sobrevida de los osteoclastos","Los estrógenos son reguladores positivos en este proceso","OPG es un activador natural del RANKL","En las posmenopausicas los niveles altos de estrógenos aumenta la expresión del ligando del RANKL"],"","A","C","Sin marca en OCR; confirmada según Williams 4.ª ed. Se preserva 'posmenopausicas' y 'aumenta'."],
+    ["2025-P07",2025,7,2,2,"¿Cuál de las siguientes afirmaciones sobre los moduladores selectivos de los receptores de estrógenos (SERM) es correcta?",["Todos los SERM tienen actividad agonista en el endometrio","Su actividad varía dependiendo de su conformación molecular y la región promotora del gen","La respuesta al tamoxifeno es uniforme en todos los tejidos","Su única aplicación clínica es el cáncer de mama"],"","B","C","Sin marca en OCR; confirmada según Williams 4.ª ed."],
+    ["2025-P08",2025,8,2,10,"¿Cuál es el marcador bioquímico utilizado para el diagnóstico de insuficiencia ovárica prematura?",["LH","Estradiol","FSH","Inhibina B"],"C","C","C","OCR omitió 'C)'."],
+    ["2025-P09",2025,9,2,9,"En mujeres con síndrome de ovario poliquístico, ¿cuál es el efecto de la alteración en la retroalimentación del eje hipotálamo-hipofisis sobre la secreción de gonadotropinas?",["Disminución en la frecuencia de los pulsos de hormona liberadora de gonadotropinas","Reducción de la secreción de hormona luteinizante con aumento compensatorio de hormona foliculoestimulante","Incremento relativo en la frecuencia de los pulsos de hormona liberadora de gonadotropinas con disminución en la amplitud","Aumento en la sensibilidad de las células de la granulosa a la estimulación por hormona luteinizante"],"C","C","C","OCR fusionó 'CIncremento'. Se preserva 'hipofisis' sin tilde."],
+    ["2025-P10",2025,10,4,5,"¿Cuál de los siguientes es un factor de riesgo para el desarrollo de cáncer endometrial?",["Uso de tamoxifeno","Menopausia temprana","Multiparidad","Consumo de esteroides"],"A","A","C","OCR omitió ')' en A."],
+    ["2025-P11",2025,11,4,19,"¿Cuál es el principal mecanismo de daño celular inducido por la radioterapia?",["Inhibición de la mitosis","Ruptura del ADN bicatenario","Alteración de la membrana celular","Supresión del metabolismo celular"],"B","B","C","OCR omitió ')' en B."],
+    ["2025-P12",2025,12,1,0,"En una paciente con diagnóstico de mioma no se recomienda la embolización selectiva de arterias uterinas en el siguiente caso:",["Pacientes sintomáticas","Miomas intramurales menores de 5 cm","Miomas subserosos pediculados","Miomas submucosos pediculados"],"","C/D","V","Sin marca en OCR. Tanto subserosos como submucosos pediculados se citan como exclusiones/precauciones clásicas de EAU; confirmar círculo en PDF pág. 2.","D","Corregido"],
+    ["2025-P13",2025,13,2,7,"La producción de la forma sulfatada de dehidroepiandrosterona que se produce en la glándula suprarrenal corresponde al:",["25%","50%","90%","100%"],"","C/D","V","Sin marca en OCR. Textos citan ~90% (C) o 'casi 100%' (D) de origen suprarrenal; confirmar círculo en PDF pág. 2.","D","Corregido"],
+    ["2025-P14",2025,14,1,8,"¿Cuál de los siguientes síntomas es el más característico de la adenomiosis?",["Dolor pélvico cíclico con exacerbación premenstrual","Sangrado menstrual abundante y dismenorrea","Dolor pélvico crónico irradiado a región sacra","Sangrado intermenstrual irregular sin dismenorrea"],"","B","C","Sin marca en OCR; confirmada según Williams 4.ª ed."],
+    ["2025-P16",2025,16,4,5,"Una característica distintiva del cáncer endometrial tipo II es",["Es precedido por hiperplasia","Predomina en la premenopausia","Alta asociación con sarcomas","Predomina en la raza negra"],"D","D","C","Marca (D) visible en OCR."],
+    ["2025-P17",2025,17,2,7,"¿A partir de qué nivel de prolactina en el que se recomienda realizar estudios de imagen como resonancia magnética?",[">50 ng/mL",">100 ng/mL",">150 ng/mL",">200 ng/Ml"],"","B","V","Sin marca en OCR. Umbral clásico >100 ng/mL (B), aunque guías actuales suelen indicar RM en hiperprolactinemia persistente inexplicada; confirmar en PDF pág. 3. Se preserva 'ng/Ml'.","B","Corregido"],
+    ["2025-P18",2025,18,1,0,"En su patogenia los miomas se diferencian del miometrio normal por:",["Mayor número de mitosis","Menor número de aromatasas","Menor conversión de estradiol a estrona","Mayor número de reductasas"],"C","C","C","OCR omitió 'C)'."],
+    ["2025-P19",2025,19,2,2,"En relación con los síntomas vasomotores en la menopausia ¿cuál de las siguientes afirmaciones es correcta?",["Las mujeres que se someten a menopausia quirúrgica tienen la misma probabilidad de experimentar bochornos que aquellas con menopausia natural","Los bochornos en la menopausia natural tienden a ser más prolongados y graves que en la menopausia quirúrgica","El índice de masa corporal, el tabaquismo y el uso de moduladores selectivos son factores de riesgo que tienen mayor probabilidad de presentar bochornos","Los bochornos son menos frecuentes en mujeres de raza negra en comparación con mujeres de raza asiática"],"C","C","C","OCR omitió 'C)'."],
+    ["2025-P20",2025,20,2,2,"¿Cuál de las siguientes condiciones es una causa secundaria de osteoporosis?",["Hipoparatiroidismo","Osteomalacia","Hipertiroidismo o tratamiento excesivo con hormonas tiroideas","Deficiencia de 1,25-dihidroxivitamina D"],"C","C","C","OCR omitió 'C)'."],
+    ["2025-P21",2025,21,3,12,"En relación con la medición del punto Aa en el prolapso de la pared vaginal anterior, ¿cuál es su localización anatómica en condiciones normales?",["Ubicado en la línea media de la pared vaginal anterior a -3 cm del meato uretral","Ubicado en la línea media de la pared vaginal anterior a 6 cm del meato uretral","Ubicado en la línea media de la pared vaginal posterior a +3 cm del himen","Ubicado en la línea media de la pared vaginal posterior a 1 cm del esfínter anal"],"","A","C","Sin marca en OCR; confirmada según POP-Q / Williams 4.ª ed."],
+    ["2025-P22",2025,22,1,0,"¿Cuál es el factor mitógeno más decisivo para la proliferación de leiomiomas uterinos?",["Estrógeno","Progesterona","FSH","LH"],"","B","C","Sin marca en OCR; coincide con 2021 P43 y Williams 4.ª ed."],
+    ["2025-P23",2025,23,2,2,"¿Cuál de las siguientes condiciones define la osteoporosis establecida o grave en un estudio de densitometría ósea?",["Calificación T menor de -2.5 con antecedentes de fractura","Calificación T entre -1.0 y -2.5 sin fracturas","Calificación T menor de -3.0 sin fracturas","Calificación T entre +2.5 y -1.0 con antecedentes de fractura"],"A","A","C","OCR omitió ')' en A (y 'C)' en C, posible artefacto de escaneo)."],
+    ["2025-P24",2025,24,4,19,"En el marco del tratamiento de los procesos oncológicos la quimioterapia adyuvante se caracteriza por",["Ser utilizado una vez que el cáncer a remitido para prolongar la remisión clínica","Ser utilizado para destruir las células microscópicas restantes luego de extirpar el tumor primario por cirugía","Ser tratamiento de un cáncer avanzado para reducir la extensión de la resección quirúrgica ulterior","Ser el tratamiento primario de canceres avanzados cuando no existe una alternativa terapéutica factible"],"","B","C","Sin marca en OCR; coincide con 2023 P15. Se preservan 'a remitido' y 'canceres'."],
+    ["2025-P25",2025,25,1,8,"El dolor asociado con la endometriosis se debe principalmente a:",["Disminución en la expresión de citoquinas proinflamatorias","Sensibilización de las fibras nerviosas peritoneales por factores inflamatorios","Aumento de la secreción de progesterona en los implantes ectópicos","Reducción del flujo sanguíneo en los sitios de implantación"],"","B","C","Sin marca en OCR; confirmada según Williams 4.ª ed."],
+    ["2025-P26",2025,26,1,8,"¿Cuál es el método diagnóstico primario para confirmar el diagnóstico de endometriosis?",["Ecografía transvaginal","Marcadores séricos como CA-125","Resonancia magnética","Laparoscopía"],"D","D","C","OCR omitió ')' en D. Coincide con 2021 P38."],
+    ["2025-P27",2025,27,4,5,"¿Cuál es el hallazgo histológico característico de la hiperplasia endometrial simple?",["Proliferación glandular sin atipia","Glándulas en patrón cribiforme","Presencia de cuerpos de Psammoma","Necrosis tumoral extensa"],"","A","C","Sin marca en OCR; confirmada según Williams 4.ª ed."],
+    ["2025-P28",2025,28,1,0,"¿Cuál de los siguientes métodos es el más eficaz para la evaluación inicial de la localización de un mioma uterino?",["Histeroscopía","Ecografía","Tomografía","Biopsia endometrial"],"","B","C","Sin marca en OCR; confirmada según Williams 4.ª ed."],
+    ["2025-P29",2025,29,2,9,"¿Cuál es una de las principales consecuencias de ovario poliquístico?",["Hiperplasia suprarrenal congénita","Resistencia a la insulina","Tumores secretores de andrógenos","Exceso de estrógenos exógenos"],"","B","C","Sin marca en OCR; confirmada según Williams 4.ª ed."],
+    ["2025-P30",2025,30,4,18,"En cuanto al uso del esquema de metotrexato a dosis alta, para prevenir la toxicidad medular se utiliza ácido folinico vía oral en dosis de:",["0,1 mg/kg","0,3 mg/kg","0,5 mg/kg","0,7 mg / kg"],"","A","C","Sin marca en OCR; esquema estándar en NTG (0,1 mg/kg). Se preservan 'folinico' y '0,7 mg / kg'."],
+    ["2025-P31",2025,31,2,7,"En el ovocito, la meiosis II se completa cuando",["el óvulo se fertiliza","en la ovulación con el pico de LH","cada mes con la selección de foliculos","en la vida in útero"],"A","A","C","Marca (A) visible en OCR. Se preserva 'foliculos' sin tilde."],
+    ["2025-P32",2025,32,3,12,"En el sistema de cuantificación del prolapso POP-Q, ¿cuál es la medición anatómica correcta para que un prolapso sea clasificado en la etapa IV?",["El borde más distal del prolapso se encuentra a -3 cm del himen","La parte más distal del prolapso sobresale al menos la totalidad de la longitud vaginal total menos 2 cm","El punto Ba está ubicado entre -1 cm y+1 cm en relación con el himen","El hiato genital mide más de 6 cm"],"","B","C","Sin marca en OCR; confirmada según POP-Q / Williams 4.ª ed. Se preserva 'y+1 cm' textual en C."],
+    ["2025-P33",2025,33,1,0,"¿Cuál es la característica ecográfica del endometrio en fase secretora?",["Patrón trilaminar","Ecogenicidad uniforme","Engrosamiento irregular","Presencia de líquido endometrial"],"","B","C","Sin marca en OCR; coincide con concepto de 2023 P50."],
+    ["2025-P34",2025,34,2,9,"En el marco del síndrome de ovario poliquístico una complicación que se puede dar en el embarazo es:",["Rotura prematura de membranas","Hipotiroidismo","Hipertensión del embarazo","Infección ovular"],"","C","C","Sin marca en OCR; confirmada según Williams 4.ª ed."],
+    ["2025-P35",2025,35,1,8,"¿Cuál de las siguientes condiciones está más asociada con la endometriosis?",["Amenorrea","Infertilidad","Miomatosis uterina","Prolapso uterino"],"","B","C","Sin marca en OCR; confirmada según Williams 4.ª ed."],
+    ["2025-P36",2025,36,2,9,"Es considerada como herramienta terapéutica eficaz para evitar complicaciones en gestantes con antecedentedentes de SOP sin diabetes a:",["Metformina","Glimepirida","Hexoprenalina","Anticonceptivos orales"],"","A","C","Sin marca en OCR; se preservan 'antecedentedentes' y 'diabetes a:'."],
+    ["2025-P37",2025,37,1,3,"Respecto al liquen escleroso:",["Tendencia de afectación a personas de raza negra","Los síntomas anogenitales empeoran en la noche","Se presentan en mujeres jóvenes","La presencia de placas eritemas o nódulos no precisan de biopsia"],"","B","C","Sin marca en OCR; confirmada según Williams 4.ª ed. Se preserva 'placas eritemas o nódulos no precisan'."],
+    ["2025-P38",2025,38,2,10,"¿Cuál es el síntoma más común de la insuficiencia ovárica prematura?",["Osteopenia","Sofocos","Infertilidad","Dispareunia"],"","B","V","Sin marca en OCR. Al no figurar amenorrea, sofocos (B) suele ser el síntoma hipoestrogénico más frecuente; confirmar en PDF pág. 5 frente a C.","B","Corregido"],
+    ["2025-P39",2025,39,1,8,"Entre estas opciones, ¿cuál es la causa más frecuente de la dismenorrea secundaria?",["Tumoración ovárica","Endometriosis","Sarcoma uterino","Síndrome de ovario poliquístico"],"","B","C","Sin marca en OCR; confirmada según Williams 4.ª ed."],
+    ["2025-P40",2025,40,4,14,"En el Cáncer de vulva el factor pronostico más importante lo constituye",["Tamaño del tumor","Infiltración del tejido pelvisubperitoneal","Afectación ganglionar","Ulceración del tumor"],"C","C","C","Marca (C) visible en OCR. Se preserva 'pronostico' sin tilde."],
+    ["2025-P41",2025,41,2,2,"¿Cuál de los siguientes hallazgos es más característico de la fase inicial de la transición a la menopausia según la clasificación STRAW?",["FSH elevada con reducción drástica en los niveles de estradiol","Ciclos menstruales de intervalos variables con función ovárica aún conservada","Incremento sostenido en la amplitud de los pulsos de hormona liberadora de gonadotropinas","Incremento progresivo en la producción de andrógenos suprarrenales compensatorios"],"","B","C","Sin marca en OCR; confirmada según STRAW+10 / Williams 4.ª ed."],
+    ["2025-P42",2025,42,2,9,"¿Cuál es uno de los criterios diagnósticos fundamentales del síndrome de ovario poliquístico?",["Ovarios aumentados de tamaño","Hiperinsulinemia","Oligoanovulación","Amenorrea secundaria"],"C","C","C","OCR fusionó 'COligoanovulación'."],
+    ["2025-P43",2025,43,2,7,"¿Cuál de los siguientes progestágenos tiene la mayor afinidad por los receptores de glucocorticoides?",["Acetato de medroxiprogesterona","Progesterona","Norgestimato","Diesnogest"],"","A","C","Sin marca en OCR; confirmada según Williams 4.ª ed. Se preserva 'Diesnogest' en D."],
+    ["2025-P44",2025,44,3,11,"¿Cuál es la principal indicación de la inyección uretral en el tratamiento de la incontinencia urinaria?",["Incontinencia urinaria de esfuerzo en pacientes con anomalía intrínseca del esfínter","Primera línea en el tratamiento quirúrgico de la incontinencia urinaria","Tratamiento de elección para pacientes con cabestrillo mediouretral fallido","Se recomienda solo en casos de incontinencia mixta"],"","A","C","Sin marca en OCR; confirmada según Williams 4.ª ed."],
+    ["2025-P45",2025,45,1,0,"¿Cuál es la indicación más común para realizar una histerectomía en mujeres con trastornos benignos en la pre menopausia?",["Cáncer de endometrio","Prolapso uterino","Miomatosis sintomática persistente","Dismenorrea"],"C","C","C","OCR omitió 'C)'. Se preserva 'pre menopausia'."],
+    ["2025-P46",2025,46,4,14,"En el Cáncer de vagina el estadio FIGO III se caracteriza por infiltración de:",["Mucosa vesical","Pared vaginal","Tejido subvaginal","Pared pélvica"],"","D","C","Sin marca en OCR; confirmada según FIGO / Williams 4.ª ed."],
+    ["2025-P47",2025,47,4,1,"Con relación al crecimiento tumoral del cáncer de cuello uterino es correcto afirmar lo siguiente:",["Exofítico si surge del endocervix","Endofitica si surge del ectocervix","Infiltrante, asociado comúnmente a lesiones ulceradas","Con la extensión parametrial ocurre bloqueo uretral con secundaria hidronefrosis"],"C","C","V","OCR omitió ')' en C (posible marca). Tanto C como D son médicamente correctas; confirmar círculo en PDF pág. 6. Se preservan 'endocervix', 'Endofitica', 'ectocervix'.","C","Confirmado"],
+    ["2025-P48",2025,48,2,10,"¿Cuál de las siguientes afirmaciones sobre el síndrome de insensibilidad a los andrógenos es correcta?",["Se asocia con testículos intraabdominales","Presenta ovarios hipoplásicos con resistencia a FSH","Se diagnostica por la presencia de fenotipo masculino con gónadas disgenésica","Presenta niveles bajos de testosterona"],"","A","C","Sin marca en OCR; confirmada según Williams 4.ª ed. Se preserva 'disgenésica'."],
+    ["2025-P49",2025,49,2,7,"En la teoría bicelular de la esteroidogénesis ovárica, ¿qué función tienen las células de la granulosa en la producción de estrógenos?",["Expresan CYP17 y convierten colesterol en andrógenos","Expresan aromatasa y convierten andrógenos en estrógenos","Expresan LH-R y sintetizan directamente estradiol","Producen DHEA y lo secretan a la circulación"],"B","B","C","Marca (B) visible en OCR."],
+    ["2025-P50",2025,50,2,15,"Para evaluar la reserva ovárica de una paciente se debe utilizar el dosaje de hormona:",["LH","Estradiol","Inhibina B","Antimulleriana"],"D","D","C","OCR omitió 'D)'."],
+    ["2024-P02",2024,2,4,6,"El mejor método de diagnóstico para conocer el potencial neoplásico de una tumoración ovárica es:",["La radiografía simple","La tomografía axial computarizada","La ecografía","La resonancia magnética nuclear"],"C","C","C","OCR omitió C. Coincide con Excel previo."],
+    ["2024-P03",2024,3,1,3,"Para que se produzca la enfermedad ulcerosa del herpes genital, es necesario:",["Penetrancia del virus en las terminaciones nerviosas de raíces motoras a nivel genital","Transporte retrógrado del virus por los axones hasta la raíz dorsal donde permanece latente","Trasporte anterógrado de partículas virales a la superficie desde donde se desprenden necesariamente por alguna lesión","El factor inmunitario no controla la latencia y la reactivación del virus"],"B","B","C","Se preserva 'Trasporte' textual en C. Coincide con Excel previo."],
+    ["2024-P04",2024,4,1,16,"El esquema adaptado con autorización de la OMS sugiere que:",["El uso de espermicidas es el más eficaz","El más eficaz de todos los métodos anticonceptivos es el implante subdérmico","Que la píldora anticonceptiva es el menos eficaz","Que la vasectomía es la más eficaz"],"D","D","C","Marca D.) visible en OCR; omitió C. Coincide con Excel previo."],
+    ["2024-P05",2024,5,3,12,"En la cuantificación del prolapso de órganos pélvicos, cuando se mide desde el margen posterior del hiato genital hasta la parte media de la abertura anal, se obtiene la medida de:",["Hiato vaginoanal","Cuerpo perineal","Longitud perineovaginal total","Espacio de Retzius"],"B","B","C","OCR omitió A. y punto tras B. Coincide con Excel previo."],
+    ["2024-P06",2024,6,2,2,"Para el tratamiento de los síntomas de la menopausia, los estrógenos deben ser utilizados con cautela en:",["Cáncer mamario sospechado","Hipocalcemia pronunciada","Embarazo confirmado","Tromboembolia arterial reciente"],"B","B","M","Marca B.) visible en OCR. Figura como precaución en ficha técnica estándar; A, C y D son contraindicaciones."],
+    ["2024-P07",2024,7,3,11,"Para la colocación de los cabestrillos mediouretrales, cuando se colocan los trócares a través de una incisión vaginal suburetral por fuera de la uretra y se exteriorizan por vía suprapúbica a través de dos incisiones en la vagina se denomina acceso:",["Retropúbico","Transobturador","Pubovaginal","Paravaginal"],"A","A","C","Se preserva 'en la vagina' textual del PDF (errata original por 'en el abdomen')."],
+    ["2024-P08",2024,8,1,3,"La vulvodinia generalmente se debe a:",["Una causa multifactorial y variable","Atrofia severa","Consumo prolongado de contraceptivos orales","Un factor genético"],"A","A","C","OCR omitió etiqueta A. Coincide con Excel previo."],
+    ["2024-P09",2024,9,1,3,"Los fármacos de primera línea contra el liquen escleroso incluyen:",["Pasta Monsel","Análogos de la vitamina D","Propionato de clobetazol","Ciclos prolongados de metronidazol"],"C","C","C","OCR omitió C. Se preserva 'clobetazol' textual (en Excel decía 'clobetasol')."],
+    ["2024-P10",2024,10,1,3,"El siringoma de vulva es:",["un fibroma de vulva","una queratosis seborreica","un tejido mamario ectópico","una masa exocrina benigna"],"D","D","C","OCR omitió C. y punto tras D. Coincide con Excel previo."],
+    ["2024-P11",2024,11,5,4,"La morfina es un opioide que se utiliza con frecuencia en el post operatorio. Marca la aseveración correcta",["Es un agonista del receptor de opioides","Produce aumento de la motilidad intestinal","Su efecto se inicia luego de 1 hora","Su efecto es prolongado hasta 12 horas"],"A","A","C","Corrección vs. Excel previo: decía 'antagonista', pero el PDF original dice correctamente 'agonista'."],
+    ["2024-P12",2024,12,1,24,"En cuanto al fibroadenoma mamario, marca lo correcto",["Es considerado una verdadera neoplasia","Carecen de componente glandular con un estroma laxo y heterogéneo","Es una anomalía focal del desarrollo de un lobulillo mamario","Aparecen en la post menopausia"],"C","C","C","OCR omitió B. y C. Coincide con Excel previo."],
+    ["2024-P13",2024,13,4,5,"El único marcador tumoral útil en términos clínicos en el tratamiento del cáncer endometrial es la cuantificación sérica de:",["CA 125","CA 19.9","AFP","CEA"],"A","A","M","Marca (A) visible en OCR. Útil en enfermedad extrauterina/seguimiento, no para tamizaje."],
+    ["2024-P14",2024,14,2,9,"La hiperplasia suprarrenal congénita no clásica de inicio tardío se debe a:",["Una mutación en gen CYP21A2","Por la aparición de teratoma quísticos maduros","La presencia de fármacos antipsicóticos","Hipogonadismo hipogonadotrofico"],"A","A","C","Se preservan erratas textuales del PDF. Coincide con Excel previo."],
+    ["2024-P15",2024,15,2,9,"La producción de andrógenos en las células de la teca ovárica están estimulados es:",["FSH","Insulina y LH","Estrógenos conjugados","Gonadotrofina coriónica"],"B","B","C","Se preserva redacción textual del enunciado. Coincide con Excel previo."],
+    ["2024-P16",2024,16,2,15,"Un inhibidor de aromatasa para inducir la ovulación es:",["Letrosol","Citrato de clomifeno","Gonadotrofina coriónica humana","Agonista dopaminérgico"],"A","A","C","Se preserva 'Letrosol' textual (en Excel decía 'Letrozol'). Reubicada desde Cirugía a Infertilidad/TRA."],
+    ["2024-P17",2024,17,2,7,"En cuanto a la clasificación y estadificación del síndrome de hiperestimulación ovárica de grado 2 corresponde a:",["Hipovolemia, hemoconcentración, hipofunción renal","Ascitis, hidrotórax o dificultad para respirar","Sensación de falta de aire, fatiga, desvanecimiento y visión borrosa","Distención con dolor abdominal, náuseas, vomito o diarrea"],"D","D","C","Marca (D) visible en OCR; se preservan 'Distención' y 'vomito' textuales."],
+    ["2024-P18",2024,18,5,4,"La solución de ringer con lactato se llama:",["Solución Hartmann","Solución de Apfelbaum","Solución de Wosley","Solución de Warner"],"A","A","C","OCR omitió punto tras A. Coincide con Excel previo."],
+    ["2024-P19",2024,19,4,5,"El factor pronostico más importante en caso de cáncer endometrial recurrente es:",["La edad de la paciente","El sitio de recaída","Presencia de invasor miometrial","Tipo histológico del tumor"],"B","B","C","Marca (B) visible en OCR. Se preservan 'pronostico' e 'invasor miometrial'."],
+    ["2024-P20",2024,20,3,12,"La inervación del recto y del conducto anal proviene del:",["Rama superior del nervio sacro","Rama rectal superior del nervio pudendo","Plexo nervioso hipogástrico inferior","Nervios extrínsecos de la pared ano rectal"],"C","C","C","Coincide con Excel previo."],
+    ["2024-P21",2024,21,3,21,"En la clasificación de las fistulas vesico vaginales, se consideran complicadas a:",["Cuando el tamaño es mayor de 3 cm","Cuando está situada cerca de la cúpula supra-trigonal","Cuando hay una vagina larga","Sin radioterapia previo"],"A","A","C","Se preservan 'fistulas vesico vaginales' y 'radioterapia previo'. Coincide con Excel previo."],
+    ["2024-P22",2024,22,1,3,"El linfogranuloma venéreo está causado por:",["Calymatobacterium granulomatis","Tracomatis con su serotipo L1 - L2 y L3","Bacilo gram negativo facultativo","HPV"],"B","B","C","Se preserva 'Tracomatis...' textual (en Excel decía Chlamydia trachomatis)."],
+    ["2024-P23",2024,23,4,14,"La neoplasia intraepitelial vulvar (VIN) se clasifica como:",["VIN 1, VIN 2 y VIN 3","VIN 1, VIN tipo diferenciado y VIN tipo usual","VIN tipo usual, VIN tipo diferenciado y VIN no clasificado","VIN tipo usual, VIN 2, VIN 3 y VIN tipo diferenciado"],"C","C","C","Coincide con Excel previo."],
+    ["2024-P24",2024,24,3,12,"El esfínter urogenital está compuesto por:",["Esfínter uretral, esfinter uterovaginal, compresor de la uretra","Elevadores del ano, bulbocavernoso","Transverso superficial y el complejo profundo de la uretra","Esfinter externo uretral, esfínter interno uretral y fascia uterovaginal"],"A","A","C","Marca (A) visible en OCR. Errata original del PDF: 'esfinter uterovaginal' (en vez de uretrovaginal)."],
+    ["2024-P25",2024,25,4,14,"Es un factor de buen pronóstico para el cáncer vulvar:",["Presencia de metástasis a ganglios linfáticos.","Profundidad de invasión hasta 1 cm","Margen sin neoplasia de 1 a 2 cm","Invasión del espacio vascular"],"C","C","C","Coincide con Excel previo."],
+    ["2024-P26",2024,26,4,1,"El diagnóstico de HPV se realiza por:",["Detección directa de los ácidos nucleicos del HPV","Cultivo directo del virus en un medio proteináceo","Método de ELISA","Colposcopía directa"],"A","A","C","Marca A) visible en OCR."],
+    ["2024-P27",2024,27,4,1,"Las pruebas de Papanicolaou insatisfactorias, deben repetirse en intervalos de:",["Cada año","Cada 6 meses","2 a 4 meses","Cada 2 años"],"C","C","C","OCR omitió C. Coincide con Excel previo."],
+    ["2024-P28",2024,28,4,1,"Las células endometriales benignas identificadas en la citología cervicouterina de una mujer posmenopausica tienen mayor riesgo de:",["Cáncer cervicouterino","Cáncer endometrial e hiperplasia","ASC-US","ASC-H"],"B","B","C","Marca B) visible en OCR. Se preserva 'posmenopausica' textual."],
+    ["2024-P29",2024,29,2,15,"Después de la ovulación, la hormona LH estimula la:",["Luteinización de las células de la granulosa","Invasión vascular de teca externa","Ruptura del cuerpo lúteo","Luteolisis"],"A","A","C","OCR omitió punto tras A. Coincide con Excel previo."],
+    ["2024-P30",2024,30,2,10,"Una paciente de 16 años presenta amenorrea acompañada de profundas alteraciones del olfato. ¿Cuál de los siguientes diagnósticos es el más probable?:",["Síndrome de amenorrea-galactorrea","Amenorrea por alteración hipotalámica","Síndrome de ovario poliquístico","Amenorrea por déficit específico de FSH"],"B","B","C","Corresponde a síndrome de Kallmann. Coincide con Excel previo."],
+    ["2024-P31",2024,31,2,7,"En cuanto a la globulina transportadora de esteroides sexuales, se sintetiza en:",["Hígado","Hipotálamo","Suprarrenal","Bazo"],"A","A","C","Coincide con Excel previo."],
+    ["2024-P32",2024,32,2,9,"La prueba de ACTH para el diagnóstico de la Hiperplasia Congénita no clásica, se basa en la acumulación posterior a la inyección de 250 ug de ACTH sintética de:",["17-OH desmolasa","17-OH pregnenolona","17-Alfa progesterona","19-Nor testosterona"],"B","C","D","OCR dejó B aislada y Excel marca B (17-OH pregnenolona, propia del déficit de 3β-HSD). En déficit de CYP21A2 (forma habitual) se mide 17-OH progesterona (C). Verificar círculo en PDF pág. 4.","D","Corregido"],
+    ["2024-P33",2024,33,4,6,"Ante un tumor de ovario, la concentración sérica de testosterona ayuda a:",["Excluir el diagnostico de tumor de ovario","Confirma la presencia de tumor maligno de ovario","Sospechar el crecimiento de un tumor benigno","Evaluar el pronóstico de un tumor maligno de ovario"],"A","A","M","Marca A) visible en OCR. Probable traducción recortada: excluye tumor ovárico productor de andrógenos, no cualquier tumor ovárico. Se preserva 'diagnostico'."],
+    ["2024-P34",2024,34,2,9,"El modelo homeostático para la valoración de la resistencia a la insulina en el contexto de un sindrome de ovario poliquístico es:",["QUICKI","TTGO","HbA1c","HOMA IR"],"D","D","C","Se preserva 'sindrome' sin tilde. Coincide con Excel previo."],
+    ["2024-P35",2024,35,2,9,"El inhibidor irreversible de la descarboxilasa de ornitina, utilizado en el hirsutismo facial es:",["Clorhidrato de eflornitina","Mesilato de Paroxetina","Prilocaína","Isotetrinoína"],"A","A","C","Marca (A.) visible en OCR. Se preserva 'Isotetrinoína'. Unificada con tema SOP/hiperandrogenismo (estaba duplicada como tema 29 en Excel)."],
+    ["2024-P36",2024,36,2,13,"La testosterona actúa de manera parácrina sobre el conducto mesonéfrico para:",["Formación del metanefros ipsilateral","Virilización del conducto","Atrofia de la vesícula seminal","Proliferación de los conductos de Muller"],"B","B","C","Marca B.) visible en OCR. Reubicada desde SOP/hiperandrogenismo a Anatomía y embriología."],
+    ["2024-P37",2024,37,2,13,"Los quistes laterales de la vagina, pueden ser vestigios de:",["Conductos metanéfricos de Deppisch","Conductos proximales de Muller","Conductos mesonéfricos de Wolff","Conductos metanéfricos de Muller"],"C","C","C","Marca (C.) visible en OCR."],
+    ["2024-P38",2024,38,2,13,"Las trompas de Falopio, embriológicamente provienen de:",["Los conductos de Muller","Los conductos de Wolff","De una glándula sin conexión con los ligamentos anchos","Del conducto de Wharton"],"A","A","C","OCR omitió punto tras A. Coincide con Excel previo."],
+    ["2024-P39",2024,39,2,15,"La movilidad reducida de los espermatozoides en un espermograma, se denomina:",["Zoospermia","Necrospermia","Teratozoospermia","Astenospermia"],"D","D","C","Marca D) visible en OCR."],
+    ["2024-P40",2024,40,2,15,"En un estudio de infertilidad, el sujeto con un recuento espermático muy reducido y un cariotipo normal, se debe estudiar:",["Microsupresión del cromosoma Y","Electroforesis monocelular","Biopsia Testicular","Espermograma REM"],"A","A","C","Marca (A.) visible en OCR. En el PDF original faltan las preguntas 41 a 44 (salta de 40 a 45)."],
+    ["2024-P45",2024,45,2,15,"El tratamiento ideal del hidrosalping de más de 3 cm. de diámetro es:",["Neosalpingostomia con fimbrioplastia","Salpinguectomia","Eversión de las fimbrias","Desobstrucción tubárica bilateral"],"B","B","C","Se preservan 'hidrosalping', '3 cm.', 'Neosalpingostomia' y 'Salpinguectomia' textuales."],
+    ["2024-P47",2024,47,2,2,"En la fase de STRAW respecto a las etapas de envejecimiento reproductivo, la que corresponde a la cumbre del periodo reproductivo temprano, corresponde a la fase:",["-4","-2","-1","+1"],"A","A","C","OCR fusionó 'A-4'. Coincide con Excel previo."],
+    ["2024-P48",2024,48,2,2,"Casi toda la masa ósea del esqueleto axil, se acumula en mujeres:",["Al nacimiento","En la adolescencia temprana","En la adolescencia tardía","Al final de la vida reproductiva"],"C","C","C","Marca C) visible en OCR. Reubicada desde Cirugía a Menopausia / osteoporosis."],
+    ["2024-P49",2024,49,3,22,"El tipo de pesario que se prefiere en un prolapso moderado o grave es el pesario de:",["Anillo","Hodge","Gellhorn","Shaatz"],"C","C","C","OCR omitió C. Coincide con Excel previo."],
+    ["2024-P50",2024,50,1,23,"El fármaco utilizado para la dispareunia moderada a grave por atrofia vulvar y vaginal es:",["Ospemifeno","Ulipristal","Cabergolina","Ácido mefenámico."],"A","A","C","OCR omitió punto tras A. Coincide con Excel previo."],
+    ["2023-P01",2023,1,3,12,"¿Cuál de estos músculos corresponde al Diafragma Pélvico?",["Izquicavernoso","Pubococcígeo","Bulbocavernoso","Glúteo mayor"],"B","B","C","OCR omitió b). Se preserva 'Izquicavernoso' textual."],
+    ["2023-P02",2023,2,5,4,"Dentro de las complicaciones gastrointestinales en el pos operatorio, constituye un factor contribuyente para el íleo adinámico:",["Factores neurológicos vinculados con la hiperactividad parasimpática","Liberación de la CRH relacionado al estrés","Uso perioperatorio de AINES","Repleción de electrolitos"],"B","B","C","OCR omitió b). Se preserva 'relacionado' textual."],
+    ["2023-P03",2023,3,5,4,"La clasificación de la ASA clase III corresponde a paciente con enfermedad sistémica:",["No incapacitante","Incapacitante que pone en riesgo constante la vida","Leve","Pre óbito"],"A","A","M","OCR omitió a). PDF dice 'clase III' (Excel previo decía 'clase II'). Coincide con tabla clásica citada en Williams Study Guide (ASA III grave no incapacitante; IV incapacitante). Verificar círculo en PDF pág. 1.","A","Confirmado"],
+    ["2023-P04",2023,4,5,4,"La utilización de la electrocirugía bipolar en laparoscopía, en aparato LigaSure genera una onda de:",["Radiofrecuencia bipolar continua","De pulsos ondulatorios","De retroalimentación con control térmico","Monopolar en dos fases"],"A","A","C","OCR omitió a). Coincide con Excel previo."],
+    ["2023-P05",2023,5,4,6,"Es un factor de riesgo para el desarrollo del cáncer ovárico epitelial:",["Multiparidad como factor principal","Menarquia tardía con signos de telarca precoz","Menopausia precoz","Antecedente personal de cáncer mamario"],"D","D","C","OCR omitió d). Coincide con Excel previo."],
+    ["2023-P06",2023,6,4,5,"Es una de las características morfológicas que se usa para describir una Neoplasia Intraepitelial Endometrial:",["Volumen vascular","Presencia de vasodilatación y hemorragia","Anomalía citológica","Núcleos lisos y un poco alargados"],"C","C","C","OCR omitió c). Reubicada desde Oncología general a Cáncer de endometrio / NIE."],
+    ["2023-P07",2023,7,4,14,"El tipo Histológico más frecuente de cáncer vaginal primario es el:",["Adenocarcinoma","Carcinoma epidermoide","Tumores mesenquimatosos","Melanoma"],"B","B","C","OCR mostró • en lugar de b). Coincide con Excel previo."],
+    ["2023-P08",2023,8,4,14,"La enfermedad de Paget de la vulva de caracteriza por:",["Se localiza en los labios menores","Aparece en pacientes jóvenes","Muestra una proliferación rápida alcanzando tumores gigantes en menos de 06 meses","Se acompaña de adenocarcinoma de vulva en 10 a 20%"],"D","D","C","OCR omitió d). Se preserva 'de caracteriza' textual."],
+    ["2023-P09",2023,9,4,14,"La vía más frecuente de diseminación del sarcoma vulvar es:",["Linfática","Por contiguidad","Canalicular","Hematógena"],"D","D","C","OCR omitió d). Coincide con Excel previo."],
+    ["2023-P10",2023,10,4,1,"La forma más precisa que permite detectar la metástasis en ganglios linfáticos retroperitoneales pélvicos y paraaorticos en el cancer cervicouterino es:",["Disección ganglionar","Ecografía ginecológica transvaginal","Resonancia Magnética Nuclear","Tomografía axial computarizada"],"A","A","C","OCR omitió a). Reubicada desde Oncología general. Se preservan 'paraaorticos' y 'cancer'."],
+    ["2023-P11",2023,11,4,1,"Dentro de los carcinomas cervicouterinos mixtos, el componente escamoso en el carcinoma adenoescamoso se encuentra:",["Muy diferenciado","Exhibe exuberante queratinización y atipia nuclear","Citoplasma con apariencia de vidrio molido","Poca queranitización y diferenciación celular"],"D","D","C","OCR omitió d). Recuperado 'adenoescamoso' (Excel decía 'carcinoma 7'). Se preserva 'queranitización'."],
+    ["2023-P12",2023,12,4,1,"Corresponde a una ventaja del tratamiento escisional con LEEP en la neoplasia intraepitelial cervicouterina:",["Paciente anestesiada","Facilidad del procedimiento","Espécimen Hístico sin compromiso del margen","Mayor apoyo a la paciente si se presenta una hemorragia"],"B","B","C","OCR omitió b). Coincide con Excel previo."],
+    ["2023-P13",2023,13,4,1,"Es un dato correcto acerca de los factores de riesgo para la transmisión genital del Virus del Papiloma Humano (HPV):",["Edad tardía de la primera relación sexual","Se transmite por contacto directo","La infección congénita con HPV por transmisión vertical es frecuente","La vía del parto indicada en todos los casos es la cesárea"],"B","B","C","OCR omitió b). Coincide con Excel previo."],
+    ["2023-P14",2023,14,4,19,"La vida media del isotopo radioactivo cobalto-60 utilizado en radioterapia es de:",["30 años","74 días","14 días","5 años"],"D","D","C","OCR omitió d). Se preserva 'isotopo' textual."],
+    ["2023-P15",2023,15,4,19,"La quimioterapia que se administra para destruir las células microscópicas restantes que quedan después de extirpar el tumor primario se denomina:",["De inducción","Adyuvante","Neoadyuvante","De salvamento"],"B","B","C","OCR omitió b). Coincide con Excel previo."],
+    ["2023-P16",2023,16,4,6,"Los carcinomas microcíticos de ovario, de tipo hipercalcémico, se caracterizan por:",["Se desarrolla en mujeres postmenopausicas","Generalmente son bilaterales","Son altamente letales","Generalmente tienen un comportamiento borderline"],"C","C","C","OCR omitió c). Se preserva 'postmenopausicas'."],
+    ["2023-P17",2023,17,3,11,"Corresponde a un efecto secundario de los anticolinérgicos utilizados en el tratamiento de la vejiga Hiperactiva:",["Aumento de la frecuencia cardiaca","Aumento de la salivación","Miosis","Aumento de la motilidad gastrointestinal"],"A","A","C","OCR omitió a). Coincide con Excel previo."],
+    ["2023-P18",2023,18,3,11,"En la cirugía de colposuspensión de Burch se fija la pared vaginal anterior y el tejido periuretral al:",["Periostio de la sínfisis del pubis","Ligamento redondo","Ligamento uterosacro","Ligamento ileopectineo"],"D","D","C","OCR omitió d). Se preserva 'ileopectineo' textual."],
+    ["2023-P19",2023,19,3,11,"Los microcabestriollos de mínima invasión para el tratamiento de la incontinencia urinaria de esfuerzo:",["Se pasa por el espacio retropúbico similar a la técnica TVT","Perfora la membrana del obturados","Se coloca a través y por debajo de la parte media de la uretra","Se fija a través del periostio del pubis con un puntos de sujeción"],"C","C","C","OCR omitió c). Se preservan 'microcabestriollos', 'obturados' y 'un puntos'."],
+    ["2023-P20",2023,20,3,11,"El tipo de fármacos que produce relajación del esfínter ureteral interno y que contribuye a la incontinencia urinaria:",["Antagonistas adrenérgicos a","Anticolinérgicos","Diuréticos","Analgésicos narcóticos"],"A","A","C","OCR omitió a) y leyó α como a. Se preserva 'ureteral' textual."],
+    ["2023-P21",2023,21,3,11,"La propiedad más importante de las mallas sintéticas utilizadas en sacrocolpopexias y cabestrillos mesouretrales corresponde a:",["El tamaño de los poros","La cantidad de filamentos","La distensibilidad","La durabilidad"],"A","A","C","OCR omitió a). Coincide con 2021 P41."],
+    ["2023-P22",2023,22,3,11,"El cuadro clínico caracterizado por una urgencia urinaria con o sin incontinencia acompañado con polaquiuria diurna y nicturia corresponde a:",["Incontinencia urinaria de esfuerzo","Incontinencia urinaria de urgencia","Vejiga Hiperreactiva","Vejiga Arreactiva"],"C","C","C","OCR omitió c). Se preserva 'Vejiga Hiperreactiva' textual."],
+    ["2023-P23",2023,23,2,2,"Durante la transición a la menopausia, los bochornos se caracterizan por:",["Individualmente duran entre 15 a 30 minutos","La sudoración comienza en la parte inferior del cuerpo","Disminución en la conductancia de la piel esternal y del dorso","La temperatura de la piel se eleva por vasodilatación periférica"],"D","D","C","OCR omitió d). Coincide con Excel previo."],
+    ["2023-P25",2023,25,2,15,"La prueba poscoital de Sims-Huhner, se utiliza para valorar:",["Ph vaginal post coital","Elasticidad del moco cervical","Presencia de macrófagos en el moco cervical","Gérmenes no comunes en moco cervical"],"B","B","C","OCR omitió b). Se preserva 'Ph' textual."],
+    ["2023-P26",2023,26,2,13,"El defecto congénito producido por la deficiente fusión lateral y la resorción incompleta de la porción caudal de los conductos de Müller es:",["Defecto de vejiga y perineo","Tabique vaginal longitudinal","Útero bicorne","Defecto del Himen"],"B","B","C","OCR omitió b). Coincide con Excel previo."],
+    ["2023-P27",2023,27,2,9,"La amenorrea en el SOP, se produce por uno de los siguientes mecanismos:",["Estimulación mitógena constante del endometrio","Exceso de concentración de andrógenos","Inestabilidad del endometrio engrosado","Aumento de la actividad estrogénica en el ambiente endometrial"],"B","B","C","OCR omitió b). Coincide con Excel previo."],
+    ["2023-P28",2023,28,2,10,"El defecto primario en el Hipogonadismo Hipogonadotropico se encuentra en:",["Hipotálamo","Ovario","Tejido graso","Glándula suprarrenal"],"A","A","C","OCR omitió a). Se preserva 'Hipogonadotropico'."],
+    ["2023-P29",2023,29,2,7,"Es correcto afirmar acerca de la fase secretora del endometrio:",["Se correlaciona con la fase folicular ovárica","Las arterias espiraladas disminuyen en número","El proceso secretor alcanza su nivel máximo alrededor del día seis después de la ovulación","Si no se implanta un blastocisto, las concentraciones de progesterona aumentan e inicia el colapso de las glándulas"],"C","C","C","OCR omitió c). Coincide con Excel previo."],
+    ["2023-P30",2023,30,2,7,"El acortamiento de la fase lútea, puede deberse a:",["Disminución de las concentraciones séricas de la LH","Aumento de la FSH en el ciclo previo","Disminución de receptores para LH en la fase lútea previa","Mayor expresión de receptores de FSH en las células de la granulosa del ciclo previo"],"A","A","C","OCR omitió a). Coincide con Excel previo."],
+    ["2023-P31",2023,31,2,9,"La prueba de supresión en casos de sospecha de hipercortisolismo se realiza con la administración de:",["Acetato de leuprolide","HCG","GnRH","Dexametasona"],"D","D","C","OCR omitió d). Coincide con Excel previo."],
+    ["2023-P32",2023,32,2,7,"Constituye uno de los neurotransmisores mas significativos en la neuroendocrinología reproductiva:",["Dopamina","Histamina","Glutamato","Glicina"],"A","A","C","OCR omitió a). Se preserva 'mas' sin tilde."],
+    ["2023-P33",2023,33,2,2,"El estriol es el estrógeno predominante en:",["El embarazo","La pubertad","La edad reproductiva","La menopausia"],"D","A","D","OCR omitió d) y Excel marca D (La menopausia), probable errata oficial de matriz 2023. Fisiológicamente el estriol predomina en el embarazo (A) y la estrona en la menopausia (ver 2022 P33). Verificar PDF pág. 4.","A","Corregido"],
+    ["2023-P34",2023,34,2,10,"Corresponde a una causa de pubertad precoz dependiente de gonadotropinas:",["Tumores del sistema nervioso central","Tumores productores de estrógeno","Hiperplasia suprarrenal","Hipotiroidismo primario"],"A","A","C","OCR omitió a). Coincide con Excel previo."],
+    ["2023-P35",2023,35,2,10,"Se considera pubertad tardía cuando:",["Si a los 12 años no se han producido características sexuales secundarias","Lapso que excede una desviación estándar a partir de la edad media","Si a los 16 años no se ha presentado la menarca","Si no se ha presentado menarca desde los 13 años"],"C","C","M","OCR omitió c). Criterio heredado de ediciones previas; actualmente se evalúa amenorrea primaria a los 15 años con caracteres o ausencia de caracteres a los 13 años (ver 2026 P11)."],
+    ["2023-P37",2023,37,4,25,"El carcinoma lobulillar In Situ de mama:",["Altamente relacionado con rasgos mamográficos específicos","Las mujeres con esta patología desarrollan más a menudo carcinoma en la mama contralateral","Se recomienda la escisión quirúrgica si se diagnostica mediante biopsia con aguja","Estas lesiones tienen una respuesta negativa a los receptores de estrógeno"],"C","C","C","OCR mostró ✔ en lugar de c). Coincide con Excel previo."],
+    ["2023-P38",2023,38,1,24,"En el sistema para el informe de las imágenes mamarias el BI-RADS 4A corresponde a la siguiente descripción:",["No es del todo normal, pero es definitivamente benigna","Probablemente benigna","Sospecha baja de cáncer, pero es necesaria la intervención","Casi seguramente maligna"],"C","C","C","OCR omitió c). Coincide con Excel previo."],
+    ["2023-P39",2023,39,1,23,"Se considera como una causa de dispareunia de inserción:",["Endometriosis","Adherencias pélvicas","Leiomiomas voluminosos","Vulvitis"],"D","D","C","OCR omitió d). Coincide con Excel previo."],
+    ["2023-P40",2023,40,4,6,"El sarcoma endometroide del estroma corresponde a un tumor ovárico:",["De células germinales","Epitelial","Mesenquimatoso","Del cordón sexual puro"],"C","C","C","OCR mostró ✔ en lugar de c). Se preserva 'endometroide'."],
+    ["2023-P41",2023,41,1,8,"El método diagnóstico por imagen con mayor especificidad para los endometriomas es:",["Rx de abdomen","Ecografía transvaginal","Resonancia magnética","Tomografía computarizada"],"B","B","C","OCR omitió b). Coincide con Excel previo."],
+    ["2023-P42",2023,42,1,0,"En relación a la patogenia de los leiomiomas es correcto:",["Cada leiomioma proviene de un miocito policlonal, diferente incluso en un mismo útero","Estos tumores generan un entorno hipoestrogénico","Son menos frecuentes en mujeres con síndrome de ovario poliquistico","Las mujeres fumadoras tienen un menor riesgo"],"D","D","C","OCR omitió d). Se preserva 'poliquistico'."],
+    ["2023-P43",2023,43,1,0,"Identifica la definición correcta de las terminologías utilizadas en la Hemorragia Uterina Anormal:",["La Hemorragia Menstrual Profusa es la menstruación acíclica prolongada","La Hemorragia por Privación es un sangrado intermenstrual que no tiene relación con la administración de hormonas","La Hipomenorrea es la disminución del volumen del sangrado menstrual","La Oligomenorrea corresponde a ciclos con intervalos mayores de 90 días"],"C","C","C","OCR omitió c). Coincide con Excel previo."],
+    ["2023-P44",2023,44,1,17,"La realización de una salpingostomía laparoscópica en un embarazo ectópico esta indicada en:",["Niveles de β-hCG sérico ≥ 20000","Inestabilidad hemodinámica","Trompa contralateral de aspecto normal","Deseo de conservar la fecundidad"],"D","D","C","OCR omitió d). Se preserva 'esta' sin tilde. Incluida en Williams Ginecología Sec. 1 (embarazo ectópico); en Excel previo figuraba en Obstetricia."],
+    ["2023-P45",2023,45,1,17,"En el aborto aneuploide la cromosomopatía más frecuente es:",["Triploidia","Tetraploidia","Monosomía X","Trisomía Autosómica"],"D","D","C","OCR omitió d). Incluida en Williams Ginecología Sec. 1 (aborto del 1.er trimestre); en Excel previo figuraba en Obstetricia."],
+    ["2023-P46",2023,46,1,16,"Es una contraindicación para el uso de DIU (Dispositivo Intra Uterino) con T de cobre 380A :",["Nuliparidad","Infección por VIH","Enfermedad de Wilson","Post aborto"],"C","C","C","Corrección vs. Excel previo: PDF dice 380A (Excel decía 3804)."],
+    ["2023-P47",2023,47,1,3,"El liquen escleroso:",["Se presenta clásicamente en mujeres en edad fértil","20 a 30% de las pacientes con esta patología tienen otros trastornos inmunitarios","Presenta síntomas anogenitales que empeoran durante el día","Producen hipertrofia de los labios menores y el clítoris"],"B","B","C","OCR omitió b). Coincide con Excel previo."],
+    ["2023-P48",2023,48,1,3,"Corresponde a la infección por virus de herpes simple:",["Es la enfermedad ulcerosa en genitales menos prevalente","El virus generalmente afecta los axones sin llegar a comprometer a los nucleos de los ganglios de la raíz dorsal","El periodo medio de incubación es de alrededor de dos semanas","La taza de afectación en la paciente expuesta se acerca al 70%"],"D","D","C","OCR omitió d). Se preservan 'nucleos' y 'taza' textuales."],
+    ["2023-P49",2023,49,1,3,"La flora vaginal normal:",["Las especies aerobias predominan sobre las anaerobias en una proporción de 10 a 1.","La especie lactobacillus contribuye a la producción de ácido láctico, ácidos grasos y otros ácidos orgánicos.","El acido láctico y el peróxido de hidrogeno estimulan la proliferación de microorganismos patógenos","La sustitución hormonal en mujeres menopaúsicas no recupera las poblaciones de lactobacillus en microambiente vaginal"],"B","B","C","OCR omitió b). Se preservan grafías textuales."],
+    ["2023-P50",2023,50,1,0,"La descripción correcta acerca de la imagen ecográfica del endometrio durante el ciclo menstrual es:",["En la fase folicular la capa basal se torna hipoecoica","En la fase folicular la capa funcional es ecógena","En la fase secretora el endometrio es ecógeno","En la menstruación tiene aspecto de una fina interfaz hipoecoica"],"C","C","C","OCR omitió c). Coincide con Excel previo."],
+    ["2022-P01",2022,1,2,13,"El ligamento infundíbulo pélvico es:",["El peritoneo que se extiende bajo la fimbria de la trompa de Falopio hacia la pared pélvica","El peritoneo que cubre la trompa de Falopio","El ligamento de Mackenrodt","El ligamento útero sacro es una estructura de forma alada que va desde el borde lateral del útero hasta las paredes laterales de la pelvis"],"A","A","C","La frase final en D aparece pegada en OCR (definición de ligamento ancho). Repetida vs. 2021 P01. Anatomía pélvica también se repasa en Sec. 5."],
+    ["2022-P03",2022,3,2,13,"El útero se forma en la unión de los dos conductos de Müller, alrededor de:",["La Semana 18","La 6ª Semana","La 4ª Semana","La 10ª Semana"],"D","D","C","Se preserva 'Müller' del PDF. Coincide con Excel previo."],
+    ["2022-P17",2022,17,4,18,"Según FIGO cuando la neoplasia trofoblástica gestacional está confinada al útero, está en:",["Estadío I","Estadío II","Estadío III","Estadío IV"],"A","A","C","Se preserva 'Estadío' textual."],
+    ["2022-P29",2022,29,1,0,"Con un resultado negativo de biopsia de endometrio con tubo de Pipelle, podemos concluir correctamente que:",["Se descarta sospecha de neoplasia","Es un método muy eficaz para la detección de la neoplasia y otras alteraciones endometriales","Está especialmente indicado para los casos de ateraciones focales","Ante la persistencia de sangrado, requiere métodos adicionales"],"D","D","C","Se preserva 'ateraciones' en C. Coincide con Excel previo."],
+    ["2022-P30",2022,30,1,8,"Las lesiones endometriósicas que guardan muy a menudo relación con los hallazgos histológicos característicos de endometriosis son:",["Lesiones blancas","Las lesiones de hemosiderina oscuras","Las ampollas negras peritoneales","Las lesiones estrelladas negroazulosas"],"A","B/C/D","D","Excel previo marca A (Lesiones blancas). En series laparoscópicas las lesiones pigmentadas/oscuras o rojas suelen tener mayor confirmación histológica que las blancas fibrosas. Verificar círculo en PDF pág. 3.","A","Confirmado"],
+    ["2022-P31",2022,31,1,8,"El Danazol, utilizado como fármaco de segúnda línea en el tratamiento de la endometriosis, es un derivado sintético de:",["17 a-etinil testosterona","19 nor-testosterona","21 a-hidroxi androstenediona","22 a-dehidroepiandrosterona"],"A","A","C","Se preserva 'segúnda'. OCR leyó α como a."],
+    ["2022-P32",2022,32,1,8,"La cistitis intersticial caracterizada por la triada de polaquiuria, urgencia miccional y dolor pélvico, está asociada a la reducción de la capacidad vesical y a:",["Tenesmo vesical persistente","Microhematuria o microhemoglobinuria","Piuria persistente en el sedimento","Cambios mucosos característicos a la cistoscopía"],"B","D","D","Reubicada desde Obstetricia (Excel previo). Excel marca B (Microhematuria), pero los hallazgos clásicos de cistitis intersticial son cambios mucosos a la cistoscopía (D: glomerulaciones/lesiones de Hunner). Verificar círculo en PDF pág. 4.","D","Corregido"],
+    ["2022-P33",2022,33,2,2,"El principal estrógeno durante la menopausia, constituye:",["Estrona","Estradiol","Estriol","Estetrol"],"A","A","C","Coincide con Excel previo."],
+    ["2022-P34",2022,34,2,10,"La adenohipófisis consiste de células endocrinas y se derivan de una invaginación en el piso de la cavidad bucal embrionaria conocida como:",["Bolsa de Rathke","Saco de Yolk","Membrana bucofaríngea","Bolsa de Stilk"],"A","A","C","Coincide con Excel previo."],
+    ["2022-P35",2022,35,2,9,"En el contexto de un estado de insulinoresistencia por un hiperandrogenismo, además de la acantosis nígricans, es considerado un marcador dermatológico de resistencia a la insulina:",["Queratosis seborréica","Alopecia androgénica","Verrugas","Acrocordones pediculados"],"D","D","C","Se preservan grafías textuales."],
+    ["2022-P36",2022,36,2,13,"En los defectos del clítoris, la duplicación del mismo, también conocida como clítoris bífido, casi siempre se acompaña de:",["Extrofia vesical","Hipertrofia de uno de los clítoris","Presencia de una gónada en la vulva","Hidrocolpos o mucocolpos"],"A","A","C","Coincide con Excel previo."],
+    ["2022-P37",2022,37,2,2,"Ante un resultado del índice de maduración en un extendido citológico que indica 0:40:60, podemos concluir:",["Efectos estrogénicos vaginales adecuados","Reacción vaginal estrogénica baja","Impacto estrogénico vaginal excesivo","Reacción vaginal estrogénica excesiva sin oposición de progestinas"],"A","A","C","Coincide con Excel previo."],
+    ["2022-P38",2022,38,4,5,"En la estadificación según FIGO del Leiomiosarcoma, el estadio II A, el tumor:",["Se extiende hasta el tejido pélvico extrauterino","Abarca los anexos","Metástasis hacia ganglios linfáticos y/o para aórticos","El tumor invade vejiga, recto o ambos"],"B","B","C","Coincide con Excel previo."],
+    ["2022-P39",2022,39,3,12,"El factor de riesgo citado con más frecuencia para el Prolapso de Órganos Pélvicos es:",["Factores obstétricos","Menopausia","Obesidad","Parto vaginal"],"B","D","D","Excel previo marca B (Menopausia). Según Williams Ginecología, el parto vaginal (D) es el factor citado con más frecuencia. Verificar círculo en PDF pág. 4.","D","Corregido"],
+    ["2022-P40",2022,40,2,10,"La causa más frecuente de amenorrea secundaria con concentraciones normales o bajas de FSH es:",["Trastornos de la alimentación, estrés, ejercicio excesivo","Trastornos hipotalámicos inespecíficos","Anovulación crónica (SOP)","Hipotiroidismo"],"C","C","C","Coincide con Excel previo."],
+    ["2022-P41",2022,41,1,0,"Con referencia a la HEMORRAGIA MESTRUAL PROFUSA (antes menorragia)",["Dura menos de 7 días o menos de los 80 ml","Se define como la menstruación cíclica prolongada o profusa","Cuando el intervalo menstrual es mayor de 35 días","Corresponde con el sangrado mesocíclico"],"B","B","C","Se preserva 'MESTRUAL' textual. Coincide con Excel previo."],
+    ["2022-P42",2022,42,1,3,"En relación con la vaginosis bacteriana:",["Es característica la secreción irritante y no fétida que aparece tanto en adultas como en adolescentes","Muestra eritema genital","Es la causa más frecuente de secreción vaginal en mujeres en etapa reproductiva","En la exploración cervicouterina se detectan anomalías anatómicas"],"C","C","C","Coincide con Excel previo."],
+    ["2022-P43",2022,43,1,16,"Con el uso de los anticonceptivos orales combinados:",["Se ha demostrado un efecto protector contra el cáncer ovárico y endometrial","Se conoce que existe un incremento del riesgo de cáncer genital","Hay un indicio de riesgo de cáncer hepatocelular","Se observa aumentan los riesgos de cáncer en mujeres que son portadoras del gen BRCA1 o BRCA2"],"A","A","C","Repetida vs. 2021 P21. Se normalizó ómicron a 'o' en D."],
+    ["2022-P44",2022,44,1,3,"En el caso de uretritis, cervicitis por Mycoplasma genitalum se recomienda el uso de:",["1 gr. de azitromicina oral 1 sola vez","Ceftriaxona 250 mg vía Intramuscular","Moxifloxacina en dosis de 400 mg una sola vez","Levofloxacina 500 mg 1 vez al día por 7 días"],"A","A","M","Se preserva 'genitalum'. Consistente con Williams 4.ª ed. (2020); CDC actualizó en 2021 a terapia secuencial (doxiciclina + azitromicina/moxifloxacina)."],
+    ["2022-P45",2022,45,1,16,"En la anticoncepción, en el anillo intravaginal como anticonceptivo el progestágeno utilizado es",["Dienogest","Levonorgestrel","Etonogestrel","Drospirenona"],"C","C","C","Coincide con Excel previo."],
+    ["2022-P46",2022,46,1,0,"Los leiomiomas parasitarios son:",["Variantes subserosas que se fijan a estructuras pélvicas circundantes","Las que se originan en miocitos junto a la serosa y crecen en sentido interno","Tienen crecimiento interno (hacia la cavidad), pero se originan en miometrio","Las que sobresalen en la cavidad"],"A","A","C","Unificada en SUA/miomas (estaba separada como tema 28 en Excel). Repetida vs. 2021 P40."],
+    ["2022-P47",2022,47,2,7,"El acetato de leuprolide es:",["Un derivado sintético del GnRH","Se utiliza por vía oral","Inactivo por vía Intramuscular","Se debe administrar todos los días"],"A","A","C","Repetida vs. 2021 P39 (allí decía 'leucoprolide')."],
+    ["2022-P48",2022,48,4,6,"El teratoma monodérmico es:",["Un tumor maligno, agresivo, que produce metástasis por vía hematógena","Está compuesto de varios tipos de tejidos","Es un tumor benigno compuesto en forma exclusiva de un solo tipo de tejido muy especializado","Habitualmente tiene crecimiento rápido"],"C","C","C","Coincide con Excel previo."],
+    ["2022-P49",2022,49,4,1,"Una infección latente por HPV es:",["Cuando el genoma circular del HPV se rompe y se integra en sitios aleatorios","Cuando hay producción abundante de partículas virales infecciosas","Aquella en la que se infectan las células, pero el HPV permanece latente","Cuando la lesión por HPV se vuelve persistente"],"C","C","C","Coincide con Excel previo."],
+    ["2022-P50",2022,50,4,5,"El cáncer endometrial tiene como precursor al:",["Tratamiento hormonal combinado de estrógeno más progestina","Tratamiento hormonal con progesterona sola","Tratamiento estrogénico sin oposición por mucho tiempo","Tratamiento con hormona de hidroepiandroesterona"],"C","C","C","Se preserva 'de hidroepiandroesterona' en D. Coincide con Excel previo."],
+    ["2021-P01",2021,1,2,13,"El ligamento infundíbulo pélvico es:",["El peritoneo que se extiende bajo la fimbria de la trompa de Falopio hacia la pared pélvica","El peritoneo visceral que cubre la trompa de Falopio y que consta de dos hojas","El ligamento de Mackenrodt","El ligamento útero sacro"],"A","A","C","Coincide con Excel previo. Anatomía pélvica también se repasa en Sec. 5."],
+    ["2021-P11",2021,11,1,17,"Ante un aborto, se indica Inmunoglobulina anti D a la dosis de:",["500 µg/im para los abortos de mayor o igual a 10 semanas","3000 µg/im para los abortos de mayor o igual a 6 semanas","50 µg/im para los abortos menor a las 12 semanas","No indicar inmunoglobulina ante la presencia de un aborto"],"C","C","C","Incluida en Williams Ginecología Sec. 1 (aborto del 1.er trimestre); en Excel previo figuraba en Obstetricia."],
+    ["2021-P12",2021,12,4,18,"La genotipificación molecular que determina la fuente parental de los alelos polimórficos en la mola, permite diferenciar la diploidía biparental de un genoma:",["Haploide diandrítico-digímico","Triploide diandrítico-monogímico","Tetraploide monoandrítico-digímico","Tetraploide triandrítico"],"B","B","C","Enunciado completo recuperado del PDF. Se preservan grafías textuales."],
+    ["2021-P21",2021,21,1,16,"Los anticonceptivos orales combinados:",["Se ha demostrado un efecto protector contra el cáncer ovárico y endometrial","Siempre se relacionan con un incremento del riesgo de cáncer","Hay un indicio de riesgo de cáncer hepatocelular","En las mujeres que son portadoras del gen BRCA1 o BRCA2 los riesgos de cáncer de endometrio aumentan con la utilización de anticonceptivos hormonales combinados"],"A","A","C","Se normalizó ómicron a 'o' en D. Coincide con Excel previo."],
+    ["2021-P25",2021,25,4,5,"Para la clasificación revisada de los tumores del estroma endometrial, las distinciones dependen de:",["Cuenta mitótica","Pleomorfismo nuclear","Tamaño celular","Vascularización"],"C","C","M","Excel marca C (Tamaño celular). Histológicamente la clasificación diferencia nódulo vs. sarcoma por borde/invasión y bajo vs. alto grado por atipia nuclear y actividad mitótica; verificar círculo en PDF pág. 3.","B","Corregido"],
+    ["2021-P27",2021,27,4,18,"En β-hCG fantasma sucede:",["Cuando aparecen anticuerpos heterófilos en el suero que interfieren con el inmunoensayo para β-hCG y producen un falso positivo","Cuando existe en realidad la molécula real de β-hCG y hay enfermedad Trofoblástica","La prueba urinaria muestra siempre un resultado positivo","Cuando se detecta, se encuentra que existe la molécula real de β-hCG con enfermedad trofoblástica"],"A","A","C","Se normalizó β desde símbolo OCR."],
+    ["2021-P29",2021,29,4,5,"Los leiomiosarcomas:",["Siempre se originan de leiomiomas benignos","Tienen un origen monoclonal","Son lesiones múltiples","Son lesiones de larga data"],"B","B","C","Coincide con Excel previo."],
+    ["2021-P30",2021,30,4,14,"El adenocarcinoma vaginal de células claras es el más relacionado con la exposición a:",["Dietilestilbestrol","Medroxiprogesterona","Levomepromacina","Estradiol"],"A","A","C","Coincide con Excel previo."],
+    ["2021-P31",2021,31,4,14,"Un elemento pronóstico en el cáncer de vulva consiste en:",["La edad de la paciente","La profundidad de la invasión","Las características histopatológicas del tumor","El estado general de la paciente"],"B","B","C","Coincide con Excel previo."],
+    ["2021-P32",2021,32,4,1,"Según la FIGO, la estadificación del Cáncer Cérvico Uterino 1A1 es:",["Cuando el carcinoma se extiende más allá de la pelvis","Cuando el carcinoma está estrictamente confinado en el cuello uterino. La invasión del estroma no tiene una profundidad mayor a 3 mm. y se dispersa menos de 7 mm","Cuando el carcinoma está confinado en el cuello y la lesión clínica tiene un tamaño menor a 4 cm","Cuando el carcinoma está confinado en el cuello y la lesión clínica tiene un tamaño mayor a 4 cm"],"B","B","M","Reubicada desde Oncología general. Redacción antigua pre-FIGO 2018 (FIGO 2018 eliminó el criterio de extensión lateral de 7 mm)."],
+    ["2021-P33",2021,33,4,1,"En la tumoregénesis del cáncer cervicouterino, las oncoproteínas E6 y E7 producto de genes virales, se unen a proteínas supresoras tumorales dando como resultado proliferación e inmortalización de células del cervix uterino, la asociación corresponde a:",["E6 a P53","E6 a Rb","E7 a Ki67","E7 a P59"],"A","A","C","Enunciado completo recuperado. Se preservan 'tumoregénesis' y 'cervix'."],
+    ["2021-P35",2021,35,4,1,"Paciente de 32 años, nulípara gestante de 33 semanas conizada durante el embarazo con resultado de anatomía que informa: Carcinoma escamoso moderadamente diferenciado que infiltra 2 mm. el estroma y cuya extensión lateral mide 4 mm, teniendo en cuenta que la misma desea continuar hasta el término el embarazo. ¿Cuál es la opción terapéutica planteada para el caso?",["Parto vaginal seguida de linfadenectomía de ganglios pélvicos","Parto vaginal y reevaluación a las 06 semanas post parto","Parto cesáreo al momento del diagnóstico y posterior anexohisterectomía","Histerectomía radical feto in-situ con lingadenectomía pélvica"],"B","B","C","Enunciado completo recuperado. Reubicada desde Obstetricia. Se preserva 'lingadenectomía' en D."],
+    ["2021-P36",2021,36,5,4,"La conducta a tomar respecto a los vasos uterinos en una histerectomia abdominal radical tipo III es la ligadura a nivel del:",["Istmo uterino","Uréter","Origen en los vasos iliacos internos","Origen en los vasos iliacos externos"],"C","C","C","Corrección vs. Excel previo: PDF dice 'tipo III' (Excel decía 'tipo II') y completa 'ligadura a nivel del:'."],
+    ["2021-P37",2021,37,5,4,"El signo de Carnett:",["Es similar a la maniobra de Valsalva","Se utiliza para valorar el dolor abdominal","Es importante para detectar la diástasis del musculo recto del abdominal","Se denomina también prueba de pierna recta"],"B","B","C","Se preserva 'musculo recto del abdominal' en C."],
+    ["2021-P38",2021,38,1,8,"El método primario de diagnóstico de endometriosis es:",["La ecografía","La resonancia magnética nuclear","La laparoscopía con obtención de tejido para biopsia","La tomografía axial computarizada"],"C","C","C","Coincide con Excel previo."],
+    ["2021-P39",2021,39,2,7,"El acetato de leucoprolide es:",["Un derivado sintético del GnRH","Se utiliza por vía oral","No es activo por vía Intramuscular","Se debe administrar todos los días"],"A","A","C","Se preserva 'leucoprolide' (en 2022 P47 figura 'leuprolide'). Reubicada desde Endometriosis para unificar con 2022 P47."],
+    ["2021-P40",2021,40,1,0,"Los leiomiomas parasitarios son:",["Variantes subserosas que se fijan a estructuras pélvicas circundantes","Las que originan en miocitos junto a la serosa y crecen en sentido interno","Tienen crecimiento interno (hacia la cavidad), pero se originan en miometrio","Se implantan en el ovario"],"A","A","C","Coincide con Excel previo."],
+    ["2021-P41",2021,41,3,11,"La propiedad más importante de las mallas sintéticas utilizadas en sacrocolpopexias y cabestrillos mesouretrales corresponde a:",["El tamaño de los poros","La cantidad de filamentos","La distensibilidad","La durabilidad"],"A","A","C","Enunciado completo recuperado. Repetida en 2023 P21."],
+    ["2021-P42",2021,42,3,12,"El estudio requerido para indicar correctamente una cirugía simultánea de corrección de prolapso e incontinencia urinaria de esfuerzo es:",["Cistoscopia endoscópica","Uretroscopia","Cistouretrografía","Urodinamia"],"D","D","C","Enunciado completo recuperado."],
+    ["2021-P43",2021,43,1,0,"En la patogenia de las leiomiomatosis se considera:",["Que la aromatasa de citocromo P450 está más baja en los leiomiomas","La presencia de estrógeno es una condición para la proliferación y mantenimiento de los leiomiomas","Cada leiomioma necesita de un conglomerado de miocitos","Que la progesterona es el mitógeno decisivo para la proliferación y el desarrollo"],"D","D","C","Coincide con Excel previo (y 2025 P22)."],
+    ["2021-P45",2021,45,2,2,"La herramienta FRAX, desarrollada por la OMS (Organización Mundial de la Salud), sirve para valorar:",["La densidad de masa ósea","La cantidad de tejido óseo trabecular","El riesgo de fractura en un lapso de 10 años","La cantidad de calcio sérico y total"],"C","C","C","Coincide con Excel previo."],
+    ["2021-P46",2021,46,2,13,"El procedimiento más utilizado por ginecólogos para una neovagina, corresponde a:",["Vaginoplastia de Vecchietti","Vaginoplastia de MC Indoe","Culdoplastia de Mc Call","Transplante vaginal"],"B","B","C","Se preservan 'MC Indoe' y 'Transplante'."],
+    ["2021-P47",2021,47,1,17,"En el embarazo intersticial:",["El embrión se implanta en el segmento tubario proximal que está dentro de la pared muscular del útero","El embrión se implanta en el segmento distal de la trompa de Falopio","El embrión se implanta cerca del orificio cervical interno en pacientes con antecedente de cesárea anterior","Es el embarazo que se implanta en el ovario"],"A","A","C","Incluida en Williams Ginecología Sec. 1 (embarazo ectópico); en Excel previo figuraba en Obstetricia."],
+    ["2021-P48",2021,48,1,3,"La enfermedad de Behcet es:",["Una vasculitis sistémica autoinflamatoria crónica","Una patología que afecta a ancianos","Una patología que con frecuencia se localiza en un solo sitio","Aparece en forma aguda"],"A","A","C","Coincide con Excel previo."],
+    ["2021-P49",2021,49,2,10,"Corresponde al criterio diagnóstico de POF (insuficiencia ovárica prematura):",["Pérdida de los ovocitos y de las células de sostén evidenciados a la ecografía antes de los 40 años","Dos determinaciones séricas de FSH menores a 20 mU/mL, obtenidas en intervalos de al menos 15 días, antes de los 40 años","Dos determinaciones séricas de FSH mayores a 30 mU/mL pero menores a 40 mU/mL, obtenidas en intervalos de al menos 30 días, antes de los 40 años","Dos determinaciones séricas de FSH mayores a 40 mU/mL pero menores a 100 mU/mL, obtenidas en intervalos de al menos 7 días, antes de los 40 años"],"C","C","M","Redacción antigua ('menores a 40 mU/mL'); en 2026 P44 el umbral aparece como >30–40 mUI/mL sin tope de 40."]
+  ];
+
+  const QUESTIONS = RAW.map(r => ({
+    id: r[0], year: r[1], num: r[2], sec: r[3], topicIdx: r[4],
+    topic: TOPICS[r[4]], q: r[5], opts: r[6], ocr: r[7] || "",
+    audit: r[8], verif: r[9], note: r[10] || "",
+    realPdf: r[11] || "", revStatus: r[12] || "",
+    pdf: PDFS[r[1]]
+  }));
+  console.assert(QUESTIONS.length === 241, 'Se esperaban 241 preguntas, cargadas: ' + QUESTIONS.length);
+
+  // 100 Flashcards (S1=26, S2=28, S3=12, S4=24, S5=10)
+  const FLASHCARDS = [
+    // S1 (26)
+    {id:"fc-s1-01",s:1,f:"Clasificación FIGO 8 de los leiomiomas",b:"Miomas cervicales (100%), del ligamento ancho o parasitarios (sin relación con el miometrio corporal)."},
+    {id:"fc-s1-02",s:1,f:"¿Qué es un leiomioma parasitario?",b:"Variante subserosa que se fija a estructuras pélvicas circundantes para obtener riego vascular."},
+    {id:"fc-s1-03",s:1,f:"Mitógeno decisivo en la patogenia de los leiomiomas",b:"La progesterona (el estrógeno induce sus receptores)."},
+    {id:"fc-s1-04",s:1,f:"Relación entre tabaquismo y leiomiomas",b:"Las mujeres fumadoras tienen un menor riesgo de desarrollar leiomiomas."},
+    {id:"fc-s1-05",s:1,f:"Tamaño ideal para ablación por radiofrecuencia (RFA) en miomas",b:"Miomas < 7 cm (ensayo HALT)."},
+    {id:"fc-s1-06",s:1,f:"Mioma en el que NO se recomienda embolización de arterias uterinas (EAU)",b:"Miomas submucosos pediculados (riesgo de necrosis y desprendimiento; PDF 2025-P12)."},
+    {id:"fc-s1-07",s:1,f:"Evaluación inicial más eficaz para localizar un mioma uterino",b:"Ecografía (transvaginal ± transabdominal)."},
+    {id:"fc-s1-08",s:1,f:"Aspecto ecográfico del endometrio en fase secretora",b:"Ecógeno / ecogenicidad uniforme."},
+    {id:"fc-s1-09",s:1,f:"Conducta ante biopsia con Pipelle negativa y sangrado persistente",b:"Requiere métodos adicionales (no descarta neoplasia de forma absoluta)."},
+    {id:"fc-s1-10",s:1,f:"Definición clásica de Hipomenorrea y Hemorragia Menstrual Profusa",b:"Hipomenorrea: disminución del volumen menstrual. HMP: menstruación cíclica prolongada o profusa."},
+    {id:"fc-s1-11",s:1,f:"Causa clásica de sangrado vaginal en niñas (premenarca)",b:"Cuerpo extraño vaginal."},
+    {id:"fc-s1-12",s:1,f:"Hallazgo ecográfico típico de adenomiosis difusa",b:"Pared miometrial anterior o posterior más gruesa que su contraparte."},
+    {id:"fc-s1-13",s:1,f:"Síntomas más característicos de la adenomiosis",b:"Sangrado menstrual abundante y dismenorrea."},
+    {id:"fc-s1-14",s:1,f:"Método diagnóstico primario de la endometriosis",b:"Laparoscopía (con o sin obtención de tejido para biopsia)."},
+    {id:"fc-s1-15",s:1,f:"Imagen de mayor especificidad para endometriomas",b:"Ecografía transvaginal."},
+    {id:"fc-s1-16",s:1,f:"¿De qué deriva el danazol?",b:"Derivado sintético de la 17α-etinil testosterona."},
+    {id:"fc-s1-17",s:1,f:"Causa más frecuente de dismenorrea secundaria",b:"Endometriosis."},
+    {id:"fc-s1-18",s:1,f:"Fisiopatología de la dismenorrea primaria",b:"Aumento de la concentración de prostaglandinas en el flujo menstrual; se diagnostica tras descartar causas secundarias."},
+    {id:"fc-s1-19",s:1,f:"Cistitis intersticial: hallazgo cistoscópico clásico",b:"Cambios mucosos característicos (úlceras de Hunner / glomerulaciones)."},
+    {id:"fc-s1-20",s:1,f:"Criterios CDC para confirmar Síndrome de Choque Tóxico",b:"4 criterios principales + 3 criterios menores. El síncope ortostático es criterio principal."},
+    {id:"fc-s1-21",s:1,f:"Precaución con óvulos de clindamicina",b:"Evitar condones de látex hasta 5 días después por debilitamiento del caucho (base oleosa)."},
+    {id:"fc-s1-22",s:1,f:"Liquen escleroso: autoinmunidad, horario y 1.ª línea",b:"20–30% asocia trastornos inmunitarios; síntomas empeoran de noche; 1.ª línea: propionato de clobetasol."},
+    {id:"fc-s1-23",s:1,f:"Linfogranuloma venéreo: agente causal",b:"Chlamydia trachomatis serotipos L1, L2 y L3."},
+    {id:"fc-s1-24",s:1,f:"Anticoncepción: contraindicación DIU T de cobre 380A y progestágeno del anillo",b:"DIU T-Cu 380A: Enfermedad de Wilson. Anillo intravaginal: Etonogestrel."},
+    {id:"fc-s1-25",s:1,f:"Infertilidad tras ≥3 episodios de EIP",b:"40% (serie de Weström)."},
+    {id:"fc-s1-26",s:1,f:"BI-RADS 4A y Fibroadenoma mamario",b:"BI-RADS 4A: sospecha baja de cáncer, requiere intervención. Fibroadenoma: anomalía focal del desarrollo de un lobulillo mamario."},
+    // S2 (28)
+    {id:"fc-s2-01",s:2,f:"Estrógeno predominante: embarazo, edad fértil y menopausia",b:"Embarazo: Estriol (E3). Edad reproductiva: Estradiol (E2). Menopausia: Estrona (E1)."},
+    {id:"fc-s2-02",s:2,f:"Índice de maduración vaginal 0:40:60",b:"Efectos estrogénicos vaginales adecuados."},
+    {id:"fc-s2-03",s:2,f:"STRAW+10: fase -4 y transición inicial",b:"Fase -4: cumbre del periodo reproductivo temprano. Transición inicial: ciclos variables con función ovárica conservada."},
+    {id:"fc-s2-04",s:2,f:"Diagnóstico de osteoporosis y osteoporosis grave",b:"Osteoporosis: T-score ≤ -2,5. Grave/establecida: T-score ≤ -2,5 con una o más fracturas."},
+    {id:"fc-s2-05",s:2,f:"Vía molecular del remodelado óseo posmenopáusico",b:"Vía RANKL/OPG (modula activación y sobrevida de los osteoclastos)."},
+    {id:"fc-s2-06",s:2,f:"¿Qué valora la herramienta FRAX (OMS)?",b:"El riesgo de fractura en un lapso de 10 años."},
+    {id:"fc-s2-07",s:2,f:"Acumulación de masa ósea axial en mujeres",b:"Se acumula casi toda en la adolescencia tardía."},
+    {id:"fc-s2-08",s:2,f:"Causa secundaria de osteoporosis preguntada en 2025",b:"Hipertiroidismo o tratamiento excesivo con hormonas tiroideas."},
+    {id:"fc-s2-09",s:2,f:"Actividad tisular de los SERM",b:"Varía según su conformación molecular y la región promotora del gen."},
+    {id:"fc-s2-10",s:2,f:"Teoría bicelular: función de la granulosa",b:"Expresa aromatasa y convierte andrógenos (de la teca) en estrógenos."},
+    {id:"fc-s2-11",s:2,f:"Estímulos de la producción de andrógenos en células de la teca",b:"Insulina y LH."},
+    {id:"fc-s2-12",s:2,f:"Progestágeno con mayor afinidad glucocorticoide",b:"Acetato de medroxiprogesterona."},
+    {id:"fc-s2-13",s:2,f:"Lugar de síntesis de la SHBG",b:"Hígado."},
+    {id:"fc-s2-14",s:2,f:"Nivel de prolactina que clásicamente indica RM",b:"> 100 ng/mL."},
+    {id:"fc-s2-15",s:2,f:"¿Cuándo se completa la meiosis II en el ovocito?",b:"Cuando el óvulo se fertiliza."},
+    {id:"fc-s2-16",s:2,f:"Momento de máxima secreción endometrial",b:"Alrededor del día 6 después de la ovulación."},
+    {id:"fc-s2-17",s:2,f:"Alteración de pulsos GnRH en el SOP",b:"Incremento relativo de la frecuencia con disminución de la amplitud."},
+    {id:"fc-s2-18",s:2,f:"Marcadores de resistencia a insulina en SOP",b:"HOMA-IR (bioquímico); acantosis nigricans y acrocordones pediculados (piel)."},
+    {id:"fc-s2-19",s:2,f:"Implicación de clitoromegalia y voz grave en paciente hirsuta",b:"Signos de virilización: investigar tumor productor de andrógenos."},
+    {id:"fc-s2-20",s:2,f:"Gen mutado en HSC no clásica de inicio tardío",b:"CYP21A2 (déficit de 21-hidroxilasa; prueba ACTH mide 17-OH progesterona)."},
+    {id:"fc-s2-21",s:2,f:"Inhibidor irreversible de ornitina descarboxilasa (hirsutismo)",b:"Clorhidrato de eflornitina."},
+    {id:"fc-s2-22",s:2,f:"Criterio diagnóstico de Insuficiencia Ovárica Prematura (<40 años)",b:"Dos mediciones de FSH >30–40 mUI/mL con intervalo de al menos un mes."},
+    {id:"fc-s2-23",s:2,f:"Pubertad retrasada (criterio actual 2026 vs 2023)",b:"Actual: sin caracteres sexuales secundarios a los 13 años (2023 citaba menarca ausente a los 16)."},
+    {id:"fc-s2-24",s:2,f:"Síndrome de Kallmann",b:"Amenorrea + anosmia por alteración hipotalámica."},
+    {id:"fc-s2-25",s:2,f:"Origen embrionario de adenohipófisis y trompas",b:"Adenohipófisis: Bolsa de Rathke. Trompas y útero: Conductos de Müller (útero ~sem 10)."},
+    {id:"fc-s2-26",s:2,f:"Quistes laterales vaginales (Gartner)",b:"Vestigios de conductos mesonéfricos de Wolff."},
+    {id:"fc-s2-27",s:2,f:"Evaluación de reserva ovárica y edad de declinación marcada",b:"Hormona Antimülleriana (AMH). Declinación marcada de fecundidad: 32 años."},
+    {id:"fc-s2-28",s:2,f:"Manejo 1.ª línea del SHO con ascitis e insuficiencia respiratoria",b:"Paracentesis transvaginal ambulatoria."},
+    // S3 (12)
+    {id:"fc-s3-01",s:3,f:"Músculo del diafragma pélvico (elevador del ano)",b:"Pubococcígeo (junto con puborrectal, iliococcígeo y coccígeo)."},
+    {id:"fc-s3-02",s:3,f:"Componentes del esfínter urogenital",b:"Esfínter uretral, esfínter uretrovaginal y compresor de la uretra."},
+    {id:"fc-s3-03",s:3,f:"Inervación del recto y conducto anal",b:"Plexo nervioso hipogástrico inferior."},
+    {id:"fc-s3-04",s:3,f:"POP-Q: medida del cuerpo perineal (pb)",b:"Desde el margen posterior del hiato genital hasta la parte media de la abertura anal."},
+    {id:"fc-s3-05",s:3,f:"POP-Q: localización normal del punto Aa y Etapa IV",b:"Aa normal: -3 cm del meato uretral. Etapa IV: sobresale ≥ LVT - 2 cm."},
+    {id:"fc-s3-06",s:3,f:"Factor de riesgo más frecuente para POP",b:"Parto vaginal."},
+    {id:"fc-s3-07",s:3,f:"Método de imagen más usado para anatomía del piso pélvico",b:"Ecografía transperineal."},
+    {id:"fc-s3-08",s:3,f:"Estudio requerido antes de cirugía simultánea POP + IUE",b:"Urodinamia."},
+    {id:"fc-s3-09",s:3,f:"Colposuspensión de Burch: estructura de fijación",b:"Ligamento iliopectíneo (de Cooper)."},
+    {id:"fc-s3-10",s:3,f:"Propiedad más importante de las mallas sintéticas",b:"El tamaño de los poros (macroporo)."},
+    {id:"fc-s3-11",s:3,f:"Fármacos: anticolinérgicos (efecto) vs antagonistas α-adrenérgicos",b:"Anticolinérgicos: ↑ frecuencia cardiaca. Antagonistas α: relajan esfínter uretral interno."},
+    {id:"fc-s3-12",s:3,f:"FVV simple vs complicada y pesario en prolapso moderado-grave",b:"FVV simple <3 cm; complicada >3 cm. Pesario preferido: Gellhorn. Sangrado → ulceración/abrasión."},
+    // S4 (24)
+    {id:"fc-s4-01",s:4,f:"Oncoproteínas HPV: asociación con supresores tumorales",b:"E6 → p53; E7 → pRb."},
+    {id:"fc-s4-02",s:4,f:"Tipo de HPV más oncogénico en cáncer cervicouterino",b:"HPV 16."},
+    {id:"fc-s4-03",s:4,f:"Diagnóstico de HPV y repetición de Pap insatisfactorio",b:"Detección directa de ácidos nucleicos. Pap insatisfactorio: repetir en 2 a 4 meses."},
+    {id:"fc-s4-04",s:4,f:"Definición de etapa FIGO 2018 IIIC2 en cáncer cervical",b:"Metástasis confirmada en ganglios linfáticos paraaórticos independiente del tamaño/extensión local."},
+    {id:"fc-s4-05",s:4,f:"AIS cervical con márgenes positivos y deseo reproductivo",b:"Repetir la escisión para controlar los márgenes positivos."},
+    {id:"fc-s4-06",s:4,f:"Embarazo + Ca cervical IA1 (33 sem) vs IA2 (28 sem)",b:"IA1: parto vaginal + reevaluar a 6 sem. IA2 a término: cesárea clásica + histerectomía radical + linfadenectomía."},
+    {id:"fc-s4-07",s:4,f:"Forma más precisa de detectar metástasis ganglionares en Ca cervical",b:"Disección ganglionar."},
+    {id:"fc-s4-08",s:4,f:"Carcinoma endometrial Tipo I vs Tipo II",b:"Tipo I: exposición estrogénica sin oposición. Tipo II: no endometrioide, alto grado, agresivo, raza negra."},
+    {id:"fc-s4-09",s:4,f:"Progresión a cáncer de la hiperplasia compleja atípica",b:"~29% (Kurman)."},
+    {id:"fc-s4-10",s:4,f:"Único marcador tumoral útil en cáncer endometrial",b:"CA 125 (enfermedad extrauterina/seguimiento)."},
+    {id:"fc-s4-11",s:4,f:"Factor pronóstico principal en cáncer endometrial recurrente",b:"El sitio de recaída."},
+    {id:"fc-s4-12",s:4,f:"Clasificación de leiomiosarcoma y adenosarcoma uterinos",b:"Leiomiosarcoma: mesenquimatoso (monoclonal). Adenosarcoma: mixto epitelial y mesenquimatoso."},
+    {id:"fc-s4-13",s:4,f:"Leiomiosarcoma estadio IIA FIGO",b:"El tumor abarca los anexos."},
+    {id:"fc-s4-14",s:4,f:"Ovario dualista (Kurman/OMS): endometrioide vs seroso de alto grado",b:"Endometrioide: Tipo I. Seroso de alto grado: Tipo II."},
+    {id:"fc-s4-15",s:4,f:"Teratoma inmaduro: componente más frecuente y torsión",b:"Tejido neuroectodérmico. Menor torsión por adherencias por intrusión local."},
+    {id:"fc-s4-16",s:4,f:"¿Qué es un teratoma monodérmico?",b:"Tumor benigno compuesto exclusivamente de un solo tipo de tejido muy especializado."},
+    {id:"fc-s4-17",s:4,f:"Carcinoma microcítico ovárico hipercalcémico",b:"Altamente letal."},
+    {id:"fc-s4-18",s:4,f:"Papel central de la TC en cáncer de ovario avanzado",b:"Detectar implantes en hígado, retroperitoneo y epiplón para guiar la citorreducción."},
+    {id:"fc-s4-19",s:4,f:"Cáncer de vulva: factor pronóstico más importante",b:"Afectación ganglionar (buen pronóstico: margen libre 1–2 cm)."},
+    {id:"fc-s4-20",s:4,f:"Enfermedad de Paget vulvar y sarcoma vulvar",b:"Paget: adenocarcinoma de vulva en 10–20%. Sarcoma vulvar: diseminación hematógena."},
+    {id:"fc-s4-21",s:4,f:"Cáncer de vagina: más frecuente, células claras y FIGO III",b:"Más frecuente: epidermoide. Células claras: DES. FIGO III: pared pélvica."},
+    {id:"fc-s4-22",s:4,f:"ETG: β-hCG fantasma y dosis de ácido folínico en MTX alta dosis",b:"β-hCG fantasma: anticuerpos heterófilos. Ácido folínico: 0,1 mg/kg VO."},
+    {id:"fc-s4-23",s:4,f:"Mecanismo de daño de radioterapia y t½ del Cobalto-60",b:"Ruptura del ADN bicatenario. Co-60: vida media de 5 años."},
+    {id:"fc-s4-24",s:4,f:"Riesgo de cáncer de mama de por vida en BRCA1/2 (Williams 4.ª ed.)",b:"45% a 85% (nota 2026-P47 marca B '26-36 - OBS')."},
+    // S5 (10)
+    {id:"fc-s5-01",s:5,f:"Histerectomía simple (tipo I): ligadura de vasos uterinos",b:"En el istmo uterino."},
+    {id:"fc-s5-02",s:5,f:"Histerectomía radical modificada tipo II: parametrio",b:"Se extrae en disposición medial al uréter."},
+    {id:"fc-s5-03",s:5,f:"Histerectomía abdominal radical tipo III: vasos uterinos",b:"Se ligan en su origen en los vasos ilíacos internos."},
+    {id:"fc-s5-04",s:5,f:"Conducta si hay ganglios pélvicos francamente positivos en HR por Ca cervical",b:"Abandonar la histerectomía radical y dar radioterapia pélvica + braquiterapia con QT concomitante."},
+    {id:"fc-s5-05",s:5,f:"Indicación de HR tipo II/III en cáncer endometrial",b:"Cuando existe extensión cervical evidente."},
+    {id:"fc-s5-06",s:5,f:"Efectividad de medias TED solas y suspensión de ACO preoperatoria",b:"Medias TED solas: ↓ TVP 50%. ACO combinados: suspender al menos 6 semanas antes (rango 4–6 sem)."},
+    {id:"fc-s5-07",s:5,f:"Criterios para dosis adicional de antibiótico profiláctico",b:"Pérdida sanguínea > 1500 mL o duración superior a 3 horas."},
+    {id:"fc-s5-08",s:5,f:"Perforación uterina axial o fúndica con sonda/dilatador/histeroscopio",b:"Manejo conservador (contracción miometrial alrededor del defecto)."},
+    {id:"fc-s5-09",s:5,f:"Onda del dispositivo LigaSure",b:"Radiofrecuencia bipolar continua."},
+    {id:"fc-s5-10",s:5,f:"ASA clase III, morfina, Ringer lactato y signo de Carnett",b:"ASA III: enf. sistémica no incapacitante. Morfina: agonista opioide. Ringer lactato: Hartmann. Carnett: evalúa dolor abdominal."}
+  ];
+
+  // 15 Golden Tables (S1=3, S2=4, S3=2, S4=4, S5=2)
+  const GOLDEN_TABLES = [
+    {s:1, t:"1. S1 — Clasificación FIGO de miomas (0–8) y alternativas terapéuticas", h:["Categoría / Técnica","Descripción / Criterio Williams 4.ª ed.","Dato de examen"], r:[
+      ["Submucosos (0–2)","0: pediculado intracavitario; 1: <50% intramural; 2: ≥50% intramural","EAU NO recomendada en submucosos pediculados (2025-P12)"],
+      ["Otros (3–7)","3–4: intramurales; 5–7: subserosos","Parasitario: subseroso fijado a otra estructura (2021-P40, 2022-P46)"],
+      ["Tipo 8","Sin relación con miometrio corporal (cervical, lig. ancho)","Mioma cervical 100% = FIGO 8 (2026-P39)"],
+      ["RFA (ablación)","Ablación laparoscópica por radiofrecuencia","Idónea para miomas < 7 cm (2026-P24)"],
+      ["Patogenia","Mitógeno decisivo: Progesterona; menor conversión E2→E1","Fumadoras tienen menor riesgo (2023-P42)"]
+    ]},
+    {s:1, t:"2. S1 — Endometriosis vs. Adenomiosis vs. Dismenorrea primaria", h:["Entidad","Clínica / Fisiopatología","Imagen / Gold standard","Tratamiento / Fármaco"], r:[
+      ["Endometriosis","Dismenorrea secundaria más frecuente, infertilidad, sensibilización nerviosa","Eco TV (endometrioma) / Gold standard: Laparoscopía","Danazol (17α-etinil testosterona), ACO, progestágenos"],
+      ["Adenomiosis","Sangrado menstrual abundante y dismenorrea","Eco TV: asimetría (pared anterior/posterior más gruesa)","AINEs, hormonal, histerectomía"],
+      ["Dismenorrea primaria","↑ prostaglandinas en flujo menstrual; dx tras descartar causas secundarias","Normal","AINEs / ACO"],
+      ["Cistitis intersticial","Polaquiuria, urgencia, dolor pélvico, ↓ capacidad vesical","Cistoscopía: cambios mucosos (Hunner / glomerulaciones)","Multimodal (2022-P32)"]
+    ]},
+    {s:1, t:"3. S1 — ITS, Liquen escleroso, TSS (CDC) y Anticoncepción", h:["Tema","Dato clave de examen","Referencia"], r:[
+      ["TSS (choque tóxico)","4 criterios principales + 3 menores. Síncope ortostático = principal","2026-P07, 2025-P02"],
+      ["Vaginosis / Clindamicina","Causa más común de flujo en edad fértil. Óvulos: evitar látex 5 días","2022-P42, 2026-P18"],
+      ["HSV / LGV / Clamidia","HSV-1 retrógrado a ganglio dorsal (~70%). LGV: L1–L3. Clamidia: repetir hasta 12 m","2024-P03, 2024-P22, 2026-P42"],
+      ["Liquen escleroso","20–30% autoinmunidad; empeora de noche; 1.ª línea: clobetasol","2023-P47, 2025-P37, 2024-P09"],
+      ["Anticoncepción","OMS: vasectomía más eficaz. DIU T-Cu 380A CI: Wilson. Anillo: etonogestrel","2024-P04, 2023-P46, 2022-P45"]
+    ]},
+    {s:2, t:"4. S2 — Fases STRAW+10, Estrógenos (E1/E2/E3) y Densitometría OMS", h:["Concepto","Criterio / Valor clave","ID"], r:[
+      ["Estrógenos por etapa","Embarazo: Estriol (E3) · Edad fértil: Estradiol (E2) · Menopausia: Estrona (E1)","2023-P33, 2022-P33"],
+      ["STRAW+10","Fase -4: cumbre reproductiva temprana · Transición inicial: ciclos variables, función conservada","2024-P47, 2025-P41"],
+      ["Osteoporosis OMS","T-score ≤ -2,5 · Grave/establecida: ≤ -2,5 + ≥1 fractura","2026-P32, 2026-P33, 2025-P23"],
+      ["Vía ósea y FRAX","Vía RANKL/OPG · Pico axial: adolescencia tardía · FRAX: riesgo fractura a 10 años","2025-P06, 2024-P48, 2021-P45"]
+    ]},
+    {s:2, t:"5. S2 — Eje H-H-O, Teoría Bicelular, Progestágenos y PRL/DHEA-S", h:["Elemento","Función / Dato clave","ID"], r:[
+      ["Células de la teca","Estimuladas por insulina y LH → producen andrógenos","2024-P15"],
+      ["Células de la granulosa","Expresan aromatasa → convierten andrógenos en estrógenos","2025-P49"],
+      ["SHBG / DHEA-S / Dopamina","SHBG: hígado · DHEA-S suprarrenal: 90%–100% (PDF D) · Dopamina: NT clave","2024-P31, 2025-P13, 2023-P32"],
+      ["Prolactina / Progestágeno","PRL para RM: >100 ng/mL · Mayor afinidad glucocorticoide: acetato de medroxiprogesterona","2025-P17, 2025-P43"]
+    ]},
+    {s:2, t:"6. S2 — SOP, HSC no clásica, Amenorrea, IOP y Pubertad", h:["Entidad","Criterio / Hallazgo","ID"], r:[
+      ["SOP","↑ frecuencia / ↓ amplitud pulsos GnRH · Oligoanovulación · RI (HOMA-IR, acrocordones)","2025-P09, 2025-P42, 2024-P34"],
+      ["HSC no clásica","Mutación CYP21A2 · Prueba ACTH 250 µg → mide 17-OH progesterona (C; PDF marcó D)","2024-P14, 2024-P32"],
+      ["Virilización","Clitoromegalia + voz grave → investigar tumor productor de andrógenos","2026-P15"],
+      ["IOP / Pubertad retrasada","IOP: 2 FSH >30–40 mUI/mL sep. ≥1 mes (<40 a) · Pub. retrasada: sin caracteres a 13 a","2026-P44, 2026-P11"]
+    ]},
+    {s:2, t:"7. S2 — Embriología genital (Müller vs Wolff), Infertilidad y SHO", h:["Tema","Dato de examen","ID"], r:[
+      ["Müller vs Wolff","Trompas y útero (~sem 10): Müller · Tabique vaginal: fusión/resorción incompleta · Gartner: Wolff","2024-P38, 2023-P26, 2024-P37"],
+      ["Otras embriologías","Adenohipófisis: Bolsa de Rathke · Clítoris bífido: extrofia vesical · Neovagina: McIndoe","2022-P34, 2022-P36, 2021-P46"],
+      ["Infertilidad","AMH (reserva) · Declinación: 32 a · Letrozol · Astenospermia · Microdeleción Y · Hidrosálpinx >3 cm: salpingectomía","2025-P50, 2026-P28, 2024-P45"],
+      ["SHO","Grado 2: distensión/dolor/náuseas/vómitos · Ascitis + insuf. resp.: paracentesis TV ambulatoria","2024-P17, 2026-P21"]
+    ]},
+    {s:3, t:"8. S3 — Sistema POP-Q y Pesarios", h:["Punto / Parámetro","Definición / Conducta","ID"], r:[
+      ["Aa (normal)","Línea media pared vaginal anterior, -3 cm del meato uretral","2025-P21"],
+      ["Cuerpo perineal (pb)","Margen posterior del hiato genital → parte media abertura anal","2024-P05"],
+      ["Etapa IV POP-Q","Porción distal sobresale ≥ totalidad de LVT - 2 cm","2025-P32"],
+      ["Pesarios","Prolapso mod-grave: Gellhorn · Mal olor: secreciones retenidas · Sangrado: ulceración/abrasión","2024-P49, 2026-P12, 2026-P19"]
+    ]},
+    {s:3, t:"9. S3 — Incontinencia urinaria, Burch, Cabestrillos, Mallas y FVV", h:["Concepto","Clave Williams 4.ª ed.","ID"], r:[
+      ["Fármacos VHA / IUE","Anticolinérgicos: ↑ FC · Antagonistas α: relajan esfínter interno · Inyección uretral: ISD","2023-P17, 2023-P20, 2025-P44"],
+      ["Burch y Cabestrillos","Burch: lig. iliopectíneo (Cooper) · TVT: suprapúbico · Microcabestrillo: bajo uretra media","2023-P18, 2024-P07, 2023-P19"],
+      ["Mallas sintéticas","Propiedad más importante: tamaño de los poros","2021-P41, 2023-P21"],
+      ["FVV","Simple: <3 cm · Complicada: >3 cm · Mayor frecuencia tras histerectomía laparoscópica","2025-P01, 2024-P21, 2026-P48"]
+    ]},
+    {s:4, t:"10. S4 — Cáncer de cuello uterino (HPV, FIGO 2018, AIS, Embarazo)", h:["Aspecto","Clave","ID"], r:[
+      ["HPV / Oncoproteínas","HPV-16 más oncogénico · E6→p53 · E7→pRb · Dx: ácidos nucleicos · Latente: sin replicación activa","2026-P25, 2021-P33, 2024-P26"],
+      ["FIGO","IA1: invasión ≤3 mm (pre-2018 incluía ≤7 mm lat.) · IIIC2: ganglios paraaórticos positivos","2021-P32, 2026-P31"],
+      ["AIS márgenes+","Si desea fertilidad: repetir escisión para controlar márgenes","2026-P14"],
+      ["Embarazo","IA1 (33 sem): parto vaginal + reeval. 6 sem · IA2 (28 sem): cesárea clásica + HR + linfadenectomía","2021-P35, 2026-P35"]
+    ]},
+    {s:4, t:"11. S4 — Cáncer endometrial Tipo I vs II, Hiperplasias y Sarcomas", h:["Entidad","Características","ID"], r:[
+      ["Tipo I vs Tipo II","Tipo I: estrógenos sin oposición, endometrioide · Tipo II: no endometrioide, alto grado, raza negra","2026-P01, 2026-P09, 2025-P16"],
+      ["Hiperplasias / NIE","Simple: proliferación sin atipia · HCA: ~29% progresión · NIE: anomalía citológica","2025-P27, 2026-P22, 2023-P06"],
+      ["Marcador / Pronóstico","CA 125 (enfermedad extrauterina) · Recurrente: sitio de recaída","2024-P13, 2024-P19"],
+      ["Sarcomas","LMS: mesenquimatoso monoclonal (IIA: anexos) · Adenosarcoma: mixto · Estroma: 2021-P25","2026-P30, 2022-P38, 2026-P38"]
+    ]},
+    {s:4, t:"12. S4 — Tumores ováricos (Dualismo Kurman/OMS y Especiales)", h:["Subtipo","Clasificación / Clave","ID"], r:[
+      ["Tipo I vs Tipo II","Tipo I: endometrioide (2026-P04→D), seroso bajo grado · Tipo II: seroso alto grado","2026-P04, 2026-P29"],
+      ["Epiteliales","Adenocarcinoma seroso · Tumor de Brenner maligno · Riesgo: antecedente Ca mama","2026-P23, 2026-P41, 2023-P05"],
+      ["Teratomas","Inmaduro: neuroectodérmico, ↓ torsión por adherencias · Monodérmico: benigno, 1 tejido","2026-P06, 2026-P49, 2022-P48"],
+      ["Especiales / Imagen","Microcítico hipercalcémico: altamente letal · TC: implantes para citorreducción · Eco: potencial neoplásico","2023-P16, 2026-P13, 2024-P02"]
+    ]},
+    {s:4, t:"13. S4 — Vulva, Vagina, ETG y Principios de RT / QT", h:["Tema","Dato de examen","ID"], r:[
+      ["Vulva","Pronóstico principal: afectación ganglionar · Paget: adenoca 10–20% · Sarcoma: hematógena","2025-P40, 2023-P08, 2023-P09"],
+      ["Vagina","Más frecuente: epidermoide · Células claras: DES · FIGO III: pared pélvica","2023-P07, 2021-P30, 2025-P46"],
+      ["ETG","β-hCG fantasma: anticuerpos heterófilos · FIGO I: útero · Ác. folínico MTX alta dosis: 0,1 mg/kg VO","2021-P27, 2022-P17, 2025-P30"],
+      ["RT / QT","RT: ruptura ADN bicatenario · Co-60 t½: 5 años · QT adyuvante: células microscópicas post-qx","2025-P11, 2023-P14, 2023-P15"]
+    ]},
+    {s:5, t:"14. S5 — Tipos de Histerectomía y Ganglios Positivos", h:["Tipo","Ligadura de vasos uterinos","Resección parametrial / Conducta","ID"], r:[
+      ["Simple (Tipo I)","Istmo uterino","Sin resección parametrial","2026-P03"],
+      ["Radical modif. (Tipo II)","A nivel del uréter","Medial al uréter (útil en Ca endometrio con ext. cervical)","2026-P37, 2026-P27"],
+      ["Radical (Tipo III)","Origen en vasos ilíacos internos","Hasta pared pélvica","2021-P36"],
+      ["Ganglios+ intraop. (Ca cérvix)","—","Abandonar HR + radioterapia pélvica/braquiterapia + QT concomitante","2026-P10"]
+    ]},
+    {s:5, t:"15. S5 — Consideraciones Perioperatorias, Energía y Complicaciones", h:["Tema","Dato clave Williams 4.ª ed.","ID"], r:[
+      ["Riesgo / Profilaxis","ASA III: enf. sist. no incapacitante · Medias TED solas: ↓ TVP 50% · Suspender ACO ≥6 sem (4–6)","2023-P03, 2026-P16, 2026-P43"],
+      ["Antibióticos","Dosis adicional si pérdida > 1500 mL o duración > 3 horas","2026-P50"],
+      ["Energía / Perforación","LigaSure: radiofrecuencia bipolar continua · Perforación axial/fondo roma: manejo conservador","2023-P04, 2026-P36"],
+      ["Posop / Examen","Íleo: CRH estrés · Morfina: agonista opioide · Ringer lactato: Hartmann · Signo de Carnett: dolor abdominal","2023-P02, 2024-P11, 2024-P18, 2021-P37"]
+    ]}
+  ];
+
+  // Safe HTML escape
+  const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+  // State management (non-destructive under conarem_gineco_progress_v1)
+  function defaultStore() {
+    return { items: {}, exams: [], fc: {}, keyMode: 'audit', dark: false };
+  }
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultStore();
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return defaultStore();
+      return Object.assign(defaultStore(), parsed, {
+        items: parsed.items && typeof parsed.items === 'object' ? parsed.items : {},
+        exams: Array.isArray(parsed.exams) ? parsed.exams : [],
+        fc: parsed.fc && typeof parsed.fc === 'object' ? parsed.fc : {}
+      });
+    } catch { return defaultStore(); }
+  }
+  let store = loadStore();
+  function saveStore() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch {}
+  }
+
+  function getItem(id) {
+    return store.items[id] || { ans: '', correct: null, status: 'Pendiente', note: '', updatedAt: 0 };
+  }
+  function setItem(id, patch) {
+    const cur = getItem(id);
+    store.items[id] = Object.assign({}, cur, patch, { updatedAt: Date.now() });
+    saveStore();
+  }
+
+  function getActiveKey(q, mode = store.keyMode) {
+    if (mode === 'pdf' && q.realPdf) return q.realPdf;
+    return q.audit;
+  }
+  function isCorrectChoice(choice, q, mode = store.keyMode) {
+    const key = getActiveKey(q, mode);
+    if (!choice || !key) return false;
+    return key.split('/').map(s => s.trim()).includes(choice);
+  }
+
+  function toast(msg) {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2400);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', store.dark ? 'dark' : 'light');
+    document.getElementById('btnTheme').textContent = store.dark ? 'Modo claro' : 'Modo oscuro';
+  }
+  applyTheme();
+
+  document.getElementById('btnTheme').onclick = () => {
+    store.dark = !store.dark;
+    saveStore();
+    applyTheme();
+  };
+
+  // Tabs
+  let currentTab = 'inicio';
+  function switchTab(name) {
+    currentTab = name;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    ['inicio','practica','simulacro','repaso'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+    });
+    if (name === 'inicio') renderDashboard();
+    if (name === 'practica') renderPractice();
+    if (name === 'simulacro') renderSimHistory();
+    if (name === 'repaso') { renderFlashcards(); renderTables(); renderExplorer(); }
+  }
+  document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+  function updateHeaderProgress() {
+    let ans = 0, ok = 0;
+    QUESTIONS.forEach(q => {
+      const it = getItem(q.id);
+      if (it.ans) { ans++; if (isCorrectChoice(it.ans, q)) ok++; }
+    });
+    const pct = ans ? Math.round((ok / ans) * 100) : 0;
+    document.getElementById('hdrProgress').textContent = `${ans}/241 · ${pct}%`;
+  }
+
+  // ==================== INICIO / DASHBOARD ====================
+  function renderDashboard() {
+    updateHeaderProgress();
+    let ans = 0, ok = 0, dom = 0, rep = 0, revItems = 0, nonConf = 0;
+    QUESTIONS.forEach(q => {
+      const it = getItem(q.id);
+      if (it.ans) { ans++; if (isCorrectChoice(it.ans, q)) ok++; }
+      if (it.status === 'Dominada') dom++;
+      if (it.status === 'Repasar' || it.status === 'Duda / Error') rep++;
+      if (q.revStatus) revItems++;
+      if (q.verif !== 'C') nonConf++;
+    });
+    const ansPct = Math.round((ans / 241) * 100);
+    const accPct = ans ? Math.round((ok / ans) * 100) : 0;
+
+    document.getElementById('kpiGrid').innerHTML = `
+      <div class="kpi"><div class="kpi-val">241</div><div class="kpi-lbl">Total vigentes (Sec. 1–5)</div></div>
+      <div class="kpi"><div class="kpi-val">${ans} <span style="font-size:0.9rem;">(${ansPct}%)</span></div><div class="kpi-lbl">Respondidas</div></div>
+      <div class="kpi ok"><div class="kpi-val">${accPct}%</div><div class="kpi-lbl">Acierto actual (${ok}/${ans})</div></div>
+      <div class="kpi ok"><div class="kpi-val">${dom}</div><div class="kpi-lbl">Dominadas</div></div>
+      <div class="kpi warn"><div class="kpi-val">${rep}</div><div class="kpi-lbl">Repasar / Duda-Error</div></div>
+      <div class="kpi info"><div class="kpi-val">${revItems}</div><div class="kpi-lbl">Revisar_en_PDF (${nonConf} ≠ Conf.)</div></div>
+    `;
+
+    // 5 Section Cards
+    let secHtml = '';
+    [1,2,3,4,5].forEach(s => {
+      const list = QUESTIONS.filter(q => q.sec === s);
+      const r24 = list.filter(q => q.year >= 2024).length;
+      const sAns = list.filter(q => getItem(q.id).ans).length;
+      const sOk = list.filter(q => { const a = getItem(q.id).ans; return a && isCorrectChoice(a, q); }).length;
+      const pct = Math.round((sAns / list.length) * 100);
+      const acc = sAns ? Math.round((sOk / sAns) * 100) : 0;
+      const share = ((list.length / 241) * 100).toFixed(1);
+      secHtml += `
+        <div class="card sec-card" data-jump-sec="${s}">
+          <div class="sec-num">Sección ${s} · ${list.length} preg. (${share}%)</div>
+          <div class="sec-title">${esc(SECS[s].replace(/^Sección \d+:\s*/, ''))}</div>
+          <div class="sec-meta">2024–2026: ${r24} preg. · Resp: ${sAns}/${list.length} · Acierto: ${acc}%</div>
+          <div class="prog-bar"><div class="prog-fill ok" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    });
+    const secGrid = document.getElementById('secGrid');
+    secGrid.innerHTML = secHtml;
+    secGrid.querySelectorAll('[data-jump-sec]').forEach(c => {
+      c.onclick = () => {
+        document.getElementById('pSec').value = c.dataset.jumpSec;
+        document.getElementById('pYear').value = 'all';
+        document.getElementById('pTopic').value = 'all';
+        populateTopicFilter();
+        applyPracticeFilters(true);
+        switchTab('practica');
+      };
+    });
+
+    // Year bars
+    const years = [2021, 2022, 2023, 2024, 2025, 2026];
+    const counts = years.map(y => QUESTIONS.filter(q => q.year === y).length);
+    const maxC = Math.max(...counts);
+    const yb = document.getElementById('yearBars');
+    yb.innerHTML = years.map((y, i) => {
+      const h = Math.round((counts[i] / maxC) * 100);
+      const lbl = y === 2024 ? '2024*' : y;
+      return `<div class="y-col" data-jump-yr="${y}">
+        <span class="y-count">${counts[i]}</span>
+        <div class="y-bar" style="height:${h}%"></div>
+        <span class="y-lbl">${lbl}</span>
+      </div>`;
+    }).join('');
+    yb.querySelectorAll('[data-jump-yr]').forEach(el => {
+      el.onclick = () => {
+        document.getElementById('pSec').value = 'all';
+        document.getElementById('pYear').value = el.dataset.jumpYr;
+        document.getElementById('pTopic').value = 'all';
+        populateTopicFilter();
+        applyPracticeFilters(true);
+        switchTab('practica');
+      };
+    });
+
+    renderDashTopics();
+
+    // Audit table (17 items with revStatus)
+    const revList = QUESTIONS.filter(q => q.revStatus);
+    const tbody = document.getElementById('auditTableBody');
+    tbody.innerHTML = revList.map(q => {
+      const diff = q.realPdf && q.realPdf !== q.audit;
+      return `<tr style="${diff ? 'background:var(--err-soft);' : ''}">
+        <td><strong>${esc(q.id)}</strong></td>
+        <td>S${q.sec}</td>
+        <td>${esc(q.ocr || '—')}</td>
+        <td><strong>${esc(q.audit)}</strong></td>
+        <td><strong style="${diff ? 'color:var(--err);' : 'color:var(--ok);'}">${esc(q.realPdf)}</strong>${diff ? ' ⚠' : ''}</td>
+        <td><span class="badge ${q.revStatus==='Corregido'?'warn':'ok'}">${esc(q.revStatus)}</span></td>
+        <td><button class="btn btn-sm btn-primary" data-open-id="${esc(q.id)}">Abrir</button></td>
+      </tr>`;
+    }).join('');
+    tbody.querySelectorAll('[data-open-id]').forEach(b => b.onclick = () => openQuestionById(b.dataset.openId));
+  }
+
+  function renderDashTopics() {
+    const fSec = document.getElementById('dashTopicSec').value;
+    const stats = TOPICS.map((name, idx) => {
+      const qs = QUESTIONS.filter(q => q.topicIdx === idx && (fSec === 'all' || String(q.sec) === fSec));
+      return { idx, name, sec: qs[0]?.sec || 0, qs };
+    }).filter(t => t.qs.length > 0).sort((a, b) => b.qs.length - a.qs.length);
+
+    const wrap = document.getElementById('dashTopics');
+    wrap.innerHTML = stats.map(t => {
+      const ans = t.qs.filter(q => getItem(q.id).ans).length;
+      const pct = Math.round((ans / t.qs.length) * 100);
+      return `<div class="topic-row" data-jump-topic="${t.idx}">
+        <div class="topic-head"><span>${esc(t.name)} <span class="muted">(S${t.sec})</span></span><span>${ans}/${t.qs.length}</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join('');
+    wrap.querySelectorAll('[data-jump-topic]').forEach(el => {
+      el.onclick = () => {
+        document.getElementById('pSec').value = 'all';
+        populateTopicFilter();
+        document.getElementById('pYear').value = 'all';
+        document.getElementById('pTopic').value = el.dataset.jumpTopic;
+        applyPracticeFilters(true);
+        switchTab('practica');
+      };
+    });
+  }
+  document.getElementById('dashTopicSec').onchange = renderDashTopics;
+
+  // ==================== PRÁCTICA ====================
+  let pList = [...QUESTIONS];
+  let pIdx = 0;
+
+  function populateTopicFilter() {
+    const sec = document.getElementById('pSec').value;
+    const sel = document.getElementById('pTopic');
+    const prev = sel.value;
+    let html = '<option value="all">Todos los temas</option>';
+    TOPICS.forEach((t, i) => {
+      const cnt = QUESTIONS.filter(q => q.topicIdx === i && (sec === 'all' || String(q.sec) === sec)).length;
+      if (cnt > 0) html += `<option value="${i}">${esc(t)} (${cnt})</option>`;
+    });
+    sel.innerHTML = html;
+    if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  }
+  populateTopicFilter();
+
+  function applyPracticeFilters(resetIdx = true) {
+    const sec = document.getElementById('pSec').value;
+    const yr = document.getElementById('pYear').value;
+    const top = document.getElementById('pTopic').value;
+    const ver = document.getElementById('pVerif').value;
+    const st = document.getElementById('pStudy').value;
+    const wrongOnly = document.getElementById('pOnlyWrong').checked;
+    const term = document.getElementById('pSearch').value.trim().toLowerCase();
+
+    pList = QUESTIONS.filter(q => {
+      if (sec !== 'all' && String(q.sec) !== sec) return false;
+      if (yr !== 'all' && String(q.year) !== yr) return false;
+      if (top !== 'all' && String(q.topicIdx) !== top) return false;
+      if (ver === 'PDF' && !q.realPdf) return false;
+      else if (ver !== 'all' && ver !== 'PDF' && q.verif !== ver) return false;
+      const it = getItem(q.id);
+      if (st !== 'all' && it.status !== st) return false;
+      if (wrongOnly && (!it.ans || isCorrectChoice(it.ans, q))) return false;
+      if (term) {
+        const hay = (q.id + ' ' + q.q + ' ' + q.opts.join(' ') + ' ' + q.note + ' ' + q.topic + ' ' + (it.note || '')).toLowerCase();
+        if (!hay.includes(term)) return false;
+      }
+      return true;
+    });
+    if (resetIdx) pIdx = 0;
+    else if (pIdx >= pList.length) pIdx = Math.max(0, pList.length - 1);
+    renderPractice();
+  }
+
+  ['pSec','pYear','pTopic','pVerif','pStudy','pOnlyWrong'].forEach(id => {
+    document.getElementById(id).onchange = () => {
+      if (id === 'pSec') populateTopicFilter();
+      applyPracticeFilters(true);
+    };
+  });
+  document.getElementById('pSearch').oninput = () => applyPracticeFilters(true);
+  document.getElementById('pShuffle').onclick = () => {
+    for (let i = pList.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pList[i], pList[j]] = [pList[j], pList[i]];
+    }
+    pIdx = 0;
+    renderPractice();
+    toast('Preguntas barajadas');
+  };
+  document.getElementById('pKeyMode').value = store.keyMode;
+  document.getElementById('pKeyMode').onchange = (e) => {
+    store.keyMode = e.target.value;
+    saveStore();
+    document.getElementById('simKeyMode').value = store.keyMode;
+    renderPractice();
+    updateHeaderProgress();
+  };
+  document.getElementById('btnToggleMap').onclick = () => {
+    const sb = document.getElementById('mapSidebar');
+    const ly = document.getElementById('practiceLayout');
+    sb.classList.toggle('hidden');
+    ly.classList.toggle('with-map', !sb.classList.contains('hidden'));
+  };
+
+  function openQuestionById(id) {
+    document.getElementById('pSec').value = 'all';
+    document.getElementById('pYear').value = 'all';
+    document.getElementById('pTopic').value = 'all';
+    document.getElementById('pVerif').value = 'all';
+    document.getElementById('pStudy').value = 'all';
+    document.getElementById('pOnlyWrong').checked = false;
+    document.getElementById('pSearch').value = '';
+    populateTopicFilter();
+    applyPracticeFilters(true);
+    const idx = pList.findIndex(q => q.id === id);
+    if (idx >= 0) pIdx = idx;
+    switchTab('practica');
+  }
+
+  function renderPractice() {
+    updateHeaderProgress();
+    const card = document.getElementById('qCard');
+    const mapGrid = document.getElementById('mapGrid');
+    document.getElementById('mapCount').textContent = pList.length;
+
+    if (!pList.length) {
+      card.innerHTML = `<p class="muted" style="text-align:center;padding:30px;">No hay preguntas con esos filtros.</p>`;
+      mapGrid.innerHTML = '';
+      return;
+    }
+
+    // Map
+    mapGrid.innerHTML = pList.map((q, i) => {
+      const it = getItem(q.id);
+      let cls = 'map-cell';
+      if (i === pIdx) cls += ' cur';
+      if (it.ans) cls += isCorrectChoice(it.ans, q) ? ' ok' : ' err';
+      else if (it.status === 'Repasar' || it.status === 'Duda / Error') cls += ' warn';
+      return `<button class="${cls}" data-mi="${i}" title="${esc(q.id)}">${i+1}</button>`;
+    }).join('');
+    mapGrid.querySelectorAll('[data-mi]').forEach(b => b.onclick = () => { pIdx = +b.dataset.mi; renderPractice(); });
+
+    const q = pList[pIdx];
+    const it = getItem(q.id);
+    const letters = ['A','B','C','D'];
+    const activeKey = getActiveKey(q);
+    const diffPdf = q.realPdf && q.realPdf !== q.audit;
+    const verCls = q.verif === 'C' ? 'ok' : q.verif === 'M' ? 'warn' : q.verif === 'D' ? 'err' : 'info';
+
+    let fbHtml = '';
+    if (it.ans) {
+      const ok = isCorrectChoice(it.ans, q);
+      fbHtml = `<div class="feedback-box ${ok ? 'ok' : 'err'}">
+        <strong>${ok ? 'Correcta' : 'Incorrecta'}</strong> — Elegiste <strong>${esc(it.ans)}</strong>. Clave activa (${store.keyMode==='pdf'?'Real PDF':'Williams 4.ª ed.'}): <strong>${esc(activeKey)}</strong>.
+        <div class="key-compare">
+          <span class="badge">OCR: ${esc(q.ocr || '—')}</span>
+          <span class="badge ok">Williams 4.ª: ${esc(q.audit)}</span>
+          ${q.realPdf ? `<span class="badge ${diffPdf ? 'err' : 'info'}">Real PDF: ${esc(q.realPdf)} (${esc(q.revStatus)})</span>` : ''}
+        </div>
+      </div>`;
+    }
+
+    card.innerHTML = `
+      <div class="q-badges">
+        <span class="badge id">${esc(q.id)}</span>
+        <span class="badge">${pIdx+1} / ${pList.length}</span>
+        <span class="badge">${q.year}</span>
+        <span class="badge">Sección ${q.sec}</span>
+        <span class="badge">${esc(q.topic)}</span>
+        <span class="badge ${verCls}">${esc(STATUS_MAP[q.verif])}</span>
+        ${q.realPdf ? `<span class="badge ${diffPdf?'err':'info'}">Clave_Real_PDF: ${esc(q.realPdf)}${diffPdf?' (difiere)':''}</span>` : ''}
+        <span class="badge">${esc(q.pdf)}</span>
+      </div>
+      <div class="q-stem">${esc(q.q)}</div>
+      <div class="options">
+        ${letters.map((L, i) => {
+          let cls = 'opt-btn';
+          if (it.ans) {
+            if (isCorrectChoice(L, q)) cls += ' correct';
+            else if (L === it.ans) cls += ' wrong';
+          }
+          return `<button class="${cls}" data-opt="${L}"><span class="opt-letter">${L}</span><span>${esc(q.opts[i])}</span></button>`;
+        }).join('')}
+      </div>
+      ${fbHtml}
+      <details ${q.note ? 'open' : ''} class="mb-3">
+        <summary>Nota de auditoría</summary>
+        <div class="feedback-box mt-2" style="margin-bottom:0;">${esc(q.note || 'Sin observaciones adicionales.')}</div>
+      </details>
+      <div class="flex-wrap mb-2">
+        <strong style="font-size:0.82rem;">Estado:</strong>
+        ${['Pendiente','Dominada','Repasar','Duda / Error'].map(s => `<button class="btn btn-sm ${it.status===s?'btn-primary':''}" data-st="${esc(s)}">${esc(s)}</button>`).join('')}
+        <button class="btn btn-sm" id="btnClearAns">Limpiar respuesta</button>
+      </div>
+      <div>
+        <label class="muted" for="qNote">Nota personal (autoguardado)</label>
+        <textarea id="qNote" class="note-area mt-2" placeholder="Escribe tus apuntes, mnemotecnias o referencias de Williams...">${esc(it.note)}</textarea>
+      </div>
+      <div class="q-nav">
+        <button class="btn" id="btnPrevQ" ${pIdx===0?'disabled':''}>← Anterior</button>
+        <button class="btn btn-primary" id="btnNextQ" ${pIdx>=pList.length-1?'disabled':''}>Siguiente →</button>
+      </div>
+    `;
+
+    card.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => answerPractice(q, b.dataset.opt));
+    card.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { setItem(q.id, { status: b.dataset.st }); renderPractice(); });
+    card.querySelector('#btnClearAns').onclick = () => { setItem(q.id, { ans: '', correct: null }); renderPractice(); };
+    card.querySelector('#qNote').oninput = (e) => { setItem(q.id, { note: e.target.value }); };
+    card.querySelector('#btnPrevQ').onclick = () => { if (pIdx > 0) { pIdx--; renderPractice(); } };
+    card.querySelector('#btnNextQ').onclick = () => { if (pIdx < pList.length - 1) { pIdx++; renderPractice(); } };
+  }
+
+  function answerPractice(q, choice) {
+    const ok = isCorrectChoice(choice, q);
+    const curSt = getItem(q.id).status;
+    const nextSt = curSt === 'Pendiente' ? (ok ? 'Dominada' : 'Duda / Error') : curSt;
+    setItem(q.id, { ans: choice, correct: ok, status: nextSt });
+    renderPractice();
+  }
+
+  // ==================== SIMULACRO ====================
+  let sim = null;
+  let simTimerId = null;
+
+  document.querySelectorAll('[data-preset]').forEach(b => {
+    b.onclick = () => {
+      const n = +b.dataset.preset;
+      document.getElementById('simQty').value = n;
+      if (n === 143) { document.getElementById('simFromYear').value = '2024'; document.getElementById('simToYear').value = '2026'; }
+      else { document.getElementById('simFromYear').value = '2021'; document.getElementById('simToYear').value = '2026'; }
+      document.getElementById('simMinutes').value = n === 50 ? 90 : Math.max(10, Math.round(n * 1.5));
+      toast(`Preset: ${n} preguntas`);
+    };
+  });
+
+  function renderSimHistory() {
+    const wrap = document.getElementById('simHistory');
+    if (!store.exams.length) { wrap.innerHTML = '<p class="muted">Aún no has completado simulacros.</p>'; return; }
+    wrap.innerHTML = `<div class="table-wrap"><table>
+      <thead><tr><th>Fecha</th><th>Puntaje</th><th>%</th><th>Tiempo</th><th>Clave</th><th>Acción</th></tr></thead>
+      <tbody>
+        ${store.exams.slice().reverse().map((ex, rIdx) => {
+          const origIdx = store.exams.length - 1 - rIdx;
+          const d = new Date(ex.date).toLocaleString('es-PY');
+          return `<tr>
+            <td>${esc(d)}</td>
+            <td>${ex.correct}/${ex.total}</td>
+            <td><strong>${ex.pct}%</strong></td>
+            <td>${esc(ex.elapsed)}</td>
+            <td>${esc(ex.keyMode === 'pdf' ? 'Real PDF' : 'Williams')}</td>
+            <td><button class="btn btn-sm btn-err" data-del-ex="${origIdx}">Eliminar</button></td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table></div>`;
+    wrap.querySelectorAll('[data-del-ex]').forEach(b => b.onclick = () => {
+      store.exams.splice(+b.dataset.delEx, 1);
+      saveStore();
+      renderSimHistory();
+    });
+  }
+
+  function shuffleArr(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startSim(customList = null) {
+    let pool;
+    const keyMode = document.getElementById('simKeyMode').value;
+    if (customList) {
+      pool = [...customList];
+    } else {
+      const secs = [...document.querySelectorAll('.simSec:checked')].map(c => +c.value);
+      const fromY = +document.getElementById('simFromYear').value;
+      const toY = +document.getElementById('simToYear').value;
+      const qty = Math.max(1, +document.getElementById('simQty').value || 50);
+      pool = QUESTIONS.filter(q => secs.includes(q.sec) && q.year >= fromY && q.year <= toY);
+      if (!pool.length) { toast('No hay preguntas con esa selección.'); return; }
+      if (document.getElementById('simShuffleQ').checked) pool = shuffleArr(pool);
+      pool = pool.slice(0, qty);
+    }
+
+    const shuffleOpt = document.getElementById('simShuffleOpt').checked;
+    const optOrders = {};
+    pool.forEach(q => {
+      optOrders[q.id] = shuffleOpt ? shuffleArr([0,1,2,3]) : [0,1,2,3];
+    });
+
+    const useTimer = document.getElementById('simUseTimer').checked;
+    const totalSec = useTimer ? Math.max(60, (+document.getElementById('simMinutes').value || 90) * 60) : 0;
+
+    sim = {
+      pool, idx: 0, ans: {}, doubtful: {}, optOrders,
+      keyMode, saveGlobal: document.getElementById('simSaveGlobal').checked,
+      useTimer, remSec: totalSec, elapsedSec: 0, paused: false
+    };
+
+    document.getElementById('simSetup').classList.add('hidden');
+    document.getElementById('simResults').classList.add('hidden');
+    document.getElementById('simActive').classList.remove('hidden');
+    document.getElementById('simPauseCurtain').classList.add('hidden');
+    document.getElementById('simWorkArea').classList.remove('hidden');
+    document.getElementById('btnSimPause').textContent = 'Pausar';
+
+    clearInterval(simTimerId);
+    simTimerId = setInterval(() => {
+      if (!sim || sim.paused) return;
+      sim.elapsedSec++;
+      if (sim.useTimer) {
+        sim.remSec--;
+        if (sim.remSec <= 0) { finishSim(); return; }
+      }
+      updateSimTimerUI();
+    }, 1000);
+    updateSimTimerUI();
+    renderSimQuestion();
+  }
+
+  function fmtTime(sec) {
+    const m = Math.floor(Math.max(0, sec) / 60);
+    const s = Math.max(0, sec) % 60;
+    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+  function updateSimTimerUI() {
+    if (!sim) return;
+    document.getElementById('simTimer').textContent = sim.useTimer ? fmtTime(sim.remSec) : `⏱ ${fmtTime(sim.elapsedSec)}`;
+  }
+
+  function renderSimQuestion() {
+    const q = sim.pool[sim.idx];
+    const letters = ['A','B','C','D'];
+    const order = sim.optOrders[q.id];
+    const done = Object.keys(sim.ans).length;
+    document.getElementById('simCounter').textContent = `${done} / ${sim.pool.length} respondidas`;
+
+    document.getElementById('simMapGrid').innerHTML = sim.pool.map((item, i) => {
+      let cls = 'map-cell';
+      if (i === sim.idx) cls += ' cur';
+      if (sim.doubtful[item.id]) cls += ' info';
+      else if (sim.ans[item.id]) cls += ' ok';
+      return `<button class="${cls}" data-smi="${i}">${i+1}</button>`;
+    }).join('');
+    document.getElementById('simMapGrid').querySelectorAll('[data-smi]').forEach(b => b.onclick = () => { sim.idx = +b.dataset.smi; renderSimQuestion(); });
+
+    const chosenOrig = sim.ans[q.id];
+    const card = document.getElementById('simQCard');
+    card.innerHTML = `
+      <div class="q-badges">
+        <span class="badge id">${esc(q.id)}</span>
+        <span class="badge">${sim.idx+1} / ${sim.pool.length}</span>
+        <span class="badge">Sección ${q.sec}</span>
+        <span class="badge">${q.year}</span>
+      </div>
+      <div class="q-stem">${esc(q.q)}</div>
+      <div class="options">
+        ${order.map((origIdx, dispIdx) => {
+          const origLetter = letters[origIdx];
+          const dispLetter = letters[dispIdx];
+          return `<button class="opt-btn ${chosenOrig===origLetter?'selected':''}" data-sopt="${origLetter}">
+            <span class="opt-letter">${dispLetter}</span><span>${esc(q.opts[origIdx])}</span>
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="q-nav">
+        <button class="btn" id="simPrev" ${sim.idx===0?'disabled':''}>← Anterior</button>
+        <button class="btn btn-sm ${sim.doubtful[q.id]?'btn-primary':''}" id="simDoubt">${sim.doubtful[q.id]?'Quitar dudosa':'Marcar dudosa'}</button>
+        <button class="btn btn-primary" id="simNext" ${sim.idx>=sim.pool.length-1?'disabled':''}>Siguiente →</button>
+      </div>
+    `;
+    card.querySelectorAll('[data-sopt]').forEach(b => b.onclick = () => { sim.ans[q.id] = b.dataset.sopt; renderSimQuestion(); });
+    card.querySelector('#simPrev').onclick = () => { if (sim.idx > 0) { sim.idx--; renderSimQuestion(); } };
+    card.querySelector('#simNext').onclick = () => { if (sim.idx < sim.pool.length - 1) { sim.idx++; renderSimQuestion(); } };
+    card.querySelector('#simDoubt').onclick = () => { sim.doubtful[q.id] = !sim.doubtful[q.id]; renderSimQuestion(); };
+  }
+
+  document.getElementById('btnStartSim').onclick = () => startSim();
+  document.getElementById('btnSimPause').onclick = () => {
+    sim.paused = true;
+    document.getElementById('simWorkArea').classList.add('hidden');
+    document.getElementById('simPauseCurtain').classList.remove('hidden');
+    document.getElementById('btnSimPause').disabled = true;
+  };
+  document.getElementById('btnSimResume').onclick = () => {
+    sim.paused = false;
+    document.getElementById('simPauseCurtain').classList.add('hidden');
+    document.getElementById('simWorkArea').classList.remove('hidden');
+    document.getElementById('btnSimPause').disabled = false;
+  };
+  document.getElementById('btnSimFinish').onclick = () => {
+    const blank = sim.pool.length - Object.keys(sim.ans).length;
+    document.getElementById('simConfirmMsg').textContent = blank > 0
+      ? `Tienes ${blank} pregunta(s) en blanco de ${sim.pool.length}. ¿Deseas entregar igual?`
+      : `Respondiste las ${sim.pool.length} preguntas. ¿Deseas finalizar y ver tus resultados?`;
+    document.getElementById('simConfirmModal').classList.add('open');
+  };
+  document.getElementById('btnSimConfirmCancel').onclick = () => document.getElementById('simConfirmModal').classList.remove('open');
+  document.getElementById('btnSimConfirmOk').onclick = () => {
+    document.getElementById('simConfirmModal').classList.remove('open');
+    finishSim();
+  };
+
+  function finishSim() {
+    clearInterval(simTimerId);
+    const s = sim;
+    let correct = 0;
+    const wrongList = [];
+    const bySec = {}, byYr = {}, byTop = {};
+
+    s.pool.forEach(q => {
+      const ch = s.ans[q.id] || '';
+      const ok = isCorrectChoice(ch, q, s.keyMode);
+      if (ok) correct++; else wrongList.push(q);
+      if (s.saveGlobal && ch) setItem(q.id, { ans: ch, correct: ok, status: ok ? 'Dominada' : 'Duda / Error' });
+
+      bySec[q.sec] = bySec[q.sec] || { ok: 0, tot: 0 };
+      bySec[q.sec].tot++; if (ok) bySec[q.sec].ok++;
+
+      byYr[q.year] = byYr[q.year] || { ok: 0, tot: 0 };
+      byYr[q.year].tot++; if (ok) byYr[q.year].ok++;
+
+      byTop[q.topic] = byTop[q.topic] || { ok: 0, tot: 0 };
+      byTop[q.topic].tot++; if (ok) byTop[q.topic].ok++;
+    });
+
+    const pct = Math.round((correct / s.pool.length) * 100);
+    const elapsed = fmtTime(s.elapsedSec);
+    store.exams.push({ date: Date.now(), correct, total: s.pool.length, pct, elapsed, keyMode: s.keyMode });
+    saveStore();
+    updateHeaderProgress();
+
+    document.getElementById('simActive').classList.add('hidden');
+    const res = document.getElementById('simResults');
+    res.classList.remove('hidden');
+
+    const barRows = (obj, prefix='') => Object.keys(obj).sort().map(k => {
+      const p = Math.round((obj[k].ok / obj[k].tot) * 100);
+      return `<div class="mb-2"><div class="topic-head"><span>${esc(prefix+k)}</span><span>${obj[k].ok}/${obj[k].tot} (${p}%)</span></div><div class="prog-bar"><div class="prog-fill ${p>=70?'ok':p>=50?'warn':'err'}" style="width:${p}%"></div></div></div>`;
+    }).join('');
+
+    res.innerHTML = `
+      <div class="card mb-3">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <h2>Resultado: ${correct} / ${s.pool.length} (${pct}%)</h2>
+            <p class="muted">Tiempo empleado: ${elapsed} · Clave: ${s.keyMode==='pdf'?'Real PDF':'Williams 4.ª ed.'}</p>
+          </div>
+          <div class="flex-wrap">
+            ${wrongList.length ? `<button class="btn btn-warn" id="btnRetryErrors">Reintentar errores (${wrongList.length})</button>` : ''}
+            <button class="btn btn-primary" id="btnNewSim">Nuevo simulacro</button>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-cols">
+        <div class="card"><h3 class="mb-2" style="font-size:0.92rem;">Por Sección</h3>${barRows(bySec,'Sección ')}<h3 class="mt-3 mb-2" style="font-size:0.92rem;">Por Año</h3>${barRows(byYr)}</div>
+        <div class="card"><h3 class="mb-2" style="font-size:0.92rem;">Por Tema</h3><div class="topic-list">${barRows(byTop)}</div></div>
+      </div>
+      <div class="card">
+        <div class="flex-wrap mb-2" style="justify-content:space-between;">
+          <h3 style="font-size:0.95rem;">Revisión de respuestas</h3>
+          <select id="simRevFilter" style="padding:5px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);">
+            <option value="all">Todas (${s.pool.length})</option>
+            <option value="wrong">Solo fallos</option>
+            <option value="blank">Solo en blanco</option>
+            <option value="ok">Solo aciertos</option>
+          </select>
+        </div>
+        <div id="simRevList"></div>
+      </div>
+    `;
+
+    const drawRev = () => {
+      const f = document.getElementById('simRevFilter').value;
+      const list = s.pool.filter(q => {
+        const ch = s.ans[q.id] || '';
+        const ok = isCorrectChoice(ch, q, s.keyMode);
+        if (f === 'wrong') return ch && !ok;
+        if (f === 'blank') return !ch;
+        if (f === 'ok') return ok;
+        return true;
+      });
+      document.getElementById('simRevList').innerHTML = list.map(q => {
+        const ch = s.ans[q.id] || '';
+        const ok = isCorrectChoice(ch, q, s.keyMode);
+        const key = getActiveKey(q, s.keyMode);
+        return `<div class="feedback-box ${ok?'ok':ch?'err':''}">
+          <div class="flex-wrap mb-2"><strong>${esc(q.id)}</strong> <span class="badge">${ok?'Acierto':ch?'Error':'En blanco'}</span> <span class="badge">Elegida: ${esc(ch||'—')} · Clave: ${esc(key)}</span></div>
+          <p style="font-weight:600;margin-bottom:4px;">${esc(q.q)}</p>
+          <p class="muted">${esc(q.note || '')}</p>
+        </div>`;
+      }).join('') || '<p class="muted">Sin preguntas en esta categoría.</p>';
+    };
+    drawRev();
+    document.getElementById('simRevFilter').onchange = drawRev;
+    document.getElementById('btnNewSim').onclick = () => {
+      res.classList.add('hidden');
+      document.getElementById('simSetup').classList.remove('hidden');
+      renderSimHistory();
+    };
+    if (wrongList.length) document.getElementById('btnRetryErrors').onclick = () => startSim(wrongList);
+  }
+
+  // ==================== REPASO ====================
+  document.querySelectorAll('.subtab').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.subtab').forEach(x => x.classList.toggle('active', x === b));
+    ['flashcards','tablas','explorador'].forEach(s => {
+      document.getElementById('sub-' + s).classList.toggle('hidden', s !== b.dataset.sub);
+    });
+  });
+
+  // Flashcards
+  let fcList = [...FLASHCARDS];
+  let fcIdx = 0;
+
+  function applyFcFilters() {
+    const s = document.getElementById('fcSec').value;
+    const st = document.getElementById('fcState').value;
+    fcList = FLASHCARDS.filter(c => {
+      if (s !== 'all' && String(c.s) !== s) return false;
+      const cur = store.fc[c.id] || 'new';
+      if (st !== 'all' && cur !== st) return false;
+      return true;
+    });
+    fcIdx = 0;
+    document.getElementById('fcCard').classList.remove('flipped');
+    renderFlashcards();
+  }
+  function renderFlashcards() {
+    const knowCount = FLASHCARDS.filter(c => store.fc[c.id] === 'know').length;
+    document.getElementById('fcProgTxt').textContent = `${knowCount}/100 aprendidas`;
+    document.getElementById('fcProgBar').style.width = `${knowCount}%`;
+    const area = document.getElementById('fcArea');
+    if (!fcList.length) { area.classList.add('hidden'); return; }
+    area.classList.remove('hidden');
+    const c = fcList[fcIdx];
+    const st = store.fc[c.id] || 'new';
+    document.getElementById('fcBadge').textContent = `S${c.s} · ${fcIdx+1}/${fcList.length} · ${st==='know'?'Ya la sé':st==='review'?'Repasar':'Por aprender'}`;
+    document.getElementById('fcFront').textContent = c.f;
+    document.getElementById('fcBack').textContent = c.b;
+  }
+  document.getElementById('fcSec').onchange = applyFcFilters;
+  document.getElementById('fcState').onchange = applyFcFilters;
+  document.getElementById('btnFcShuffle').onclick = () => { fcList = shuffleArr(fcList); fcIdx = 0; document.getElementById('fcCard').classList.remove('flipped'); renderFlashcards(); };
+  document.getElementById('fcScene').onclick = () => document.getElementById('fcCard').classList.toggle('flipped');
+  document.getElementById('fcPrev').onclick = () => { if (!fcList.length) return; fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; document.getElementById('fcCard').classList.remove('flipped'); renderFlashcards(); };
+  document.getElementById('fcNext').onclick = () => { if (!fcList.length) return; fcIdx = (fcIdx + 1) % fcList.length; document.getElementById('fcCard').classList.remove('flipped'); renderFlashcards(); };
+  document.getElementById('fcMarkKnow').onclick = () => { if (!fcList.length) return; store.fc[fcList[fcIdx].id] = 'know'; saveStore(); renderFlashcards(); };
+  document.getElementById('fcMarkReview').onclick = () => { if (!fcList.length) return; store.fc[fcList[fcIdx].id] = 'review'; saveStore(); renderFlashcards(); };
+
+  // Golden Tables
+  function renderTables() {
+    const s = document.getElementById('tblSec').value;
+    const filtered = GOLDEN_TABLES.filter(t => s === 'all' || String(t.s) === s);
+    document.getElementById('tablesContainer').innerHTML = filtered.map(t => `
+      <div class="card">
+        <h3 style="font-size:0.95rem;color:var(--primary);margin-bottom:4px;">${esc(t.t)}</h3>
+        <div class="table-wrap"><table>
+          <thead><tr>${t.h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead>
+          <tbody>${t.r.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('tblSec').onchange = renderTables;
+
+  // Explorer
+  const expTopSel = document.getElementById('expTopic');
+  expTopSel.innerHTML = '<option value="all">Todos los temas</option>' + TOPICS.map((t, i) => `<option value="${i}">${esc(t)}</option>`).join('');
+
+  function renderExplorer() {
+    const term = document.getElementById('expSearch').value.trim().toLowerCase();
+    const sec = document.getElementById('expSec').value;
+    const yr = document.getElementById('expYear').value;
+    const top = document.getElementById('expTopic').value;
+    const ver = document.getElementById('expVerif').value;
+    const st = document.getElementById('expStudy').value;
+    const hideK = document.getElementById('expHideKeys').checked;
+
+    const list = QUESTIONS.filter(q => {
+      if (sec !== 'all' && String(q.sec) !== sec) return false;
+      if (yr !== 'all' && String(q.year) !== yr) return false;
+      if (top !== 'all' && String(q.topicIdx) !== top) return false;
+      if (ver !== 'all' && q.verif !== ver) return false;
+      if (st !== 'all' && getItem(q.id).status !== st) return false;
+      if (term && !(q.id + ' ' + q.q + ' ' + q.topic + ' ' + q.note).toLowerCase().includes(term)) return false;
+      return true;
+    });
+    document.getElementById('expCount').textContent = `Mostrando ${list.length} de 241`;
+    const body = document.getElementById('expBody');
+    body.innerHTML = list.map(q => {
+      const key = getActiveKey(q);
+      return `<tr>
+        <td><strong>${esc(q.id)}</strong></td>
+        <td>${q.year}</td>
+        <td>S${q.sec}</td>
+        <td>${esc(q.topic)}</td>
+        <td>${esc(q.q)}</td>
+        <td><span class="badge ${q.verif==='C'?'ok':q.verif==='D'?'err':'warn'}">${esc(STATUS_MAP[q.verif])}</span></td>
+        <td>${hideK ? '•••' : `<strong>${esc(key)}</strong>`}</td>
+        <td><button class="btn btn-sm btn-primary" data-exp-go="${esc(q.id)}">Ir a Práctica</button></td>
+      </tr>`;
+    }).join('');
+    body.querySelectorAll('[data-exp-go]').forEach(b => b.onclick = () => openQuestionById(b.dataset.expGo));
+  }
+  ['expSearch','expSec','expYear','expTopic','expVerif','expStudy','expHideKeys'].forEach(id => {
+    const el = document.getElementById(id);
+    el.oninput = renderExplorer;
+    el.onchange = renderExplorer;
+  });
+
+  // ==================== KEYBOARD SHORTCUTS ====================
+  document.addEventListener('keydown', e => {
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+    if (currentTab === 'repaso' && !document.getElementById('sub-flashcards').classList.contains('hidden')) {
+      if (e.code === 'Space') { e.preventDefault(); document.getElementById('fcCard').classList.toggle('flipped'); }
+      if (e.key === 'ArrowRight') document.getElementById('fcNext').click();
+      if (e.key === 'ArrowLeft') document.getElementById('fcPrev').click();
+      return;
+    }
+    if (currentTab === 'practica' && pList.length) {
+      const k = e.key.toUpperCase();
+      const mapNum = { '1':'A', '2':'B', '3':'C', '4':'D' };
+      const letter = ['A','B','C','D'].includes(k) ? k : mapNum[k];
+      if (letter) { answerPractice(pList[pIdx], letter); return; }
+      if (e.key === 'ArrowLeft' && pIdx > 0) { pIdx--; renderPractice(); }
+      if ((e.key === 'ArrowRight' || e.key === 'Enter') && pIdx < pList.length - 1) { pIdx++; renderPractice(); }
+      if (k === 'F') {
+        e.preventDefault();
+        const na = document.getElementById('qNote');
+        if (na) na.focus();
+      }
+    }
+  });
+
+  // ==================== EXPORT / IMPORT / RESET ====================
+  document.getElementById('btnExport').onclick = () => {
+    const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `conarem_gineco_progress_v1_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('Progreso exportado');
+  };
+
+  document.getElementById('btnImportOpen').onclick = () => document.getElementById('importModal').classList.add('open');
+  document.getElementById('btnImportCancel').onclick = () => document.getElementById('importModal').classList.remove('open');
+
+  function handleImport(merge) {
+    const file = document.getElementById('importFile').files[0];
+    if (!file) { toast('Selecciona un archivo JSON'); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result));
+        if (!data || typeof data !== 'object') throw new Error();
+        if (merge) {
+          store.items = Object.assign({}, store.items, data.items || {});
+          store.fc = Object.assign({}, store.fc, data.fc || {});
+          if (Array.isArray(data.exams)) store.exams = [...store.exams, ...data.exams];
+          if (data.keyMode) store.keyMode = data.keyMode;
+          if (typeof data.dark === 'boolean') store.dark = data.dark;
+        } else {
+          store = Object.assign(defaultStore(), data);
+        }
+        saveStore();
+        applyTheme();
+        document.getElementById('importModal').classList.remove('open');
+        renderDashboard();
+        if (currentTab === 'practica') renderPractice();
+        toast(merge ? 'Progreso combinado' : 'Progreso reemplazado');
+      } catch { toast('Archivo JSON inválido'); }
+    };
+    reader.readAsText(file);
+  }
+  document.getElementById('btnImportMerge').onclick = () => handleImport(true);
+  document.getElementById('btnImportReplace').onclick = () => handleImport(false);
+
+  document.getElementById('btnResetOpen').onclick = () => {
+    document.getElementById('resetConfirmTxt').value = '';
+    document.getElementById('resetModal').classList.add('open');
+  };
+  document.getElementById('btnResetCancel').onclick = () => document.getElementById('resetModal').classList.remove('open');
+  document.getElementById('btnResetConfirm').onclick = () => {
+    if (document.getElementById('resetConfirmTxt').value.trim() !== 'REINICIAR') {
+      toast('Escribe exactamente REINICIAR');
+      return;
+    }
+    store = defaultStore();
+    saveStore();
+    applyTheme();
+    document.getElementById('resetModal').classList.remove('open');
+    renderDashboard();
+    renderPractice();
+    toast('Progreso reiniciado');
+  };
+
+  // Initial render
+  renderDashboard();
+  renderPractice();
+})();
+</script>
+</body>
+</html>
